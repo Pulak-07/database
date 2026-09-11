@@ -13,7 +13,7 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Times New Roman"', 'Times', 'serif']
+            serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif']
           },
           colors: {
             stone: {
@@ -28,15 +28,14 @@
     }
   </script>
 
-  <!-- Lucide Icons -->
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
     /* Executive Times New Roman Styling */
-    * {
-      font-family: "Times New Roman", Times, Georgia, serif;
+    *, html, body {
+      font-family: "Times New Roman", Times, Georgia, serif !important;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -45,11 +44,17 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(150, 150, 150, 0.3);
+      background: rgba(140, 140, 140, 0.35);
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(150, 150, 150, 0.5);
+      background: rgba(140, 140, 140, 0.55);
+    }
+    .preview-frame {
+      width: 100%;
+      height: 480px;
+      border: 1px solid rgba(160, 160, 160, 0.3);
+      border-radius: 8px;
     }
   </style>
 </head>
@@ -57,7 +62,7 @@
 <body class="bg-[#faf9f6] text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col transition-colors duration-150 selection:bg-stone-300 dark:selection:bg-zinc-700">
 
   <!-- ========================================================================= -->
-  <!-- 1. LOGIN SCREEN CONTAINER (Rendered when unauthenticated) -->
+  <!-- 1. LOGIN SCREEN CONTAINER -->
   <!-- ========================================================================= -->
   <div id="loginSection" class="min-h-screen flex flex-col justify-center items-center px-4 relative">
     
@@ -66,7 +71,7 @@
       <button
         id="loginThemeToggle"
         type="button"
-        class="p-2 rounded-full border border-stone-300 dark:border-zinc-700 text-stone-600 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-800 transition-colors"
+        class="p-2 rounded-full border border-stone-300 dark:border-zinc-700 text-stone-600 dark:text-zinc-300 hover:bg-stone-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
         title="Toggle dark/light mode"
       >
         <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
@@ -79,7 +84,6 @@
       
       <!-- Personal Monogram Logo & Title -->
       <div class="text-center space-y-3">
-        <!-- Replace 'logo.png' below with your actual image path or URL -->
         <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-full border border-stone-300 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-stone-100 dark:bg-zinc-800/80 shadow-inner">
           <img
             id="loginLogoImg"
@@ -122,7 +126,7 @@
               type="email"
               id="inputLoginEmail"
               required
-              placeholder="contact@pulakchakma.dev.cv"
+              placeholder="contact.pulakchakma@gmail.com"
               class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-stone-900 dark:text-zinc-100 text-xs outline-none focus:border-stone-600 dark:focus:border-zinc-400"
             />
           </div>
@@ -147,7 +151,7 @@
         <button
           type="submit"
           id="loginSubmitBtn"
-          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-stone-100 dark:text-stone-900 font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2 mt-4"
+          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-stone-100 dark:text-stone-900 font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2 mt-4 cursor-pointer"
         >
           <i data-lucide="shield" id="loginBtnIcon" class="w-3.5 h-3.5"></i>
           <span id="loginBtnText">Sign In</span>
@@ -161,7 +165,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 2. MAIN APPLICATION DASHBOARD (Visible upon login) -->
+  <!-- 2. MAIN APPLICATION DASHBOARD -->
   <!-- ========================================================================= -->
   <div id="appSection" class="hidden min-h-screen flex flex-col">
     
@@ -172,13 +176,12 @@
       <div class="flex items-center gap-3">
         <button
           id="mobileMenuToggleBtn"
-          class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-zinc-800 lg:hidden text-stone-700 dark:text-zinc-300"
+          class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-zinc-800 lg:hidden text-stone-700 dark:text-zinc-300 cursor-pointer"
         >
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
 
         <div id="brandHeaderBtn" class="flex items-center gap-2.5 cursor-pointer select-none">
-          <!-- Replace 'logo.png' below with your actual image path or URL -->
           <div id="headerLogoSlot" class="w-9 h-9 rounded-full border border-stone-300 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs">
             <img
               src="https://mqkumbvzqjolyjmwmgcf.supabase.co/storage/v1/object/sign/data/report%20/ChatGPT%20Image%20Aug%2028,%202026,%2007_23_45%20PM.png?token=eyJraWQiOiIwODFmOGZiMC05MDIwLTQ2NTEtOGY0OC1jZjFiODhhOTNlYTgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkYXRhL3JlcG9ydCAvQ2hhdEdQVCBJbWFnZSBBdWcgMjgsIDIwMjYsIDA3XzIzXzQ1IFBNLnBuZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODkxNDAzMTAsImV4cCI6MjY1MzE0MDMxMH0.VykAHzaHJbZ7hpg8GCpVyufuKHXZqrGMe8tw7Yunu20"
@@ -210,7 +213,7 @@
             placeholder="Search files, tags, year, description..."
             class="w-full pl-9 pr-8 py-1.5 rounded-lg text-xs bg-stone-100 dark:bg-zinc-800/90 border border-stone-300 dark:border-zinc-700 outline-none focus:border-stone-500"
           />
-          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700">
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -222,7 +225,7 @@
         <!-- Live Sync Status Button -->
         <button
           id="syncCloudBtn"
-          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors"
+          class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors cursor-pointer"
           title="Click to fetch latest files from Google Apps Script"
         >
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -233,7 +236,7 @@
         <!-- Upload File Button -->
         <button
           id="openUploadModalBtn"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-white dark:text-stone-900 text-xs font-semibold shadow-sm transition-all"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-white dark:text-stone-900 text-xs font-semibold shadow-sm transition-all cursor-pointer"
         >
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
           <span>Upload</span>
@@ -242,7 +245,7 @@
         <!-- Theme Toggle -->
         <button
           id="appThemeToggle"
-          class="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800"
+          class="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
           title="Toggle theme"
         >
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
@@ -252,7 +255,7 @@
         <!-- Sign Out Button -->
         <button
           id="logoutBtn"
-          class="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+          class="p-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-stone-600 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer"
           title="Log out"
         >
           <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -260,7 +263,6 @@
       </div>
     </header>
 
-    <!-- App Body Wrapper -->
     <div class="flex-1 flex overflow-hidden">
       
       <!-- Left Sidebar Drawer -->
@@ -278,7 +280,7 @@
             <nav class="mt-2 space-y-0.5 text-xs">
               <button
                 data-tab="dashboard"
-                class="sidebar-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850"
+                class="sidebar-nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850 cursor-pointer"
               >
                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                 <span>Dashboard</span>
@@ -286,7 +288,7 @@
 
               <button
                 data-tab="files"
-                class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850"
+                class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="folder" class="w-4 h-4"></i>
@@ -297,7 +299,7 @@
 
               <button
                 data-tab="important"
-                class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850"
+                class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-all text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850 cursor-pointer"
               >
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
@@ -322,7 +324,7 @@
         <!-- Sidebar Footer Status -->
         <div class="p-3 border-t border-stone-200 dark:border-zinc-800 text-[11px] text-stone-400 dark:text-zinc-500 flex items-center justify-between">
           <span>Root: MY INFORMATION</span>
-          <span>PIMS · Live</span>
+          <span>Drive Control</span>
         </div>
       </aside>
 
@@ -385,13 +387,16 @@
             <span class="text-xs font-bold uppercase tracking-wider text-stone-400 mr-2">
               Quick Actions:
             </span>
-            <button id="qaUploadBtn" class="px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold flex items-center gap-1.5">
+            <button id="qaUploadBtn" class="px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> Upload File
             </button>
-            <button id="qaBulkUploadBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5">
+            <button id="qaBulkUploadBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i> Bulk Upload
             </button>
-            <button id="qaImportantBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5">
+            <button id="qaSyncDriveBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i> Sync Drive
+            </button>
+            <button id="qaImportantBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Important Documents
             </button>
             <a
@@ -414,14 +419,14 @@
                   <i data-lucide="clock" class="w-4 h-4 text-stone-500"></i>
                   Recently Modified Documents
                 </h2>
-                <button id="dashViewAllBtn" class="text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 underline">
+                <button id="dashViewAllBtn" class="text-xs text-stone-500 hover:text-stone-800 dark:hover:text-stone-200 underline cursor-pointer">
                   View all
                 </button>
               </div>
 
               <!-- List Container -->
               <div id="recentFilesContainer" class="space-y-2">
-                <!-- Clean Empty State or Recent Cards -->
+                <!-- Populated via script -->
               </div>
             </div>
 
@@ -447,10 +452,10 @@
 
             <!-- Grid vs Table View Mode -->
             <div class="flex items-center p-0.5 rounded border border-stone-300 dark:border-zinc-700 text-xs">
-              <button id="viewGridBtn" class="px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold">
+              <button id="viewGridBtn" class="px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold cursor-pointer">
                 Grid
               </button>
-              <button id="viewTableBtn" class="px-2 py-1 rounded">
+              <button id="viewTableBtn" class="px-2 py-1 rounded cursor-pointer">
                 Table
               </button>
             </div>
@@ -473,7 +478,7 @@
             </select>
           </div>
 
-          <!-- Dynamic File List Outlet -->
+          <!-- Dynamic File List Outlet (Grid View) -->
           <div id="fileCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Rendered cards -->
           </div>
@@ -504,7 +509,7 @@
             <p class="text-xs text-stone-500 max-w-sm mx-auto">
               No records match the current filter or your Google Drive index is currently empty.
             </p>
-            <button id="emptyStateUploadBtn" class="mt-3 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold">
+            <button id="emptyStateUploadBtn" class="mt-3 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold cursor-pointer">
               Upload Document
             </button>
           </div>
@@ -515,14 +520,14 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL (Supports Single & Bulk Upload) -->
+  <!-- 3. UPLOAD FILE MODAL (Single & Bulk) -->
   <!-- ========================================================================= -->
   <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
         <h3 id="modalHeaderTitle" class="font-bold text-sm">Upload Documents</h3>
-        <button id="closeUploadModalBtn" class="text-stone-400 hover:text-stone-600">
+        <button id="closeUploadModalBtn" class="text-stone-400 hover:text-stone-600 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -543,7 +548,7 @@
         <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-semibold text-stone-500">
             <span id="modalFileCountBadge">0 files selected</span>
-            <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline">Clear</button>
+            <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear</button>
           </div>
           <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-850">
             <!-- Dynamically populated files queue -->
@@ -611,7 +616,7 @@
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Description (applies to batch)</label>
+          <label class="block font-semibold mb-1">Description</label>
           <textarea
             id="modalInputDescription"
             rows="2"
@@ -635,14 +640,14 @@
           <button
             type="button"
             id="modalCancelBtn"
-            class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800"
+            class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="modalSubmitBtn"
-            class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5"
+            class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
             <span id="modalSubmitText">Save Files</span>
@@ -654,31 +659,50 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 4. FILE PREVIEW MODAL -->
+  <!-- 4. RICH INTERACTIVE FILE PREVIEW MODAL -->
   <!-- ========================================================================= -->
   <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl">
+    <div class="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl max-h-[92vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
-        <h3 id="prevModalFileName" class="font-bold text-sm truncate pr-4">File Name</h3>
-        <button id="closePreviewModalBtn" class="text-stone-400 hover:text-stone-600">
+        <div class="flex items-center gap-2 max-w-[80%]">
+          <i data-lucide="file-text" class="w-4 h-4 shrink-0 text-stone-500"></i>
+          <h3 id="prevModalFileName" class="font-bold text-sm truncate">File Name</h3>
+        </div>
+        <button id="closePreviewModalBtn" class="text-stone-400 hover:text-stone-600 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
+      <!-- In-App Interactive Preview Frame / Image Container -->
+      <div id="prevModalViewerWrapper" class="w-full bg-stone-100 dark:bg-zinc-950 rounded-lg overflow-hidden border border-stone-200 dark:border-zinc-800 flex items-center justify-center min-h-[300px] max-h-[460px]">
+        <iframe id="prevModalIframe" class="preview-frame hidden w-full h-[440px]" src="" allow="autoplay"></iframe>
+        <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2" src="" alt="Document Preview" />
+        <div id="prevModalFallbackNotice" class="hidden text-center p-8 space-y-3">
+          <i data-lucide="folder-open" class="w-12 h-12 mx-auto text-stone-400"></i>
+          <p class="text-xs text-stone-500 max-w-sm">
+            Live embedded preview is ready. Click below to view the original file directly in Google Drive.
+          </p>
+          <a id="prevModalFallbackLink" href="#" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold">
+            Open in Google Drive <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Metadata Ledger -->
       <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-2 text-stone-600 dark:text-zinc-400">
-          <div>Category: <strong id="prevModalCategory" class="text-stone-900 dark:text-zinc-100">-</strong></div>
-          <div>Subcategory: <strong id="prevModalSubcategory" class="text-stone-900 dark:text-zinc-100">-</strong></div>
-          <div>Year: <strong id="prevModalYear" class="text-stone-900 dark:text-zinc-100">-</strong></div>
-          <div>Priority: <strong id="prevModalPriority" class="text-stone-900 dark:text-zinc-100">-</strong></div>
-          <div>Modified: <strong id="prevModalModified" class="text-stone-900 dark:text-zinc-100">-</strong></div>
-          <div>Database ID: <span id="prevModalDbId" class="text-stone-900 dark:text-zinc-100">-</span></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-stone-600 dark:text-zinc-400 bg-stone-50 dark:bg-zinc-850 p-3 rounded-lg border border-stone-200 dark:border-zinc-800">
+          <div>Category: <strong id="prevModalCategory" class="text-stone-900 dark:text-zinc-100 block truncate">-</strong></div>
+          <div>Subcategory: <strong id="prevModalSubcategory" class="text-stone-900 dark:text-zinc-100 block truncate">-</strong></div>
+          <div>Year: <strong id="prevModalYear" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
+          <div>Priority: <strong id="prevModalPriority" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
+          <div>Modified: <strong id="prevModalModified" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
+          <div>Database ID: <span id="prevModalDbId" class="text-stone-900 dark:text-zinc-100 block font-mono text-[11px]">-</span></div>
         </div>
 
         <div>
           <span class="font-semibold block mb-0.5">Description:</span>
-          <p id="prevModalDescription" class="p-2 rounded bg-stone-50 dark:bg-zinc-800 text-stone-700 dark:text-zinc-300">
+          <p id="prevModalDescription" class="p-2 rounded bg-stone-50 dark:bg-zinc-850 text-stone-700 dark:text-zinc-300">
             No description provided.
           </p>
         </div>
@@ -691,18 +715,39 @@
         </div>
       </div>
 
-      <div class="pt-3 border-t border-stone-200 dark:border-zinc-800 flex items-center justify-between">
-        <button
-          id="prevModalChangePriorityBtn"
-          class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800"
-        >
-          Change Priority
-        </button>
+      <!-- Drive Control Action Toolbar -->
+      <div class="pt-3 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+        
+        <!-- Left Quick Edit Actions -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button
+            id="prevModalRenameBtn"
+            class="px-2.5 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            title="Rename file in Google Drive & Sheets"
+          >
+            <i data-lucide="edit-3" class="w-3.5 h-3.5 text-blue-500"></i> Rename
+          </button>
+          <button
+            id="prevModalMoveBtn"
+            class="px-2.5 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            title="Move document to another category/subcategory folder"
+          >
+            <i data-lucide="folder-input" class="w-3.5 h-3.5 text-emerald-500"></i> Move Folder
+          </button>
+          <button
+            id="prevModalChangePriorityBtn"
+            class="px-2.5 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+          >
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Priority
+          </button>
+        </div>
 
-        <div class="flex items-center gap-2">
+        <!-- Right File Launch Actions -->
+        <div class="flex items-center gap-1.5">
           <button
             id="prevModalDownloadBtn"
-            class="px-3 py-1.5 rounded bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1"
+            class="px-3 py-1.5 rounded bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+            title="Download document (triggers security alert to contact.pulakchakma@gmail.com)"
           >
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
           </button>
@@ -722,7 +767,141 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. TOAST NOTIFICATION CONTAINER -->
+  <!-- 5. RENAME FILE MODAL -->
+  <!-- ========================================================================= -->
+  <div id="renameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
+        <h3 class="font-bold text-sm flex items-center gap-2">
+          <i data-lucide="edit-3" class="w-4 h-4 text-blue-500"></i> Rename Document
+        </h3>
+        <button id="closeRenameModalBtn" class="text-stone-400 hover:text-stone-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="renameFileForm" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Current Name</label>
+          <div id="renameModalCurrentName" class="p-2 rounded bg-stone-100 dark:bg-zinc-800 text-stone-500 text-[11px] truncate font-mono">
+            -
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">New File Name *</label>
+          <input
+            type="text"
+            id="renameModalNewInput"
+            required
+            class="w-full px-3 py-2 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 outline-none focus:border-stone-500"
+          />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-stone-200 dark:border-zinc-800">
+          <button
+            type="button"
+            id="cancelRenameModalBtn"
+            class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="submitRenameModalBtn"
+            class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Save Name
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 6. MOVE FOLDER MODAL -->
+  <!-- ========================================================================= -->
+  <div id="moveModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
+        <h3 class="font-bold text-sm flex items-center gap-2">
+          <i data-lucide="folder-input" class="w-4 h-4 text-emerald-500"></i> Move File to Folder
+        </h3>
+        <button id="closeMoveModalBtn" class="text-stone-400 hover:text-stone-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="moveFileForm" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">File</label>
+          <div id="moveModalFileName" class="p-2 rounded bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-zinc-300 text-[11px] truncate font-bold">
+            -
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Category</label>
+            <select id="moveModalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
+              <!-- Populated via script -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Subcategory</label>
+            <select id="moveModalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
+              <!-- Populated via script -->
+            </select>
+          </div>
+        </div>
+
+        <div id="moveModalPathPreview" class="p-2 rounded bg-stone-100 dark:bg-zinc-800 text-[11px] text-stone-600 dark:text-zinc-400 font-mono">
+          Path: MY INFORMATION / 02_EDUCATION / Certificates
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-stone-200 dark:border-zinc-800">
+          <button
+            type="button"
+            id="cancelMoveModalBtn"
+            class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            id="submitMoveModalBtn"
+            class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5 cursor-pointer"
+          >
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Move File
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 7. CUSTOM CONFIRMATION MODAL -->
+  <!-- ========================================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-5 space-y-3 shadow-xl">
+      <h3 id="confirmModalTitle" class="font-bold text-sm">Confirm Action</h3>
+      <p id="confirmModalMessage" class="text-xs text-stone-600 dark:text-zinc-400">
+        Are you sure you want to proceed?
+      </p>
+      <div class="pt-2 flex justify-end gap-2 border-t border-stone-200 dark:border-zinc-800">
+        <button id="confirmModalCancelBtn" class="px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirmModalAcceptBtn" class="px-3 py-1.5 rounded bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 8. TOAST NOTIFICATION CONTAINER -->
   <!-- ========================================================================= -->
   <div id="toastContainer" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-stone-900 text-stone-100 shadow-xl border border-stone-700 text-xs transition-all">
     <div id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></div>
@@ -730,22 +909,23 @@
       <div id="toastTitle" class="font-bold">Notice</div>
       <div id="toastMessage" class="text-stone-400 text-[11px]">Action completed.</div>
     </div>
-    <button id="toastCloseBtn" class="ml-2 text-stone-400 hover:text-white">
+    <button id="toastCloseBtn" class="ml-2 text-stone-400 hover:text-white cursor-pointer">
       <i data-lucide="x" class="w-3.5 h-3.5"></i>
     </button>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 6. APPLICATION JAVASCRIPT LOGIC -->
+  <!-- 9. APPLICATION JAVASCRIPT LOGIC -->
   <!-- ========================================================================= -->
   <script>
     /**
-     * SEALED CONFIGURATION - Runtime variables for Pulak Chakma
+     * TOP-LEVEL SECURITY SEAL: Frozen immutable configuration
      */
     const SECURE_CONFIG = Object.freeze({
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx8vICysCNdopnqOgO6Zvpi-cSG3d_6DnXiwpASw6xIEXbxzQRh6nIzNzNhA5te7F4Z/exec",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby-wwHacCgtoBfokenpPFB7hcYJ_O2_vKw1wLLPLrcGlg3wXiRFVdL_uxKPvgJjdwjj/exec",
       SUPABASE_URL: "https://mqkumbvzqjolyjmwmgcf.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_efCDMztVXChCA_wW0dszow_JwTcut5N",
+      OWNER_EMAIL: "contact.pulakchakma@gmail.com",
       APP_TITLE: "Pulak Chakma",
       SUBTITLE: "Personal Information Hub · Top-Level Access"
     });
@@ -788,27 +968,25 @@
       }
     });
 
-    // App State Store
     const state = {
       theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
       isAuthenticated: sessionStorage.getItem('pims_session_active') === 'true',
       authToken: sessionStorage.getItem('pims_auth_token') || '',
       userProfile: JSON.parse(sessionStorage.getItem('pims_user_profile') || '{}'),
       
-      // Clean zero-mock data records
       files: [],
-      
       activeTab: 'dashboard',
       searchQuery: '',
       selectedTypeFilter: 'All',
       selectedPriorityFilter: 'All',
       selectedYearFilter: 'All',
-      viewMode: 'grid', // 'grid' | 'table'
+      viewMode: 'grid',
 
       isConnecting: false,
       isConnected: false,
       connectionError: '',
       selectedPreviewFile: null,
+      selectedActionFile: null,
       toastTimer: null,
       mobileMenuOpen: false
     };
@@ -852,7 +1030,6 @@
       applyTheme(newTheme);
     }
 
-    // Encapsulated fetch with retry logic & text/plain body to prevent CORS preflight blocks
     async function fetchBackend(action, payload = {}, retries = 2) {
       let delay = 1000;
       for (let attempt = 0; attempt <= retries; attempt++) {
@@ -972,7 +1149,11 @@
       try {
         const res = await fetchBackend('getFiles');
         if (res && res.success) {
-          state.files = res.data || [];
+          state.files = (res.data || []).map(f => ({
+            ...f,
+            fileName: f.fileName || f.name || 'Untitled',
+            importance: f.importance || 'Normal'
+          }));
           state.isConnected = true;
         } else {
           state.isConnected = false;
@@ -990,57 +1171,20 @@
       }
     }
 
-    /**
-     * Auto-detect and sync files saved directly to Google Drive folders
-     */
-    async function handleAutoDetectDrive(isSilent = false) {
-      if (state.isAutoDetecting) return;
-      state.isAutoDetecting = true;
-
-      const detectBtn = document.getElementById('autoDetectDriveBtn');
-      const detectLabel = document.getElementById('autoDetectLabel');
-      const detectIcon = document.getElementById('autoDetectIcon');
-
-      if (detectLabel && !isSilent) {
-        detectLabel.textContent = 'Scanning Drive...';
-        detectIcon.classList.add('animate-spin');
-      }
-
+    async function handleSyncDrive() {
+      triggerToast('Scanning Drive', 'Checking folders for unindexed files...', 'info');
       try {
         const res = await fetchBackend('syncDrive');
         if (res && res.success) {
-          if (res.added && res.added > 0) {
-            triggerToast('Auto-Detect Complete', `Found and indexed ${res.added} new file(s) from Google Drive!`);
-            await syncFilesFromCloud();
-          } else if (!isSilent) {
-            triggerToast('Drive Up to Date', 'No new unindexed files found in Google Drive folders.', 'info');
-            await syncFilesFromCloud();
-          }
-        } else if (!isSilent) {
-          triggerToast('Detection Notice', res?.error || 'Unable to scan Google Drive folders.', 'error');
+          const added = res.data?.newFilesIndexed || 0;
+          triggerToast('Sync Complete', `Successfully indexed ${added} new file(s) from Drive.`);
+          await syncFilesFromCloud();
+        } else {
+          triggerToast('Sync Notice', res?.error || 'Unable to sync Drive folders.', 'error');
         }
       } catch (err) {
-        if (!isSilent) {
-          triggerToast('Auto-Detect Error', err.message || 'Failed to scan Google Drive.', 'error');
-        }
-      } finally {
-        state.isAutoDetecting = false;
-        if (detectLabel) {
-          detectLabel.textContent = 'Auto-Detect Drive';
-          detectIcon.classList.remove('animate-spin');
-        }
-        lucide.createIcons();
+        triggerToast('Sync Error', err.message || 'Failed to communicate with Apps Script.', 'error');
       }
-    }
-
-    function startAutoDetectCycle() {
-      if (state.autoDetectTimer) clearInterval(state.autoDetectTimer);
-      // Automatically scan Drive every 60 seconds in the background
-      state.autoDetectTimer = setInterval(() => {
-        if (state.isAuthenticated && !state.isAutoDetecting) {
-          handleAutoDetectDrive(true);
-        }
-      }, 60000);
     }
 
     function updateSyncUI() {
@@ -1061,11 +1205,11 @@
 
       if (state.isConnected) {
         syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 transition-colors';
+        syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 transition-colors cursor-pointer';
         connectionBanner.classList.add('hidden');
       } else {
         syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
-        syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors';
+        syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors cursor-pointer';
         
         if (state.connectionError) {
           connectionBanner.classList.remove('hidden');
@@ -1078,25 +1222,21 @@
     async function handleDownloadFile(file) {
       if (!file) return;
 
-      triggerToast('Downloading File', `Preparing ${file.fileName}...`);
+      const fName = file.fileName || file.name;
+      triggerToast('Downloading File', `Preparing ${fName}...`);
 
-      // Direct Google Drive download export
       if (file.driveUrl) {
         const directDownloadUrl = file.driveUrl.replace(/\/view(\?usp=sharing)?$/, '/export?format=download');
         window.open(directDownloadUrl, '_blank', 'noopener,noreferrer');
       }
 
-      // Security Mail Alert: Immediately alert Pulak's email via Google Apps Script MailApp
       try {
-        await fetchBackend('notifyDownload', {
+        await fetchBackend('sendDownloadAlert', {
           fileId: file.id,
-          fileName: file.fileName,
-          category: file.category,
-          year: file.year,
-          timestamp: new Date().toISOString()
+          fileName: fName
         });
       } catch (err) {
-        console.warn('Download alert notification dispatch:', err);
+        console.warn('Security download notification dispatch note:', err);
       }
     }
 
@@ -1120,22 +1260,184 @@
       }
 
       try {
-        await fetchBackend('updateImportance', { id: fileId, importance: nextLevel });
+        await fetchBackend('markImportant', { id: fileId, importance: nextLevel });
       } catch (e) {
         console.warn('Importance update error:', e);
       }
     }
 
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      
+      const acceptBtn = document.getElementById('confirmModalAcceptBtn');
+      const cancelBtn = document.getElementById('confirmModalCancelBtn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        acceptBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      acceptBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+      cancelBtn.onclick = () => cleanup();
+      modal.classList.remove('hidden');
+    }
+
     async function handleDeleteFile(fileId) {
-      state.files = state.files.filter(f => f.id !== fileId);
-      triggerToast('Record Removed', 'File record deleted from index.', 'info');
+      showConfirmModal('Delete Document', 'Are you sure you want to remove this file from your Google Drive and index?', async () => {
+        state.files = state.files.filter(f => f.id !== fileId);
+        triggerToast('Record Removed', 'File record deleted from index.', 'info');
+        renderDashboardData();
+        renderFilteredFiles();
+        if (state.selectedPreviewFile && state.selectedPreviewFile.id === fileId) {
+          closePreviewModal();
+        }
+
+        try {
+          await fetchBackend('deleteFile', { id: fileId });
+        } catch (e) {
+          console.warn('Delete error:', e);
+        }
+      });
+    }
+
+    // Rename handlers
+    function openRenameModal(file) {
+      state.selectedActionFile = file;
+      const fName = file.fileName || file.name;
+      document.getElementById('renameModalCurrentName').textContent = fName;
+      document.getElementById('renameModalNewInput').value = fName;
+      document.getElementById('renameModal').classList.remove('hidden');
+      document.getElementById('renameModalNewInput').focus();
+    }
+
+    function closeRenameModal() {
+      document.getElementById('renameModal').classList.add('hidden');
+      state.selectedActionFile = null;
+    }
+
+    async function submitRename(e) {
+      e.preventDefault();
+      const newName = document.getElementById('renameModalNewInput').value.trim();
+      if (!newName || !state.selectedActionFile) return;
+
+      const file = state.selectedActionFile;
+      const oldName = file.fileName || file.name;
+      file.fileName = newName;
+      file.name = newName;
+      file.modifiedDate = new Date().toISOString().slice(0, 10);
+
+      closeRenameModal();
+      triggerToast('Renaming...', `Updating ${oldName} to ${newName}`);
       renderDashboardData();
       renderFilteredFiles();
 
+      if (state.selectedPreviewFile && state.selectedPreviewFile.id === file.id) {
+        document.getElementById('prevModalFileName').textContent = newName;
+      }
+
       try {
-        await fetchBackend('deleteFile', { id: fileId });
-      } catch (e) {
-        console.warn('Delete error:', e);
+        const res = await fetchBackend('renameFile', {
+          id: file.id,
+          driveId: file.driveId || file.driveFileId,
+          newName: newName
+        });
+        if (res && res.success) {
+          triggerToast('Renamed', 'File name updated in Drive & Sheets.');
+        }
+      } catch (err) {
+        triggerToast('Rename Warning', 'Failed to update remote file name.', 'error');
+      }
+    }
+
+    // Move folder handlers
+    function openMoveModal(file) {
+      state.selectedActionFile = file;
+      const fName = file.fileName || file.name;
+      document.getElementById('moveModalFileName').textContent = fName;
+
+      const catSelect = document.getElementById('moveModalCategorySelect');
+      catSelect.innerHTML = '';
+      Object.keys(CATEGORIES_CONFIG).forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if (file.category === cat) opt.selected = true;
+        catSelect.appendChild(opt);
+      });
+
+      updateMoveSubcategories();
+      document.getElementById('moveModal').classList.remove('hidden');
+    }
+
+    function closeMoveModal() {
+      document.getElementById('moveModal').classList.add('hidden');
+      state.selectedActionFile = null;
+    }
+
+    function updateMoveSubcategories() {
+      const cat = document.getElementById('moveModalCategorySelect').value;
+      const subSelect = document.getElementById('moveModalSubcategorySelect');
+      subSelect.innerHTML = '';
+
+      const subs = CATEGORIES_CONFIG[cat]?.subcategories || [];
+      subs.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        if (state.selectedActionFile?.subcategory === s) opt.selected = true;
+        subSelect.appendChild(opt);
+      });
+
+      updateMovePathPreview();
+    }
+
+    function updateMovePathPreview() {
+      const cat = document.getElementById('moveModalCategorySelect').value;
+      const sub = document.getElementById('moveModalSubcategorySelect').value;
+      const folderName = CATEGORIES_CONFIG[cat]?.folderName || cat;
+      document.getElementById('moveModalPathPreview').textContent = `Path: MY INFORMATION / ${folderName} / ${sub}`;
+    }
+
+    async function submitMove(e) {
+      e.preventDefault();
+      if (!state.selectedActionFile) return;
+
+      const file = state.selectedActionFile;
+      const targetCategory = document.getElementById('moveModalCategorySelect').value;
+      const targetSubcategory = document.getElementById('moveModalSubcategorySelect').value;
+
+      file.category = targetCategory;
+      file.subcategory = targetSubcategory;
+      file.modifiedDate = new Date().toISOString().slice(0, 10);
+
+      closeMoveModal();
+      triggerToast('Moving File...', `Relocating to ${targetCategory}/${targetSubcategory}`);
+      renderDashboardData();
+      renderFilteredFiles();
+
+      if (state.selectedPreviewFile && state.selectedPreviewFile.id === file.id) {
+        document.getElementById('prevModalCategory').textContent = targetCategory;
+        document.getElementById('prevModalSubcategory').textContent = targetSubcategory;
+      }
+
+      try {
+        const res = await fetchBackend('moveFile', {
+          id: file.id,
+          driveId: file.driveId || file.driveFileId,
+          targetCategory: targetCategory,
+          targetSubcategory: targetSubcategory
+        });
+        if (res && res.success) {
+          triggerToast('Moved', 'File relocated in Drive and database updated.');
+        }
+      } catch (err) {
+        triggerToast('Move Warning', 'Could not complete folder relocation on Drive.', 'error');
       }
     }
 
@@ -1166,7 +1468,7 @@
 
         const btn = document.createElement('button');
         btn.setAttribute('data-tab', key.toLowerCase());
-        btn.className = `w-full flex items-center justify-between px-3 py-1.5 rounded-lg font-medium transition-all ${
+        btn.className = `w-full flex items-center justify-between px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
           isCurrent
             ? 'bg-stone-100 dark:bg-zinc-800 font-bold text-stone-900 dark:text-white'
             : 'text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850'
@@ -1192,7 +1494,7 @@
       const projectFiles = state.files.filter(f => f.category === 'Projects').length;
       
       const recent = [...state.files]
-        .sort((a, b) => new Date(b.modifiedDate).getTime() - new Date(a.modifiedDate).getTime())
+        .sort((a, b) => new Date(b.modifiedDate || 0).getTime() - new Date(a.modifiedDate || 0).getTime())
         .slice(0, 10);
 
       document.getElementById('statTotalFiles').textContent = totalFiles;
@@ -1203,7 +1505,7 @@
       document.getElementById('sidebarTotalCount').textContent = totalFiles;
       document.getElementById('sidebarImportantCount').textContent = importantDocs;
 
-      // Render Recent files ledger
+      // Render Recent files list
       const recentContainer = document.getElementById('recentFilesContainer');
       recentContainer.innerHTML = '';
 
@@ -1219,27 +1521,49 @@
         
         recent.forEach(file => {
           const item = document.createElement('div');
+          const fName = file.fileName || file.name;
           item.className = 'p-3.5 hover:bg-stone-50 dark:hover:bg-zinc-800/50 flex items-center justify-between gap-3 cursor-pointer transition-colors';
           item.innerHTML = `
             <div class="min-w-0">
               <div class="font-bold text-xs truncate text-stone-900 dark:text-zinc-100">
-                ${file.fileName}
+                ${fName}
               </div>
               <div class="text-[11px] text-stone-500 mt-0.5">
                 ${file.category} · ${file.subcategory} · Modified ${file.modifiedDate || 'Recently'}
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button class="recent-download-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-stone-600 dark:text-zinc-300" title="Download (triggers security email alert)">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button class="recent-preview-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-stone-600 dark:text-zinc-300 cursor-pointer" title="Preview document">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+              <button class="recent-rename-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-blue-500 cursor-pointer" title="Rename file">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+              </button>
+              <button class="recent-move-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-emerald-500 cursor-pointer" title="Move folder">
+                <i data-lucide="folder-input" class="w-3.5 h-3.5"></i>
+              </button>
+              <button class="recent-download-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-stone-600 dark:text-zinc-300 cursor-pointer" title="Download">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
               </button>
-              <button class="recent-star-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-amber-500" title="Toggle importance">
+              <button class="recent-star-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-amber-500 cursor-pointer" title="Toggle importance">
                 <i data-lucide="star" class="w-3.5 h-3.5 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
               </button>
             </div>
           `;
 
           item.addEventListener('click', () => openPreviewModal(file));
+          item.querySelector('.recent-preview-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPreviewModal(file);
+          });
+          item.querySelector('.recent-rename-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openRenameModal(file);
+          });
+          item.querySelector('.recent-move-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMoveModal(file);
+          });
           item.querySelector('.recent-download-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             handleDownloadFile(file);
@@ -1290,7 +1614,8 @@
 
         if (state.searchQuery.trim()) {
           const q = state.searchQuery.toLowerCase().trim();
-          const matchesName = file.fileName?.toLowerCase().includes(q);
+          const fName = (file.fileName || file.name || '').toLowerCase();
+          const matchesName = fName.includes(q);
           const matchesCat = file.category?.toLowerCase().includes(q);
           const matchesSubcat = file.subcategory?.toLowerCase().includes(q);
           const matchesYear = String(file.year)?.includes(q);
@@ -1338,18 +1663,19 @@
 
         filtered.forEach(file => {
           const card = document.createElement('div');
+          const fName = file.fileName || file.name;
           card.className = 'p-4 rounded-xl bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 hover:border-stone-500 transition-all flex flex-col justify-between cursor-pointer space-y-3 shadow-sm';
           card.innerHTML = `
             <div>
               <div class="flex items-center justify-between text-xs mb-2">
                 <span class="font-semibold text-stone-500">${file.category}</span>
-                <button class="card-star-btn text-amber-500">
+                <button class="card-star-btn text-amber-500 cursor-pointer">
                   <i data-lucide="star" class="w-3.5 h-3.5 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
                 </button>
               </div>
 
-              <div class="font-bold text-sm text-stone-900 dark:text-zinc-100 line-clamp-1" title="${file.fileName}">
-                ${file.fileName}
+              <div class="font-bold text-sm text-stone-900 dark:text-zinc-100 line-clamp-1" title="${fName}">
+                ${fName}
               </div>
 
               <p class="text-xs text-stone-500 line-clamp-2 mt-1">
@@ -1364,15 +1690,21 @@
             </div>
 
             <div class="pt-2 border-t border-stone-200 dark:border-zinc-800 flex items-center justify-between text-[11px] text-stone-500">
-              <span>${file.year || '2026'} · ${file.subcategory}</span>
-              <div class="flex items-center gap-1.5">
-                <button class="card-download-btn p-1 rounded hover:bg-stone-100 dark:hover:bg-zinc-800 text-stone-600 dark:text-zinc-300" title="Download & Send Email Alert">
+              <span class="truncate pr-2">${file.year || '2026'} · ${file.subcategory}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button class="card-preview-btn p-1 rounded hover:bg-stone-100 dark:hover:bg-zinc-800 text-stone-600 dark:text-zinc-300 cursor-pointer" title="Preview document">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="card-rename-btn p-1 rounded hover:bg-stone-100 dark:hover:bg-zinc-800 text-blue-500 cursor-pointer" title="Rename file">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="card-move-btn p-1 rounded hover:bg-stone-100 dark:hover:bg-zinc-800 text-emerald-500 cursor-pointer" title="Move to folder">
+                  <i data-lucide="folder-input" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="card-download-btn p-1 rounded hover:bg-stone-100 dark:hover:bg-zinc-800 text-stone-600 dark:text-zinc-300 cursor-pointer" title="Download">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 </button>
-                <a href="${file.driveUrl || '#'}" target="_blank" rel="noreferrer" class="card-drive-link p-1 hover:text-stone-900 dark:hover:text-white" title="Open in Drive">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-                <button class="card-delete-btn p-1 hover:text-rose-600" title="Delete record">
+                <button class="card-delete-btn p-1 hover:text-rose-600 cursor-pointer" title="Delete record">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -1384,12 +1716,21 @@
             e.stopPropagation();
             handleToggleImportance(file.id);
           });
+          card.querySelector('.card-preview-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPreviewModal(file);
+          });
+          card.querySelector('.card-rename-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openRenameModal(file);
+          });
+          card.querySelector('.card-move-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMoveModal(file);
+          });
           card.querySelector('.card-download-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             handleDownloadFile(file);
-          });
-          card.querySelector('.card-drive-link').addEventListener('click', (e) => {
-            e.stopPropagation();
           });
           card.querySelector('.card-delete-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1404,16 +1745,26 @@
 
         filtered.forEach(file => {
           const tr = document.createElement('tr');
+          const fName = file.fileName || file.name;
           tr.className = 'hover:bg-stone-50 dark:hover:bg-zinc-800/50 cursor-pointer transition-colors';
           tr.innerHTML = `
-            <td class="p-3 font-bold text-stone-900 dark:text-zinc-100">${file.fileName}</td>
+            <td class="p-3 font-bold text-stone-900 dark:text-zinc-100">${fName}</td>
             <td class="p-3 text-stone-600 dark:text-zinc-300">${file.category} · ${file.subcategory}</td>
             <td class="p-3">${file.importance}</td>
             <td class="p-3">${file.year || '-'}</td>
             <td class="p-3">${file.modifiedDate || '-'}</td>
             <td class="p-3 text-right">
-              <div class="flex items-center justify-end gap-2">
-                <button class="tbl-download p-1 text-stone-600 dark:text-zinc-400 hover:text-stone-900" title="Download">
+              <div class="flex items-center justify-end gap-1.5">
+                <button class="tbl-prev p-1 text-stone-600 dark:text-zinc-400 hover:text-stone-900 cursor-pointer" title="Preview">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="tbl-rename p-1 text-blue-500 hover:text-blue-700 cursor-pointer" title="Rename">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="tbl-move p-1 text-emerald-500 hover:text-emerald-700 cursor-pointer" title="Move folder">
+                  <i data-lucide="folder-input" class="w-3.5 h-3.5"></i>
+                </button>
+                <button class="tbl-download p-1 text-stone-600 dark:text-zinc-400 hover:text-stone-900 cursor-pointer" title="Download">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 </button>
                 <a href="${file.driveUrl || '#'}" target="_blank" rel="noreferrer" class="tbl-drive p-1 hover:text-stone-900" title="Open in Drive">
@@ -1424,6 +1775,18 @@
           `;
 
           tr.addEventListener('click', () => openPreviewModal(file));
+          tr.querySelector('.tbl-prev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPreviewModal(file);
+          });
+          tr.querySelector('.tbl-rename').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openRenameModal(file);
+          });
+          tr.querySelector('.tbl-move').addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMoveModal(file);
+          });
           tr.querySelector('.tbl-download').addEventListener('click', (e) => {
             e.stopPropagation();
             handleDownloadFile(file);
@@ -1449,13 +1812,12 @@
       const filesView = document.getElementById('filesViewContainer');
       const heading = document.getElementById('filesViewHeading');
 
-      // Update sidebar active buttons
       document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         const t = btn.getAttribute('data-tab');
         if (t === state.activeTab) {
-          btn.className = 'sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold bg-stone-100 dark:bg-zinc-800 text-stone-900 dark:text-white transition-all';
+          btn.className = 'sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold bg-stone-100 dark:bg-zinc-800 text-stone-900 dark:text-white transition-all cursor-pointer';
         } else {
-          btn.className = 'sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850 transition-all';
+          btn.className = 'sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium text-stone-600 dark:text-zinc-400 hover:bg-stone-50 dark:hover:bg-zinc-850 transition-all cursor-pointer';
         }
       });
 
@@ -1499,13 +1861,12 @@
     }
 
     function setupFilterPills() {
-      // Type Pills
       const typeContainer = document.getElementById('typeFilterPills');
       typeContainer.innerHTML = '';
       ['All', 'PDF', 'Image', 'Document'].forEach(t => {
         const b = document.createElement('button');
         b.textContent = t;
-        b.className = `px-2 py-1 rounded border transition-colors ${state.selectedTypeFilter === t ? 'border-stone-900 dark:border-stone-100 font-bold bg-stone-100 dark:bg-zinc-800' : 'border-stone-200 dark:border-zinc-700'}`;
+        b.className = `px-2 py-1 rounded border transition-colors cursor-pointer ${state.selectedTypeFilter === t ? 'border-stone-900 dark:border-stone-100 font-bold bg-stone-100 dark:bg-zinc-800' : 'border-stone-200 dark:border-zinc-700'}`;
         b.addEventListener('click', () => {
           state.selectedTypeFilter = t;
           setupFilterPills();
@@ -1514,13 +1875,12 @@
         typeContainer.appendChild(b);
       });
 
-      // Priority Pills
       const prioContainer = document.getElementById('priorityFilterPills');
       prioContainer.innerHTML = '';
       ['All', 'Critical', 'Important', 'Normal'].forEach(p => {
         const b = document.createElement('button');
         b.textContent = p;
-        b.className = `px-2 py-1 rounded border transition-colors ${state.selectedPriorityFilter === p ? 'border-stone-900 dark:border-stone-100 font-bold bg-stone-100 dark:bg-zinc-800' : 'border-stone-200 dark:border-zinc-700'}`;
+        b.className = `px-2 py-1 rounded border transition-colors cursor-pointer ${state.selectedPriorityFilter === p ? 'border-stone-900 dark:border-stone-100 font-bold bg-stone-100 dark:bg-zinc-800' : 'border-stone-200 dark:border-zinc-700'}`;
         b.addEventListener('click', () => {
           state.selectedPriorityFilter = p;
           setupFilterPills();
@@ -1544,7 +1904,8 @@
 
     function openPreviewModal(file) {
       state.selectedPreviewFile = file;
-      document.getElementById('prevModalFileName').textContent = file.fileName;
+      const fName = file.fileName || file.name;
+      document.getElementById('prevModalFileName').textContent = fName;
       document.getElementById('prevModalCategory').textContent = file.category || '-';
       document.getElementById('prevModalSubcategory').textContent = file.subcategory || '-';
       document.getElementById('prevModalYear').textContent = file.year || '-';
@@ -1564,6 +1925,30 @@
         });
       }
 
+      const iframe = document.getElementById('prevModalIframe');
+      const img = document.getElementById('prevModalImage');
+      const fallback = document.getElementById('prevModalFallbackNotice');
+      const fallbackLink = document.getElementById('prevModalFallbackLink');
+
+      iframe.classList.add('hidden');
+      img.classList.add('hidden');
+      fallback.classList.add('hidden');
+
+      const driveUrl = file.driveUrl || '';
+      fallbackLink.href = driveUrl;
+
+      // Check if drive URL has preview capability
+      if (driveUrl && driveUrl.includes('drive.google.com')) {
+        const embedUrl = driveUrl.replace(/\/view(\?usp=sharing)?$/, '/preview');
+        iframe.src = embedUrl;
+        iframe.classList.remove('hidden');
+      } else if (file.fileType === 'Image' && file.driveUrl) {
+        img.src = file.driveUrl;
+        img.classList.remove('hidden');
+      } else {
+        fallback.classList.remove('hidden');
+      }
+
       document.getElementById('prevModalDriveLink').href = file.driveUrl || '#';
       document.getElementById('previewModal').classList.remove('hidden');
       lucide.createIcons();
@@ -1571,6 +1956,7 @@
 
     function closePreviewModal() {
       document.getElementById('previewModal').classList.add('hidden');
+      document.getElementById('prevModalIframe').src = '';
       state.selectedPreviewFile = null;
     }
 
@@ -1637,7 +2023,7 @@
         const sizeKb = (file.size / 1024).toFixed(1);
         row.innerHTML = `
           <span class="truncate pr-2">${file.name} (${sizeKb} KB)</span>
-          <button type="button" class="text-rose-500 hover:text-rose-700 shrink-0 font-bold" data-index="${index}">×</button>
+          <button type="button" class="text-rose-500 hover:text-rose-700 shrink-0 font-bold cursor-pointer" data-index="${index}">×</button>
         `;
         row.querySelector('button').addEventListener('click', () => {
           selectedFilesQueue.splice(index, 1);
@@ -1671,11 +2057,9 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Apply theme
       applyTheme(state.theme);
-
-      // Auth state checks
       renderAppStructure();
+      
       if (state.isAuthenticated && state.authToken) {
         syncFilesFromCloud();
       }
@@ -1723,21 +2107,22 @@
       // Quick action buttons
       document.getElementById('qaUploadBtn').addEventListener('click', () => openUploadModal(false));
       document.getElementById('qaBulkUploadBtn').addEventListener('click', () => openUploadModal(true));
+      document.getElementById('qaSyncDriveBtn').addEventListener('click', handleSyncDrive);
       document.getElementById('qaImportantBtn').addEventListener('click', () => switchTab('important'));
       document.getElementById('dashViewAllBtn').addEventListener('click', () => switchTab('files'));
 
       // View mode buttons
       document.getElementById('viewGridBtn').addEventListener('click', () => {
         state.viewMode = 'grid';
-        document.getElementById('viewGridBtn').className = 'px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold';
-        document.getElementById('viewTableBtn').className = 'px-2 py-1 rounded';
+        document.getElementById('viewGridBtn').className = 'px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold cursor-pointer';
+        document.getElementById('viewTableBtn').className = 'px-2 py-1 rounded cursor-pointer';
         renderFilteredFiles();
       });
 
       document.getElementById('viewTableBtn').addEventListener('click', () => {
         state.viewMode = 'table';
-        document.getElementById('viewTableBtn').className = 'px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold';
-        document.getElementById('viewGridBtn').className = 'px-2 py-1 rounded';
+        document.getElementById('viewTableBtn').className = 'px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold cursor-pointer';
+        document.getElementById('viewGridBtn').className = 'px-2 py-1 rounded cursor-pointer';
         renderFilteredFiles();
       });
 
@@ -1791,7 +2176,6 @@
         }
       });
 
-      // Bulk & Single Upload Submit Handler
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         
@@ -1841,7 +2225,10 @@
           if (currentFile instanceof File) {
             base64Data = await new Promise((resolve) => {
               const reader = new FileReader();
-              reader.onloadend = () => resolve(reader.result?.split(',')[1]);
+              reader.onloadend = () => {
+                const res = reader.result;
+                resolve(res && res.includes(',') ? res.split(',')[1] : res);
+              };
               reader.readAsDataURL(currentFile);
             });
           }
@@ -1849,6 +2236,7 @@
           const newRecord = {
             id: `PIMS-${Math.floor(1000 + Math.random() * 9000)}`,
             fileName,
+            name: fileName,
             category,
             subcategory,
             fileType,
@@ -1864,15 +2252,16 @@
           };
 
           try {
-            const res = await fetchBackend('upload', {
+            const res = await fetchBackend('uploadFile', {
               ...newRecord,
               categoryFolderName: CATEGORIES_CONFIG[category]?.folderName,
-              base64Data,
+              base64: base64Data,
               mimeType: currentFile.type || 'application/octet-stream'
             });
             if (res && res.data) {
               newRecord.id = res.data.id || newRecord.id;
               newRecord.driveUrl = res.data.driveUrl || newRecord.driveUrl;
+              newRecord.driveId = res.data.driveId || newRecord.driveFileId;
             }
           } catch (err) {
             console.warn('Backend upload note for ' + fileName, err);
@@ -1899,6 +2288,16 @@
 
       // Preview Modal controls
       document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
+      document.getElementById('prevModalRenameBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile) {
+          openRenameModal(state.selectedPreviewFile);
+        }
+      });
+      document.getElementById('prevModalMoveBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile) {
+          openMoveModal(state.selectedPreviewFile);
+        }
+      });
       document.getElementById('prevModalChangePriorityBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) {
           handleToggleImportance(state.selectedPreviewFile.id);
@@ -1909,6 +2308,18 @@
           handleDownloadFile(state.selectedPreviewFile);
         }
       });
+
+      // Rename Modal listeners
+      document.getElementById('closeRenameModalBtn').addEventListener('click', closeRenameModal);
+      document.getElementById('cancelRenameModalBtn').addEventListener('click', closeRenameModal);
+      document.getElementById('renameFileForm').addEventListener('submit', submitRename);
+
+      // Move Modal listeners
+      document.getElementById('closeMoveModalBtn').addEventListener('click', closeMoveModal);
+      document.getElementById('cancelMoveModalBtn').addEventListener('click', closeMoveModal);
+      document.getElementById('moveModalCategorySelect').addEventListener('change', updateMoveSubcategories);
+      document.getElementById('moveModalSubcategorySelect').addEventListener('change', updateMovePathPreview);
+      document.getElementById('moveFileForm').addEventListener('submit', submitMove);
 
       // Toast close
       document.getElementById('toastCloseBtn').addEventListener('click', () => {
