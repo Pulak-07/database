@@ -57,7 +57,7 @@
 <body class="bg-[#faf9f6] text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col transition-colors duration-150 selection:bg-stone-300 dark:selection:bg-zinc-700">
 
   <!-- ========================================================================= -->
-  <!-- 1. N SCREEN CONTAINER (Rendered when unauthenticated) -->
+  <!-- 1. LOGIN SCREEN CONTAINER (Rendered when unauthenticated) -->
   <!-- ========================================================================= -->
   <div id="loginSection" class="min-h-screen flex flex-col justify-center items-center px-4 relative">
     
@@ -75,12 +75,22 @@
     </div>
 
     <!-- Login Card -->
-o    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 rounded-xl p-8 shadow-sm space-y-6">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 rounded-xl p-8 shadow-sm space-y-6">
       
       <!-- Personal Monogram Logo & Title -->
       <div class="text-center space-y-3">
-        <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-full border-2 border-dashed border-stone-400 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-stone-100 dark:bg-zinc-800/80">
-          <span class="text-xl font-bold text-stone-700 dark:text-zinc-300 tracking-wider">PC</span>
+        <!-- Replace 'logo.png' below with your actual image path or URL -->
+        <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-full border border-stone-300 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-stone-100 dark:bg-zinc-800/80 shadow-inner">
+          <img
+            id="loginLogoImg"
+            src="https://mqkumbvzqjolyjmwmgcf.supabase.co/storage/v1/object/sign/data/report%20/pulak%20nature.jpeg?token=eyJraWQiOiIwODFmOGZiMC05MDIwLTQ2NTEtOGY0OC1jZjFiODhhOTNlYTgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkYXRhL3JlcG9ydCAvcHVsYWsgbmF0dXJlLmpwZWciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzg5MTQwMjU1LCJleHAiOjI2NTMxNDAyNTV9.iIZSY6fJlvpa0xLug8mAU5AOz49RgSS_3uBt6ZvtICE"
+            alt="Pulak Chakma"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; document.getElementById('loginLogoFallback').classList.remove('hidden');"
+          />
+          <span id="loginLogoFallback" class="hidden text-xl font-bold text-stone-700 dark:text-zinc-300 tracking-wider">
+            PC
+          </span>
         </div>
 
         <div>
@@ -112,7 +122,7 @@ o    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-stone-3
               type="email"
               id="inputLoginEmail"
               required
-              placeholder="mail adress"
+              placeholder="contact@pulakchakma.dev.cv"
               class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-stone-900 dark:text-zinc-100 text-xs outline-none focus:border-stone-600 dark:focus:border-zinc-400"
             />
           </div>
@@ -168,8 +178,15 @@ o    <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-stone-3
         </button>
 
         <div id="brandHeaderBtn" class="flex items-center gap-2.5 cursor-pointer select-none">
-          <div id="headerLogoSlot" class="w-9 h-9 rounded-lg border border-stone-400 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs">
-            <span>PC</span>
+          <!-- Replace 'logo.png' below with your actual image path or URL -->
+          <div id="headerLogoSlot" class="w-9 h-9 rounded-full border border-stone-300 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs">
+            <img
+              src="logo.png"
+              alt="PC"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden">PC</span>
           </div>
 
           <div>
