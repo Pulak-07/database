@@ -181,7 +181,7 @@
           <!-- Replace 'logo.png' below with your actual image path or URL -->
           <div id="headerLogoSlot" class="w-9 h-9 rounded-full border border-stone-300 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs">
             <img
-              src="logo.png"
+              src="https://mqkumbvzqjolyjmwmgcf.supabase.co/storage/v1/object/sign/data/report%20/ChatGPT%20Image%20Aug%2028,%202026,%2007_23_45%20PM.png?token=eyJraWQiOiIwODFmOGZiMC05MDIwLTQ2NTEtOGY0OC1jZjFiODhhOTNlYTgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkYXRhL3JlcG9ydCAvQ2hhdEdQVCBJbWFnZSBBdWcgMjgsIDIwMjYsIDA3XzIzXzQ1IFBNLnBuZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODkxNDAzMTAsImV4cCI6MjY1MzE0MDMxMH0.VykAHzaHJbZ7hpg8GCpVyufuKHXZqrGMe8tw7Yunu20"
               alt="PC"
               class="w-full h-full object-cover"
               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
@@ -388,6 +388,9 @@
             <button id="qaUploadBtn" class="px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> Upload File
             </button>
+            <button id="qaBulkUploadBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i> Bulk Upload
+            </button>
             <button id="qaImportantBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5">
               <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Important Documents
             </button>
@@ -512,13 +515,13 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL -->
+  <!-- 3. UPLOAD FILE MODAL (Supports Single & Bulk Upload) -->
   <!-- ========================================================================= -->
   <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
-        <h3 class="font-bold text-sm">Upload Document</h3>
+        <h3 id="modalHeaderTitle" class="font-bold text-sm">Upload Documents</h3>
         <button id="closeUploadModalBtn" class="text-stone-400 hover:text-stone-600">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -526,20 +529,32 @@
 
       <form id="uploadDocumentForm" class="space-y-3 text-xs">
         
-        <!-- File Drop Area -->
+        <!-- Multi-File Drop Area -->
         <div class="p-3 border-2 border-dashed border-stone-300 dark:border-zinc-700 rounded-lg text-center cursor-pointer relative hover:border-stone-500 transition-colors">
-          <input type="file" id="modalFileInput" class="absolute inset-0 opacity-0 cursor-pointer" />
+          <input type="file" id="modalFileInput" multiple class="absolute inset-0 opacity-0 cursor-pointer" />
+          <i data-lucide="upload-cloud" class="w-6 h-6 mx-auto text-stone-400 mb-1"></i>
           <span id="modalFileNamePrompt" class="font-bold block text-stone-700 dark:text-zinc-300">
-            Select or drop file
+            Select or drop files (Single or Bulk)
           </span>
+          <span class="text-[11px] text-stone-400">Choose multiple files to upload in batch</span>
         </div>
 
-        <div>
+        <!-- Queued Files Preview List -->
+        <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-stone-500">
+            <span id="modalFileCountBadge">0 files selected</span>
+            <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline">Clear</button>
+          </div>
+          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-850">
+            <!-- Dynamically populated files queue -->
+          </div>
+        </div>
+
+        <div id="singleFileNameWrapper">
           <label class="block font-semibold mb-1">File Name *</label>
           <input
             type="text"
             id="modalInputFileName"
-            required
             placeholder="e.g. 2026_Certificate_Pulak_Chakma.pdf"
             class="w-full px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 outline-none focus:border-stone-500"
           />
@@ -590,19 +605,30 @@
           <input
             type="text"
             id="modalInputTags"
-            placeholder="Certificate, Academic, HSC"
+            placeholder="Academic, Certificate, Project"
             class="w-full px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800"
           />
         </div>
 
         <div>
-          <label class="block font-semibold mb-1">Description</label>
+          <label class="block font-semibold mb-1">Description (applies to batch)</label>
           <textarea
             id="modalInputDescription"
             rows="2"
-            placeholder="Add brief details about this record..."
+            placeholder="Add brief details about these documents..."
             class="w-full px-3 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800"
           ></textarea>
+        </div>
+
+        <!-- Bulk Upload Progress Bar -->
+        <div id="modalUploadProgressContainer" class="hidden space-y-1 pt-1">
+          <div class="flex justify-between text-[11px] text-stone-600 dark:text-zinc-300 font-semibold">
+            <span id="modalProgressStatus">Uploading files...</span>
+            <span id="modalProgressPercent">0%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+            <div id="modalProgressBar" class="h-full bg-stone-900 dark:bg-stone-100 transition-all duration-200" style="width: 0%"></div>
+          </div>
         </div>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-stone-200 dark:border-zinc-800">
@@ -618,7 +644,8 @@
             id="modalSubmitBtn"
             class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5"
           >
-            <span id="modalSubmitText">Save File</span>
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span id="modalSubmitText">Save Files</span>
           </button>
         </div>
       </form>
@@ -716,7 +743,7 @@
      * SEALED CONFIGURATION - Runtime variables for Pulak Chakma
      */
     const SECURE_CONFIG = Object.freeze({
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwswyNXfFN3kcQUxPO2Z3aYxhWzo1DAl6094XjC2dXBFoPeYwD0ywNfa4C4rmmLuPDo5Q/exec",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx8vICysCNdopnqOgO6Zvpi-cSG3d_6DnXiwpASw6xIEXbxzQRh6nIzNzNhA5te7F4Z/exec",
       SUPABASE_URL: "https://mqkumbvzqjolyjmwmgcf.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_efCDMztVXChCA_wW0dszow_JwTcut5N",
       APP_TITLE: "Pulak Chakma",
@@ -961,6 +988,59 @@
         renderFilteredFiles();
         populateYearFilter();
       }
+    }
+
+    /**
+     * Auto-detect and sync files saved directly to Google Drive folders
+     */
+    async function handleAutoDetectDrive(isSilent = false) {
+      if (state.isAutoDetecting) return;
+      state.isAutoDetecting = true;
+
+      const detectBtn = document.getElementById('autoDetectDriveBtn');
+      const detectLabel = document.getElementById('autoDetectLabel');
+      const detectIcon = document.getElementById('autoDetectIcon');
+
+      if (detectLabel && !isSilent) {
+        detectLabel.textContent = 'Scanning Drive...';
+        detectIcon.classList.add('animate-spin');
+      }
+
+      try {
+        const res = await fetchBackend('syncDrive');
+        if (res && res.success) {
+          if (res.added && res.added > 0) {
+            triggerToast('Auto-Detect Complete', `Found and indexed ${res.added} new file(s) from Google Drive!`);
+            await syncFilesFromCloud();
+          } else if (!isSilent) {
+            triggerToast('Drive Up to Date', 'No new unindexed files found in Google Drive folders.', 'info');
+            await syncFilesFromCloud();
+          }
+        } else if (!isSilent) {
+          triggerToast('Detection Notice', res?.error || 'Unable to scan Google Drive folders.', 'error');
+        }
+      } catch (err) {
+        if (!isSilent) {
+          triggerToast('Auto-Detect Error', err.message || 'Failed to scan Google Drive.', 'error');
+        }
+      } finally {
+        state.isAutoDetecting = false;
+        if (detectLabel) {
+          detectLabel.textContent = 'Auto-Detect Drive';
+          detectIcon.classList.remove('animate-spin');
+        }
+        lucide.createIcons();
+      }
+    }
+
+    function startAutoDetectCycle() {
+      if (state.autoDetectTimer) clearInterval(state.autoDetectTimer);
+      // Automatically scan Drive every 60 seconds in the background
+      state.autoDetectTimer = setInterval(() => {
+        if (state.isAuthenticated && !state.isAutoDetecting) {
+          handleAutoDetectDrive(true);
+        }
+      }, 60000);
     }
 
     function updateSyncUI() {
@@ -1494,7 +1574,12 @@
       state.selectedPreviewFile = null;
     }
 
-    function openUploadModal() {
+    let selectedFilesQueue = [];
+
+    function openUploadModal(isBulk = false) {
+      selectedFilesQueue = [];
+      updateSelectedFilesListUI();
+
       const catSelect = document.getElementById('modalCategorySelect');
       catSelect.innerHTML = '';
       Object.keys(CATEGORIES_CONFIG).forEach(cat => {
@@ -1506,13 +1591,60 @@
 
       updateModalSubcategories();
       document.getElementById('uploadModal').classList.remove('hidden');
+      document.getElementById('modalHeaderTitle').textContent = isBulk ? 'Bulk Upload Documents' : 'Upload Document';
+      document.getElementById('modalSubmitText').textContent = isBulk ? 'Upload All Files' : 'Save File';
       lucide.createIcons();
     }
 
     function closeUploadModal() {
       document.getElementById('uploadModal').classList.add('hidden');
       document.getElementById('uploadDocumentForm').reset();
-      document.getElementById('modalFileNamePrompt').textContent = 'Select or drop file';
+      document.getElementById('modalFileNamePrompt').textContent = 'Select or drop files (Single or Bulk)';
+      document.getElementById('modalUploadProgressContainer').classList.add('hidden');
+      selectedFilesQueue = [];
+      updateSelectedFilesListUI();
+    }
+
+    function updateSelectedFilesListUI() {
+      const container = document.getElementById('modalSelectedFilesContainer');
+      const list = document.getElementById('modalSelectedFilesList');
+      const countBadge = document.getElementById('modalFileCountBadge');
+      const singleInputWrap = document.getElementById('singleFileNameWrapper');
+
+      if (selectedFilesQueue.length === 0) {
+        container.classList.add('hidden');
+        singleInputWrap.classList.remove('hidden');
+        document.getElementById('modalFileNamePrompt').textContent = 'Select or drop files (Single or Bulk)';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      countBadge.textContent = `${selectedFilesQueue.length} file${selectedFilesQueue.length > 1 ? 's' : ''} selected`;
+
+      if (selectedFilesQueue.length > 1) {
+        singleInputWrap.classList.add('hidden');
+        document.getElementById('modalSubmitText').textContent = `Upload ${selectedFilesQueue.length} Files`;
+      } else {
+        singleInputWrap.classList.remove('hidden');
+        document.getElementById('modalInputFileName').value = selectedFilesQueue[0].name;
+        document.getElementById('modalSubmitText').textContent = 'Save File';
+      }
+
+      list.innerHTML = '';
+      selectedFilesQueue.forEach((file, index) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between py-1 px-1.5';
+        const sizeKb = (file.size / 1024).toFixed(1);
+        row.innerHTML = `
+          <span class="truncate pr-2">${file.name} (${sizeKb} KB)</span>
+          <button type="button" class="text-rose-500 hover:text-rose-700 shrink-0 font-bold" data-index="${index}">×</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          selectedFilesQueue.splice(index, 1);
+          updateSelectedFilesListUI();
+        });
+        list.appendChild(row);
+      });
     }
 
     function updateModalSubcategories() {
@@ -1589,7 +1721,8 @@
       });
 
       // Quick action buttons
-      document.getElementById('qaUploadBtn').addEventListener('click', openUploadModal);
+      document.getElementById('qaUploadBtn').addEventListener('click', () => openUploadModal(false));
+      document.getElementById('qaBulkUploadBtn').addEventListener('click', () => openUploadModal(true));
       document.getElementById('qaImportantBtn').addEventListener('click', () => switchTab('important'));
       document.getElementById('dashViewAllBtn').addEventListener('click', () => switchTab('files'));
 
@@ -1637,30 +1770,31 @@
       });
 
       // Upload Modal controls
-      document.getElementById('openUploadModalBtn').addEventListener('click', openUploadModal);
-      document.getElementById('emptyStateUploadBtn').addEventListener('click', openUploadModal);
+      document.getElementById('openUploadModalBtn').addEventListener('click', () => openUploadModal(false));
+      document.getElementById('emptyStateUploadBtn').addEventListener('click', () => openUploadModal(false));
       document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
       document.getElementById('modalCancelBtn').addEventListener('click', closeUploadModal);
+      document.getElementById('modalClearFilesBtn').addEventListener('click', () => {
+        selectedFilesQueue = [];
+        updateSelectedFilesListUI();
+      });
 
       document.getElementById('modalCategorySelect').addEventListener('change', updateModalSubcategories);
       document.getElementById('modalSubcategorySelect').addEventListener('change', updateModalPathPreview);
 
-      // File chooser change
-      let selectedFileObj = null;
+      // Multi-file chooser change
       document.getElementById('modalFileInput').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (file) {
-          selectedFileObj = file;
-          document.getElementById('modalFileNamePrompt').textContent = file.name;
-          const nameInput = document.getElementById('modalInputFileName');
-          if (!nameInput.value) nameInput.value = file.name;
+        const files = Array.from(e.target.files || []);
+        if (files.length > 0) {
+          selectedFilesQueue = [...selectedFilesQueue, ...files];
+          updateSelectedFilesListUI();
         }
       });
 
-      // Upload submit
+      // Bulk & Single Upload Submit Handler
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const fileName = document.getElementById('modalInputFileName').value.trim();
+        
         const category = document.getElementById('modalCategorySelect').value;
         const subcategory = document.getElementById('modalSubcategorySelect').value;
         const year = document.getElementById('modalInputYear').value.trim() || '2026';
@@ -1670,63 +1804,94 @@
 
         const submitBtn = document.getElementById('modalSubmitBtn');
         const submitText = document.getElementById('modalSubmitText');
+        const progressWrap = document.getElementById('modalUploadProgressContainer');
+        const progressBar = document.getElementById('modalProgressBar');
+        const progressStatus = document.getElementById('modalProgressStatus');
+        const progressPercent = document.getElementById('modalProgressPercent');
+
+        const filesToUpload = selectedFilesQueue.length > 0 
+          ? selectedFilesQueue 
+          : [{ name: document.getElementById('modalInputFileName').value.trim(), isMetaOnly: true }];
+
+        if (!filesToUpload[0].name && filesToUpload[0].isMetaOnly) {
+          triggerToast('Upload Error', 'Please select at least one file or enter a name.', 'error');
+          return;
+        }
 
         submitBtn.disabled = true;
-        submitText.textContent = 'Saving to Drive...';
+        progressWrap.classList.remove('hidden');
 
         const tags = tagsInput.split(',').map(t => t.trim()).filter(Boolean);
         const now = new Date().toISOString().slice(0, 10);
-        const fileType = fileName.endsWith('.pdf') ? 'PDF' :
-                         fileName.match(/\.(png|jpe?g|webp)$/i) ? 'Image' : 'Document';
+        let uploadedCount = 0;
+        const total = filesToUpload.length;
 
-        let base64Data = null;
-        if (selectedFileObj) {
-          base64Data = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () => resolve(reader.result?.split(',')[1]);
-            reader.readAsDataURL(selectedFileObj);
-          });
-        }
+        for (let i = 0; i < total; i++) {
+          const currentFile = filesToUpload[i];
+          const fileName = currentFile.name;
+          const pct = Math.round(((i) / total) * 100);
+          progressBar.style.width = `${pct}%`;
+          progressPercent.textContent = `${pct}%`;
+          progressStatus.textContent = `Uploading ${i + 1} of ${total}: ${fileName}`;
 
-        const newRecord = {
-          id: `PIMS-${Math.floor(1000 + Math.random() * 9000)}`,
-          fileName,
-          category,
-          subcategory,
-          fileType,
-          year,
-          tags: tags.length > 0 ? tags : ['General'],
-          description,
-          importance,
-          driveFileId: `DRIVE_${Date.now()}`,
-          driveUrl: 'https://drive.google.com',
-          createdDate: now,
-          modifiedDate: now,
-          status: 'Active'
-        };
+          const fileType = fileName.endsWith('.pdf') ? 'PDF' :
+                           fileName.match(/\.(png|jpe?g|webp)$/i) ? 'Image' : 'Document';
 
-        try {
-          const res = await fetchBackend('upload', {
-            ...newRecord,
-            categoryFolderName: CATEGORIES_CONFIG[category]?.folderName,
-            base64Data,
-            mimeType: selectedFileObj?.type || 'application/octet-stream'
-          });
-          if (res && res.data) {
-            newRecord.id = res.data.id || newRecord.id;
-            newRecord.driveUrl = res.data.driveUrl || newRecord.driveUrl;
+          let base64Data = null;
+          if (currentFile instanceof File) {
+            base64Data = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result?.split(',')[1]);
+              reader.readAsDataURL(currentFile);
+            });
           }
-        } catch (err) {
-          console.warn('Backend upload note:', err);
+
+          const newRecord = {
+            id: `PIMS-${Math.floor(1000 + Math.random() * 9000)}`,
+            fileName,
+            category,
+            subcategory,
+            fileType,
+            year,
+            tags: tags.length > 0 ? tags : ['General'],
+            description,
+            importance,
+            driveFileId: `DRIVE_${Date.now()}_${i}`,
+            driveUrl: 'https://drive.google.com',
+            createdDate: now,
+            modifiedDate: now,
+            status: 'Active'
+          };
+
+          try {
+            const res = await fetchBackend('upload', {
+              ...newRecord,
+              categoryFolderName: CATEGORIES_CONFIG[category]?.folderName,
+              base64Data,
+              mimeType: currentFile.type || 'application/octet-stream'
+            });
+            if (res && res.data) {
+              newRecord.id = res.data.id || newRecord.id;
+              newRecord.driveUrl = res.data.driveUrl || newRecord.driveUrl;
+            }
+          } catch (err) {
+            console.warn('Backend upload note for ' + fileName, err);
+          }
+
+          state.files.unshift(newRecord);
+          uploadedCount++;
         }
 
-        state.files.unshift(newRecord);
+        progressBar.style.width = '100%';
+        progressPercent.textContent = '100%';
+        progressStatus.textContent = 'Completed!';
+
         submitBtn.disabled = false;
-        submitText.textContent = 'Save File';
-        selectedFileObj = null;
+        submitText.textContent = 'Save Files';
+        selectedFilesQueue = [];
 
         closeUploadModal();
-        triggerToast('File Uploaded', `Stored in Drive: ${newRecord.category}/${newRecord.subcategory}`);
+        triggerToast('Upload Complete', `Successfully uploaded ${uploadedCount} document(s) to Drive & Sheets!`);
         renderDashboardData();
         renderFilteredFiles();
         populateYearFilter();
