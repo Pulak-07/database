@@ -16,12 +16,8 @@
             serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif']
           },
           colors: {
-            stone: {
-              850: '#22201e'
-            },
-            zinc: {
-              850: '#202024'
-            }
+            stone: { 850: '#22201e' },
+            zinc: { 850: '#202024' }
           }
         }
       }
@@ -31,8 +27,10 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
+  <!-- Supabase JS Client CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <style>
-    /* Executive Times New Roman Styling */
     *, html, body {
       font-family: "Times New Roman", Times, Georgia, serif !important;
     }
@@ -62,7 +60,7 @@
 <body class="bg-[#faf9f6] text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col transition-colors duration-150 selection:bg-stone-300 dark:selection:bg-zinc-700">
 
   <!-- ========================================================================= -->
-  <!-- 1. LOGIN SCREEN CONTAINER -->
+  <!-- 1. LOGIN SCREEN CONTAINER (SUPABASE AUTH) -->
   <!-- ========================================================================= -->
   <div id="loginSection" class="min-h-screen flex flex-col justify-center items-center px-4 relative">
     
@@ -85,14 +83,7 @@
       <!-- Personal Monogram Logo & Title -->
       <div class="text-center space-y-3">
         <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-full border border-stone-300 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-stone-100 dark:bg-zinc-800/80 shadow-inner">
-          <img
-            id="loginLogoImg"
-            src="https://mqkumbvzqjolyjmwmgcf.supabase.co/storage/v1/object/sign/data/report%20/ChatGPT%20Image%20Aug%2028,%202026,%2007_23_45%20PM.png?token=eyJraWQiOiIwODFmOGZiMC05MDIwLTQ2NTEtOGY0OC1jZjFiODhhOTNlYTgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkYXRhL3JlcG9ydCAvQ2hhdEdQVCBJbWFnZSBBdWcgMjgsIDIwMjYsIDA3XzIzXzQ1IFBNLnBuZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODkxNDAzMTAsImV4cCI6MjY1MzE0MDMxMH0.VykAHzaHJbZ7hpg8GCpVyufuKHXZqrGMe8tw7Yunu20"
-            alt="Pulak Chakma"
-            class="w-full h-full object-cover"
-            onerror="this.style.display='none'; document.getElementById('loginLogoFallback').classList.remove('hidden');"
-          />
-          <span id="loginLogoFallback" class="hidden text-xl font-bold text-stone-700 dark:text-zinc-300 tracking-wider">
+          <span class="text-xl font-bold text-stone-700 dark:text-zinc-300 tracking-wider">
             PC
           </span>
         </div>
@@ -102,7 +93,7 @@
             Pulak Chakma
           </h1>
           <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5" id="loginSubtitle">
-            Personal Information Hub · Top-Level Access
+            Personal Information Hub · Supabase & Drive Synchronized
           </p>
         </div>
       </div>
@@ -118,7 +109,7 @@
 
         <div>
           <label class="block text-xs font-semibold mb-1 text-stone-700 dark:text-zinc-300">
-            User ID / Email
+            User Email (Supabase Auth)
           </label>
           <div class="relative">
             <i data-lucide="mail" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -126,7 +117,8 @@
               type="email"
               id="inputLoginEmail"
               required
-              placeholder="mail address or id"
+              value=""
+              placeholder="name@domain.com"
               class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-stone-900 dark:text-zinc-100 text-xs outline-none focus:border-stone-600 dark:focus:border-zinc-400"
             />
           </div>
@@ -151,15 +143,16 @@
         <button
           type="submit"
           id="loginSubmitBtn"
-          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-stone-100 dark:text-stone-900 font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2 mt-4 cursor-pointer"
+          class="w-full py-2.5 px-4 rounded-lg bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-stone-100 dark:text-stone-900 font-bold text-xs uppercase tracking-wider transition-all shadow flex items-center justify-center gap-2 cursor-pointer"
         >
           <i data-lucide="shield" id="loginBtnIcon" class="w-3.5 h-3.5"></i>
           <span id="loginBtnText">Sign In</span>
         </button>
       </form>
 
-      <div class="text-center text-[11px] text-stone-400 dark:text-zinc-500 pt-2 border-t border-stone-100 dark:border-zinc-800">
-        Encrypted Session · Restricted to Owner
+      <div class="text-center text-[11px] text-stone-400 dark:text-zinc-500 pt-2 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between">
+        <span>Supabase Storage · Auto Save</span>
+        <span>Drive Co-Sync</span>
       </div>
     </div>
   </div>
@@ -182,14 +175,8 @@
         </button>
 
         <div id="brandHeaderBtn" class="flex items-center gap-2.5 cursor-pointer select-none">
-          <div id="headerLogoSlot" class="w-9 h-9 rounded-full border border-stone-300 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs">
-            <img
-              src="https://mqkumbvzqjolyjmwmgcf.supabase.co/storage/v1/object/sign/data/report%20/ChatGPT%20Image%20Aug%2028,%202026,%2007_23_45%20PM.png?token=eyJraWQiOiIwODFmOGZiMC05MDIwLTQ2NTEtOGY0OC1jZjFiODhhOTNlYTgiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJkYXRhL3JlcG9ydCAvQ2hhdEdQVCBJbWFnZSBBdWcgMjgsIDIwMjYsIDA3XzIzXzQ1IFBNLnBuZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODkxNDAzMTAsImV4cCI6MjY1MzE0MDMxMH0.VykAHzaHJbZ7hpg8GCpVyufuKHXZqrGMe8tw7Yunu20"
-              alt="PC"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            />
-            <span class="hidden">PC</span>
+          <div class="w-9 h-9 rounded-full border border-stone-300 dark:border-zinc-700 overflow-hidden bg-stone-100 dark:bg-zinc-800 flex items-center justify-center font-bold text-xs text-stone-800 dark:text-stone-200">
+            PC
           </div>
 
           <div>
@@ -197,7 +184,7 @@
               Pulak Chakma
             </div>
             <span class="text-[11px] text-stone-500 dark:text-zinc-400">
-              Personal Information Hub
+              Personal Information Hub (Supabase & Drive)
             </span>
           </div>
         </div>
@@ -222,14 +209,15 @@
       <!-- Header Controls -->
       <div class="flex items-center gap-2">
         
-        <!-- Live Sync Status Button -->
+        <!-- Live Sync Status Button with Failover Health Indicator -->
         <button
           id="syncCloudBtn"
           class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors cursor-pointer"
-          title="Click to fetch latest files from Google Apps Script"
+          title="Click to sync and cross-backup Supabase & Google Drive records"
         >
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          <span id="syncStatusLabel">Offline / Tap to Sync</span>
+          <span id="syncStatusLabel">Dual DB Check...</span>
+          <span id="failoverBadge" class="hidden text-[9px] px-1 py-0.2 rounded bg-rose-200 dark:bg-rose-900 text-rose-800 dark:text-rose-200 font-bold ml-1 uppercase">Backup Active</span>
           <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3 h-3 ml-0.5"></i>
         </button>
 
@@ -238,7 +226,7 @@
           id="openUploadModalBtn"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-stone-100 dark:hover:bg-white text-white dark:text-stone-900 text-xs font-semibold shadow-sm transition-all cursor-pointer"
         >
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
           <span>Upload</span>
         </button>
 
@@ -322,9 +310,19 @@
         </div>
 
         <!-- Sidebar Footer Status -->
-        <div class="p-3 border-t border-stone-200 dark:border-zinc-800 text-[11px] text-stone-400 dark:text-zinc-500 flex items-center justify-between">
-          <span>Root: MY INFORMATION</span>
-          <span>Drive Control</span>
+        <div class="p-3 border-t border-stone-200 dark:border-zinc-800 text-[11px] text-stone-400 dark:text-zinc-500 space-y-1">
+          <div class="flex items-center justify-between">
+            <span>Supabase DB:</span>
+            <span id="sidebarSupabaseStatus" class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Checking...</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Google Drive:</span>
+            <span id="sidebarDriveStatus" class="font-mono text-blue-600 dark:text-blue-400 font-semibold">Checking...</span>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-stone-100 dark:border-zinc-850">
+            <span>Redundancy:</span>
+            <span id="sidebarRedundancyStatus" class="text-stone-700 dark:text-zinc-300 font-medium">Auto-Failover</span>
+          </div>
         </div>
       </aside>
 
@@ -338,17 +336,17 @@
         <div class="pb-3 border-b border-stone-300 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h1 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-zinc-100">
-              Good morning, Pulak 👋
+              Welcome back, Pulak 👋
             </h1>
             <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
-              Everything important, organized in one place.
+              Files auto-saved in Supabase Storage and mirrored with Google Drive.
             </p>
           </div>
 
           <!-- Backend Notice Indicator -->
           <div id="connectionBanner" class="hidden p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs flex items-center gap-2">
-            <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
-            <span id="connectionBannerText">Connecting to Google Sheets index...</span>
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+            <span id="connectionBannerText">Connecting Supabase & Drive index...</span>
           </div>
         </div>
 
@@ -360,7 +358,7 @@
             <div data-target="files" class="stat-card p-5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 cursor-pointer hover:border-stone-500 transition-colors shadow-sm">
               <div class="text-xs font-semibold uppercase text-stone-400">Total Files</div>
               <div class="text-3xl font-bold mt-2" id="statTotalFiles">0</div>
-              <div class="text-[11px] text-stone-500 mt-1">Indexed in Sheets</div>
+              <div class="text-[11px] text-stone-500 mt-1">Supabase & Drive</div>
             </div>
 
             <div data-target="important" class="stat-card p-5 rounded-xl bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 cursor-pointer hover:border-amber-500 transition-colors shadow-sm">
@@ -388,13 +386,13 @@
               Quick Actions:
             </span>
             <button id="qaUploadBtn" class="px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Upload File
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Upload Document
             </button>
             <button id="qaBulkUploadBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i> Bulk Upload
             </button>
             <button id="qaSyncDriveBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i> Sync Drive
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i> Sync Both Databases
             </button>
             <button id="qaImportantBtn" class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
               <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Important Documents
@@ -405,7 +403,7 @@
               rel="noreferrer"
               class="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800 text-xs font-semibold flex items-center gap-1.5 text-stone-700 dark:text-stone-300"
             >
-              <i data-lucide="folder-open" class="w-3.5 h-3.5 text-blue-500"></i> Open Google Drive
+              <i data-lucide="folder-open" class="w-3.5 h-3.5 text-blue-500"></i> Google Drive
             </a>
           </div>
 
@@ -464,14 +462,10 @@
           <!-- Multi-Criteria Filter Bar -->
           <div class="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
             <span class="text-stone-400 font-semibold mr-1">Type:</span>
-            <div id="typeFilterPills" class="flex items-center gap-1">
-              <!-- Type Pills -->
-            </div>
+            <div id="typeFilterPills" class="flex items-center gap-1"></div>
 
             <span class="text-stone-400 font-semibold ml-2 mr-1">Priority:</span>
-            <div id="priorityFilterPills" class="flex items-center gap-1">
-              <!-- Priority Pills -->
-            </div>
+            <div id="priorityFilterPills" class="flex items-center gap-1"></div>
 
             <select id="yearFilterDropdown" class="px-2 py-1 rounded border border-stone-300 dark:border-zinc-700 bg-transparent text-xs ml-auto">
               <option value="All">Year: All</option>
@@ -479,9 +473,7 @@
           </div>
 
           <!-- Dynamic File List Outlet (Grid View) -->
-          <div id="fileCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Rendered cards -->
-          </div>
+          <div id="fileCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
           <!-- Table View Outlet -->
           <div id="fileTableWrapper" class="hidden bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 overflow-hidden shadow-sm overflow-x-auto">
@@ -492,13 +484,11 @@
                   <th class="p-3">Category</th>
                   <th class="p-3">Priority</th>
                   <th class="p-3">Year</th>
-                  <th class="p-3">Modified</th>
+                  <th class="p-3">Storage Engine</th>
                   <th class="p-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="fileTableBody" class="divide-y divide-stone-200 dark:divide-zinc-800">
-                <!-- Rendered rows -->
-              </tbody>
+              <tbody id="fileTableBody" class="divide-y divide-stone-200 dark:divide-zinc-800"></tbody>
             </table>
           </div>
 
@@ -507,7 +497,7 @@
             <div class="text-2xl">📂</div>
             <h3 class="font-bold text-sm">No files found</h3>
             <p class="text-xs text-stone-500 max-w-sm mx-auto">
-              No records match the current filter or your Google Drive index is currently empty.
+              No records match your filter. Upload documents to automatically store them in Supabase Storage and sync with Google Drive.
             </p>
             <button id="emptyStateUploadBtn" class="mt-3 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold cursor-pointer">
               Upload Document
@@ -520,13 +510,13 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL (Single & Bulk) -->
+  <!-- 3. UPLOAD FILE MODAL (Single & Bulk with Supabase Storage) -->
   <!-- ========================================================================= -->
   <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-2 border-b border-stone-200 dark:border-zinc-800">
-        <h3 id="modalHeaderTitle" class="font-bold text-sm">Upload Documents</h3>
+        <h3 id="modalHeaderTitle" class="font-bold text-sm">Upload Documents to Supabase</h3>
         <button id="closeUploadModalBtn" class="text-stone-400 hover:text-stone-600 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -541,7 +531,7 @@
           <span id="modalFileNamePrompt" class="font-bold block text-stone-700 dark:text-zinc-300">
             Select or drop files (Single or Bulk)
           </span>
-          <span class="text-[11px] text-stone-400">Choose multiple files to upload in batch</span>
+          <span class="text-[11px] text-stone-400">Auto-stored in Supabase Bucket 'documents' + Drive Sync</span>
         </div>
 
         <!-- Queued Files Preview List -->
@@ -550,9 +540,7 @@
             <span id="modalFileCountBadge">0 files selected</span>
             <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear</button>
           </div>
-          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-850">
-            <!-- Dynamically populated files queue -->
-          </div>
+          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-850"></div>
         </div>
 
         <div id="singleFileNameWrapper">
@@ -568,15 +556,13 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-semibold mb-1">Category</label>
-            <select id="modalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
-              <!-- Populated via script -->
+            <select id="modalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850">
             </select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1">Subcategory</label>
-            <select id="modalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
-              <!-- Dynamically loaded based on category -->
+            <select id="modalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850">
             </select>
           </div>
         </div>
@@ -597,7 +583,7 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">Priority</label>
-            <select id="modalPrioritySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
+            <select id="modalPrioritySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850">
               <option value="Critical">Critical (⭐⭐⭐)</option>
               <option value="Important">Important (⭐⭐)</option>
               <option value="Normal" selected>Normal (⭐)</option>
@@ -625,10 +611,25 @@
           ></textarea>
         </div>
 
+        <!-- Upload Destination Option -->
+        <div class="p-2.5 rounded-lg border border-stone-200 dark:border-zinc-750 bg-stone-50 dark:bg-zinc-850 space-y-1">
+          <span class="block font-semibold text-[11px]">Storage Synchronization:</span>
+          <div class="flex items-center gap-3 text-[11px]">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="syncSupabaseCheck" checked disabled class="accent-emerald-600" />
+              <span>Supabase Storage (Default)</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="syncDriveCheck" checked class="accent-blue-600" />
+              <span>Google Drive Mirror</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Bulk Upload Progress Bar -->
         <div id="modalUploadProgressContainer" class="hidden space-y-1 pt-1">
           <div class="flex justify-between text-[11px] text-stone-600 dark:text-zinc-300 font-semibold">
-            <span id="modalProgressStatus">Uploading files...</span>
+            <span id="modalProgressStatus">Uploading files to Supabase...</span>
             <span id="modalProgressPercent">0%</span>
           </div>
           <div class="w-full h-2 bg-stone-200 dark:bg-zinc-700 rounded-full overflow-hidden">
@@ -650,7 +651,7 @@
             class="px-4 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span id="modalSubmitText">Save Files</span>
+            <span id="modalSubmitText">Upload & Save</span>
           </button>
         </div>
       </form>
@@ -681,11 +682,16 @@
         <div id="prevModalFallbackNotice" class="hidden text-center p-8 space-y-3">
           <i data-lucide="folder-open" class="w-12 h-12 mx-auto text-stone-400"></i>
           <p class="text-xs text-stone-500 max-w-sm">
-            Live embedded preview is ready. Click below to view the original file directly in Google Drive.
+            Document stored in cloud storage. Choose a destination below to open or download.
           </p>
-          <a id="prevModalFallbackLink" href="#" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold">
-            Open in Google Drive <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
+          <div class="flex items-center justify-center gap-2">
+            <a id="prevModalSupabaseLink" href="#" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+              Open in Supabase <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a id="prevModalDriveLink" href="#" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-semibold">
+              Open in Drive <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -697,7 +703,7 @@
           <div>Year: <strong id="prevModalYear" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
           <div>Priority: <strong id="prevModalPriority" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
           <div>Modified: <strong id="prevModalModified" class="text-stone-900 dark:text-zinc-100 block">-</strong></div>
-          <div>Database ID: <span id="prevModalDbId" class="text-stone-900 dark:text-zinc-100 block font-mono text-[11px]">-</span></div>
+          <div>Engine: <span id="prevModalEngine" class="text-emerald-700 dark:text-emerald-400 block font-semibold text-[11px]">-</span></div>
         </div>
 
         <div>
@@ -709,28 +715,22 @@
 
         <div>
           <span class="font-semibold block mb-1">Tags:</span>
-          <div id="prevModalTagsContainer" class="flex flex-wrap gap-1">
-            <!-- Tag pills -->
-          </div>
+          <div id="prevModalTagsContainer" class="flex flex-wrap gap-1"></div>
         </div>
       </div>
 
-      <!-- Drive Control Action Toolbar -->
+      <!-- File Actions Toolbar -->
       <div class="pt-3 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-        
-        <!-- Left Quick Edit Actions -->
         <div class="flex items-center gap-1.5 flex-wrap">
           <button
             id="prevModalRenameBtn"
             class="px-2.5 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
-            title="Rename file in Google Drive & Sheets"
           >
             <i data-lucide="edit-3" class="w-3.5 h-3.5 text-blue-500"></i> Rename
           </button>
           <button
             id="prevModalMoveBtn"
             class="px-2.5 py-1.5 rounded border border-stone-300 dark:border-zinc-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
-            title="Move document to another category/subcategory folder"
           >
             <i data-lucide="folder-input" class="w-3.5 h-3.5 text-emerald-500"></i> Move Folder
           </button>
@@ -742,23 +742,21 @@
           </button>
         </div>
 
-        <!-- Right File Launch Actions -->
         <div class="flex items-center gap-1.5">
           <button
             id="prevModalDownloadBtn"
             class="px-3 py-1.5 rounded bg-stone-100 dark:bg-zinc-800 hover:bg-stone-200 dark:hover:bg-zinc-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
-            title="Download document (triggers security alert to contact.pulakchakma@gmail.com)"
           >
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
           </button>
           <a
-            id="prevModalDriveLink"
+            id="prevModalSupabaseBtn"
             href="#"
             target="_blank"
             rel="noreferrer"
-            class="px-3 py-1.5 rounded bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1"
+            class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1"
           >
-            Open in Drive <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            Supabase File <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
         </div>
       </div>
@@ -843,15 +841,13 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Category</label>
-            <select id="moveModalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
-              <!-- Populated via script -->
+            <select id="moveModalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850">
             </select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Subcategory</label>
-            <select id="moveModalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800">
-              <!-- Populated via script -->
+            <select id="moveModalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850">
             </select>
           </div>
         </div>
@@ -915,20 +911,32 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 9. APPLICATION JAVASCRIPT LOGIC -->
+  <!-- 9. APPLICATION JAVASCRIPT LOGIC (SUPABASE + GOOGLE DRIVE) -->
   <!-- ========================================================================= -->
   <script>
     /**
-     * TOP-LEVEL SECURITY SEAL: Frozen immutable configuration
+     * CONFIGURATION WITH PROVIDED SUPABASE URL & PUBLISHABLE KEY + DRIVE BACKEND
      */
     const SECURE_CONFIG = Object.freeze({
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby-wwHacCgtoBfokenpPFB7hcYJ_O2_vKw1wLLPLrcGlg3wXiRFVdL_uxKPvgJjdwjj/exec",
-      SUPABASE_URL: "https://mqkumbvzqjolyjmwmgcf.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_efCDMztVXChCA_wW0dszow_JwTcut5N",
+      SUPABASE_URL: "https://sqeivyyniloljnjkoqih.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable__h4EhpKAG54e7W2yg-yNuw_KTUnABjE",
+      STORAGE_BUCKET: "documents",
+      TABLE_NAME: "documents",
       OWNER_EMAIL: "contact.pulakchakma@gmail.com",
       APP_TITLE: "Pulak Chakma",
       SUBTITLE: "Personal Information Hub · Top-Level Access"
     });
+
+    // Initialize Supabase Client
+    let supabaseClient = null;
+    try {
+      if (window.supabase) {
+        supabaseClient = window.supabase.createClient(SECURE_CONFIG.SUPABASE_URL, SECURE_CONFIG.SUPABASE_ANON_KEY);
+      }
+    } catch (e) {
+      console.error('Supabase Client initialization error:', e);
+    }
 
     const CATEGORIES_CONFIG = Object.freeze({
       Education: {
@@ -988,7 +996,10 @@
       selectedPreviewFile: null,
       selectedActionFile: null,
       toastTimer: null,
-      mobileMenuOpen: false
+      mobileMenuOpen: false,
+
+      supabaseHealth: 'unknown', // 'online' | 'offline' | 'unknown'
+      driveHealth: 'unknown'     // 'online' | 'offline' | 'unknown'
     };
 
     function triggerToast(title, message, type = 'success') {
@@ -1030,8 +1041,7 @@
       applyTheme(newTheme);
     }
 
-    async function fetchBackend(action, payload = {}, retries = 2) {
-      let delay = 1000;
+    async function fetchBackend(action, payload = {}, retries = 1) {
       for (let attempt = 0; attempt <= retries; attempt++) {
         try {
           const response = await fetch(SECURE_CONFIG.APPS_SCRIPT_URL, {
@@ -1044,20 +1054,19 @@
             })
           });
 
-          if (!response.ok) {
-            throw new Error(`Server returned HTTP ${response.status}`);
-          }
-
-          const data = await response.json();
-          return data;
+          if (!response.ok) throw new Error(`Server returned HTTP ${response.status}`);
+          return await response.json();
         } catch (err) {
-          if (attempt === retries) throw err;
-          await new Promise(res => setTimeout(res, delay));
-          delay *= 2;
+          if (attempt === retries) {
+            console.warn('Apps Script backend request notice:', err.message);
+            return { success: false, error: err.message };
+          }
+          await new Promise(res => setTimeout(res, 800));
         }
       }
     }
 
+    // SUPABASE AUTHENTICATION
     async function handleLogin(email, password) {
       const errorBanner = document.getElementById('loginErrorBanner');
       const errorMsg = document.getElementById('loginErrorMessage');
@@ -1080,38 +1089,53 @@
       lucide.createIcons();
 
       try {
-        const authEndpoint = `${SECURE_CONFIG.SUPABASE_URL.replace(/\/+$/, '')}/auth/v1/token?grant_type=password`;
-        const response = await fetch(authEndpoint, {
-          method: 'POST',
-          headers: {
-            'apikey': SECURE_CONFIG.SUPABASE_ANON_KEY,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
+        let authUser = null;
+        let token = '';
+
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({
             email: email.trim(),
             password: password
-          })
-        });
+          });
 
-        const authData = await response.json();
+          if (error) throw error;
+          authUser = data.user;
+          token = data.session?.access_token || '';
+        } else {
+          // Direct Supabase Auth REST fallback
+          const authEndpoint = `${SECURE_CONFIG.SUPABASE_URL.replace(/\/+$/, '')}/auth/v1/token?grant_type=password`;
+          const response = await fetch(authEndpoint, {
+            method: 'POST',
+            headers: {
+              'apikey': SECURE_CONFIG.SUPABASE_ANON_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              email: email.trim(),
+              password: password
+            })
+          });
 
-        if (!response.ok || !authData.access_token) {
-          throw new Error(authData.error_description || authData.msg || authData.message || 'Invalid credentials or unauthorized access.');
+          const authData = await response.json();
+          if (!response.ok || !authData.access_token) {
+            throw new Error(authData.error_description || authData.msg || authData.message || 'Invalid credentials or unauthorized access.');
+          }
+          token = authData.access_token;
+          authUser = authData.user;
         }
 
-        const token = authData.access_token;
         sessionStorage.setItem('pims_session_active', 'true');
         sessionStorage.setItem('pims_auth_token', token);
         sessionStorage.setItem('pims_user_profile', JSON.stringify({
-          email: authData.user?.email || email.trim(),
-          id: authData.user?.id
+          email: authUser?.email || email.trim(),
+          id: authUser?.id
         }));
 
         state.isAuthenticated = true;
         state.authToken = token;
         state.userProfile = {
-          email: authData.user?.email || email.trim(),
-          id: authData.user?.id
+          email: authUser?.email || email.trim(),
+          id: authUser?.id
         };
 
         triggerToast('Access Granted', 'Supabase session authenticated.');
@@ -1130,6 +1154,9 @@
     }
 
     function handleLogout() {
+      if (supabaseClient) {
+        supabaseClient.auth.signOut().catch(() => {});
+      }
       sessionStorage.removeItem('pims_session_active');
       sessionStorage.removeItem('pims_auth_token');
       sessionStorage.removeItem('pims_user_profile');
@@ -1141,50 +1168,194 @@
       triggerToast('Logged Out', 'Security session terminated.', 'info');
     }
 
+    // DUAL DATABASE SYNC & RESILIENT FAILOVER BACKUP LOGIC
     async function syncFilesFromCloud() {
       state.isConnecting = true;
       state.connectionError = '';
       updateSyncUI();
 
+      let supabaseRecords = [];
+      let driveRecords = [];
+      let supabaseOk = false;
+      let driveOk = false;
+
+      // 1. Attempt Fetch from Supabase Table
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from(SECURE_CONFIG.TABLE_NAME)
+            .select('*')
+            .order('created_at', { ascending: false });
+
+          if (error) {
+            console.warn('Supabase fetch failed:', error.message);
+            state.supabaseHealth = 'offline';
+          } else if (Array.isArray(data)) {
+            supabaseOk = true;
+            state.supabaseHealth = 'online';
+            supabaseRecords = data.map(item => ({
+              id: item.id,
+              fileName: item.file_name,
+              name: item.file_name,
+              category: item.category,
+              subcategory: item.subcategory,
+              fileType: item.file_type || 'Document',
+              year: item.year || '2026',
+              importance: item.importance || 'Normal',
+              tags: item.tags || [],
+              description: item.description || '',
+              storagePath: item.storage_path,
+              storageUrl: item.storage_url,
+              driveFileId: item.drive_file_id,
+              driveUrl: item.drive_url,
+              modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
+              engine: item.storage_url && item.drive_url ? 'Supabase + Drive' : item.storage_url ? 'Supabase Storage' : 'Drive Backup'
+            }));
+          }
+        } catch (supErr) {
+          console.warn('Supabase connection error:', supErr.message);
+          state.supabaseHealth = 'offline';
+        }
+      } else {
+        state.supabaseHealth = 'offline';
+      }
+
+      // 2. Attempt Fetch from Google Drive / Apps Script
       try {
         const res = await fetchBackend('getFiles');
-        if (res && res.success) {
-          state.files = (res.data || []).map(f => ({
+        if (res && res.success && Array.isArray(res.data)) {
+          driveOk = true;
+          state.driveHealth = 'online';
+          driveRecords = res.data.map(f => ({
             ...f,
             fileName: f.fileName || f.name || 'Untitled',
-            importance: f.importance || 'Normal'
+            importance: f.importance || 'Normal',
+            engine: 'Drive'
           }));
-          state.isConnected = true;
         } else {
-          state.isConnected = false;
-          state.connectionError = res?.error || 'Unable to retrieve records from Google Sheets.';
+          console.warn('Google Drive fetch failed:', res?.error || 'Invalid response');
+          state.driveHealth = 'offline';
         }
-      } catch (err) {
-        state.isConnected = false;
-        state.connectionError = err.message || 'Connection to Apps Script failed.';
-      } finally {
-        state.isConnecting = false;
-        updateSyncUI();
-        renderDashboardData();
-        renderFilteredFiles();
-        populateYearFilter();
+      } catch (drvErr) {
+        console.warn('Google Drive connection error:', drvErr.message);
+        state.driveHealth = 'offline';
       }
+
+      // 3. Automated Cross-Backup Reconciliation if both are reachable
+      if (supabaseOk && driveOk) {
+        // Backup missing Drive files into Supabase Cloud
+        const driveFilesToSync = driveRecords.filter(df => {
+          const driveKey = (df.fileName || df.name || '').trim().toLowerCase();
+          return !supabaseRecords.some(sf => sf.fileName.trim().toLowerCase() === driveKey);
+        });
+
+        if (driveFilesToSync.length > 0) {
+          const rowsToInsert = driveFilesToSync.map(df => {
+            const rawName = df.fileName || df.name || 'Untitled_Document';
+            const guessedType = rawName.endsWith('.pdf') ? 'PDF' :
+                                rawName.match(/\.(png|jpe?g|webp|gif)$/i) ? 'Image' : 'Document';
+            return {
+              id: df.id || `DRV-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`,
+              file_name: rawName,
+              category: df.category || 'Personal',
+              subcategory: df.subcategory || 'General',
+              file_type: df.fileType || guessedType,
+              year: df.year || '2026',
+              importance: df.importance || 'Normal',
+              tags: Array.isArray(df.tags) && df.tags.length > 0 ? df.tags : ['GoogleDriveBackup'],
+              description: df.description || 'Auto-backed up from Google Drive into Supabase',
+              drive_file_id: df.driveId || df.driveFileId || '',
+              drive_url: df.driveUrl || '',
+              storage_path: df.storagePath || '',
+              storage_url: df.storageUrl || '',
+              file_size: df.fileSize || 0
+            };
+          });
+
+          try {
+            await supabaseClient.from(SECURE_CONFIG.TABLE_NAME).upsert(rowsToInsert, { onConflict: 'id', ignoreDuplicates: true });
+            rowsToInsert.forEach(item => {
+              supabaseRecords.push({
+                id: item.id,
+                fileName: item.file_name,
+                name: item.file_name,
+                category: item.category,
+                subcategory: item.subcategory,
+                fileType: item.file_type,
+                year: item.year,
+                importance: item.importance,
+                tags: item.tags,
+                description: item.description,
+                storagePath: item.storage_path,
+                storageUrl: item.storage_url,
+                driveFileId: item.drive_file_id,
+                driveUrl: item.drive_url,
+                modifiedDate: new Date().toISOString().slice(0, 10),
+                engine: 'Supabase + Drive'
+              });
+            });
+          } catch (syncErr) {
+            console.warn('Sync Drive into Supabase error:', syncErr);
+          }
+        }
+      }
+
+      // 4. Failover Resolution & Data Assembly
+      if (!supabaseOk && driveOk) {
+        // FAILOVER TO DRIVE BACKUP
+        state.files = driveRecords;
+        state.isConnected = true;
+        state.connectionError = 'Supabase unreachable. Operating in Google Drive failover backup mode.';
+        triggerToast('Failover Active', 'Supabase offline. Google Drive backup is serving your files.', 'info');
+      } else if (supabaseOk && !driveOk) {
+        // FAILOVER TO SUPABASE BACKUP
+        state.files = supabaseRecords;
+        state.isConnected = true;
+        state.connectionError = 'Google Drive unreachable. Operating in Supabase Cloud failover backup mode.';
+        triggerToast('Failover Active', 'Google Drive offline. Supabase cloud is serving your files.', 'info');
+      } else if (supabaseOk && driveOk) {
+        // DUAL HEALTHY MERGE
+        const mergedMap = new Map();
+        supabaseRecords.forEach(f => mergedMap.set(f.fileName.toLowerCase(), f));
+        driveRecords.forEach(f => {
+          const key = f.fileName.toLowerCase();
+          if (mergedMap.has(key)) {
+            const existing = mergedMap.get(key);
+            existing.driveUrl = existing.driveUrl || f.driveUrl;
+            existing.driveFileId = existing.driveFileId || f.driveId || f.driveFileId;
+            existing.engine = 'Supabase + Drive';
+          } else {
+            mergedMap.set(key, f);
+          }
+        });
+        state.files = Array.from(mergedMap.values());
+        state.isConnected = true;
+      } else {
+        // BOTH FAILED
+        state.isConnected = false;
+        state.connectionError = 'Both Supabase and Google Drive are temporarily unreachable.';
+        triggerToast('Connection Alert', 'Both databases failed to respond. Please check internet connection.', 'error');
+      }
+
+      state.isConnecting = false;
+      updateSyncUI();
+      renderDashboardData();
+      renderFilteredFiles();
+      populateYearFilter();
     }
 
     async function handleSyncDrive() {
-      triggerToast('Scanning Drive', 'Checking folders for unindexed files...', 'info');
+      triggerToast('Scanning Both Clouds', 'Reconciling data between Supabase and Google Drive backups...', 'info');
       try {
         const res = await fetchBackend('syncDrive');
         if (res && res.success) {
           const added = res.data?.newFilesIndexed || 0;
-          triggerToast('Sync Complete', `Successfully indexed ${added} new file(s) from Drive.`);
-          await syncFilesFromCloud();
-        } else {
-          triggerToast('Sync Notice', res?.error || 'Unable to sync Drive folders.', 'error');
+          triggerToast('Sync Complete', `Indexed ${added} files. Reconciling with Supabase backup...`);
         }
       } catch (err) {
-        triggerToast('Sync Error', err.message || 'Failed to communicate with Apps Script.', 'error');
+        console.warn('Google Drive scan note:', err.message);
       }
+      await syncFilesFromCloud();
     }
 
     function updateSyncUI() {
@@ -1192,28 +1363,64 @@
       const syncDot = document.getElementById('syncDot');
       const syncLabel = document.getElementById('syncStatusLabel');
       const syncIcon = document.getElementById('syncSpinnerIcon');
+      const failoverBadge = document.getElementById('failoverBadge');
       const connectionBanner = document.getElementById('connectionBanner');
       const connectionBannerText = document.getElementById('connectionBannerText');
+      const sbStatus = document.getElementById('sidebarSupabaseStatus');
+      const drvStatus = document.getElementById('sidebarDriveStatus');
+      const redundancyStatus = document.getElementById('sidebarRedundancyStatus');
+
+      // Sidebar Health text
+      if (sbStatus) {
+        sbStatus.textContent = state.supabaseHealth === 'online' ? 'Online' : state.supabaseHealth === 'offline' ? 'Offline' : 'Checking';
+        sbStatus.className = `font-mono font-semibold ${state.supabaseHealth === 'online' ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+      }
+      if (drvStatus) {
+        drvStatus.textContent = state.driveHealth === 'online' ? 'Online' : state.driveHealth === 'offline' ? 'Offline' : 'Checking';
+        drvStatus.className = `font-mono font-semibold ${state.driveHealth === 'online' ? 'text-blue-600 dark:text-blue-400' : 'text-rose-600 dark:text-rose-400'}`;
+      }
+
+      const isBothUp = state.supabaseHealth === 'online' && state.driveHealth === 'online';
+      const isOneDown = (state.supabaseHealth === 'offline' || state.driveHealth === 'offline') && state.isConnected;
+
+      if (redundancyStatus) {
+        redundancyStatus.textContent = isBothUp ? 'Dual Redundancy Active' : isOneDown ? 'Single Failover Mode' : 'Offline';
+        redundancyStatus.className = isBothUp ? 'text-emerald-600 font-bold' : isOneDown ? 'text-amber-600 font-bold' : 'text-rose-600 font-bold';
+      }
 
       if (state.isConnecting) {
         syncLabel.textContent = 'Syncing...';
         syncIcon.classList.add('animate-spin');
       } else {
         syncIcon.classList.remove('animate-spin');
-        syncLabel.textContent = state.isConnected ? 'Connected' : 'Offline / Tap to Sync';
+        if (isBothUp) {
+          syncLabel.textContent = 'Dual Clouds Healthy';
+          failoverBadge.classList.add('hidden');
+        } else if (isOneDown) {
+          syncLabel.textContent = state.supabaseHealth === 'online' ? 'Supabase Active' : 'Drive Active';
+          failoverBadge.classList.remove('hidden');
+          failoverBadge.textContent = 'Failover Active';
+        } else {
+          syncLabel.textContent = 'Clouds Offline';
+          failoverBadge.classList.add('hidden');
+        }
       }
 
-      if (state.isConnected) {
+      if (isBothUp) {
         syncDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
         syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 transition-colors cursor-pointer';
         connectionBanner.classList.add('hidden');
-      } else {
+      } else if (isOneDown) {
         syncDot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
         syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 transition-colors cursor-pointer';
-        
+        connectionBanner.classList.remove('hidden');
+        connectionBannerText.textContent = state.connectionError || 'One database is unreachable. Automatic backup failover engaged.';
+      } else {
+        syncDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        syncBtn.className = 'hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border bg-rose-50 text-rose-800 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800 transition-colors cursor-pointer';
         if (state.connectionError) {
           connectionBanner.classList.remove('hidden');
-          connectionBannerText.textContent = `Backend notice: ${state.connectionError}`;
+          connectionBannerText.textContent = state.connectionError;
         }
       }
       lucide.createIcons();
@@ -1221,11 +1428,18 @@
 
     async function handleDownloadFile(file) {
       if (!file) return;
-
       const fName = file.fileName || file.name;
       triggerToast('Downloading File', `Preparing ${fName}...`);
 
-      if (file.driveUrl) {
+      if (file.storageUrl) {
+        const downloadLink = document.createElement('a');
+        downloadLink.href = file.storageUrl;
+        downloadLink.download = fName;
+        downloadLink.target = '_blank';
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+      } else if (file.driveUrl) {
         const directDownloadUrl = file.driveUrl.replace(/\/view(\?usp=sharing)?$/, '/export?format=download');
         window.open(directDownloadUrl, '_blank', 'noopener,noreferrer');
       }
@@ -1259,10 +1473,21 @@
         document.getElementById('prevModalPriority').textContent = nextLevel;
       }
 
+      // Update Supabase
+      if (supabaseClient) {
+        supabaseClient
+          .from(SECURE_CONFIG.TABLE_NAME)
+          .update({ importance: nextLevel })
+          .eq('id', fileId)
+          .then()
+          .catch(err => console.warn('Supabase priority update notice:', err));
+      }
+
+      // Update Google Drive
       try {
         await fetchBackend('markImportant', { id: fileId, importance: nextLevel });
       } catch (e) {
-        console.warn('Importance update error:', e);
+        console.warn('Drive priority update notice:', e);
       }
     }
 
@@ -1289,19 +1514,31 @@
     }
 
     async function handleDeleteFile(fileId) {
-      showConfirmModal('Delete Document', 'Are you sure you want to remove this file from your Google Drive and index?', async () => {
+      const file = state.files.find(f => f.id === fileId);
+      showConfirmModal('Delete Document', 'Are you sure you want to remove this file from Supabase and Google Drive?', async () => {
         state.files = state.files.filter(f => f.id !== fileId);
-        triggerToast('Record Removed', 'File record deleted from index.', 'info');
+        triggerToast('Record Removed', 'File record deleted.', 'info');
         renderDashboardData();
         renderFilteredFiles();
         if (state.selectedPreviewFile && state.selectedPreviewFile.id === fileId) {
           closePreviewModal();
         }
 
+        // Delete from Supabase Storage & Table
+        if (supabaseClient && file?.storagePath) {
+          try {
+            await supabaseClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
+            await supabaseClient.from(SECURE_CONFIG.TABLE_NAME).delete().eq('id', fileId);
+          } catch (supDel) {
+            console.warn('Supabase storage delete notice:', supDel);
+          }
+        }
+
+        // Delete from Google Apps Script
         try {
           await fetchBackend('deleteFile', { id: fileId });
         } catch (e) {
-          console.warn('Delete error:', e);
+          console.warn('Drive delete error:', e);
         }
       });
     }
@@ -1341,17 +1578,24 @@
         document.getElementById('prevModalFileName').textContent = newName;
       }
 
+      // Update Supabase
+      if (supabaseClient) {
+        supabaseClient
+          .from(SECURE_CONFIG.TABLE_NAME)
+          .update({ file_name: newName })
+          .eq('id', file.id)
+          .then();
+      }
+
+      // Update Drive
       try {
-        const res = await fetchBackend('renameFile', {
+        await fetchBackend('renameFile', {
           id: file.id,
           driveId: file.driveId || file.driveFileId,
           newName: newName
         });
-        if (res && res.success) {
-          triggerToast('Renamed', 'File name updated in Drive & Sheets.');
-        }
       } catch (err) {
-        triggerToast('Rename Warning', 'Failed to update remote file name.', 'error');
+        console.warn('Drive rename note:', err);
       }
     }
 
@@ -1426,18 +1670,25 @@
         document.getElementById('prevModalSubcategory').textContent = targetSubcategory;
       }
 
+      // Update Supabase
+      if (supabaseClient) {
+        supabaseClient
+          .from(SECURE_CONFIG.TABLE_NAME)
+          .update({ category: targetCategory, subcategory: targetSubcategory })
+          .eq('id', file.id)
+          .then();
+      }
+
+      // Update Drive
       try {
-        const res = await fetchBackend('moveFile', {
+        await fetchBackend('moveFile', {
           id: file.id,
           driveId: file.driveId || file.driveFileId,
           targetCategory: targetCategory,
           targetSubcategory: targetSubcategory
         });
-        if (res && res.success) {
-          triggerToast('Moved', 'File relocated in Drive and database updated.');
-        }
       } catch (err) {
-        triggerToast('Move Warning', 'Could not complete folder relocation on Drive.', 'error');
+        console.warn('Drive move note:', err);
       }
     }
 
@@ -1512,7 +1763,7 @@
       if (recent.length === 0) {
         recentContainer.innerHTML = `
           <div class="p-8 rounded-xl border border-dashed border-stone-300 dark:border-zinc-800 text-center text-xs text-stone-400">
-            No files indexed yet. Upload a document to populate your Google Sheets database.
+            No files indexed yet. Upload a document to automatically populate Supabase Storage and Google Drive.
           </div>
         `;
       } else {
@@ -1525,8 +1776,9 @@
           item.className = 'p-3.5 hover:bg-stone-50 dark:hover:bg-zinc-800/50 flex items-center justify-between gap-3 cursor-pointer transition-colors';
           item.innerHTML = `
             <div class="min-w-0">
-              <div class="font-bold text-xs truncate text-stone-900 dark:text-zinc-100">
-                ${fName}
+              <div class="font-bold text-xs truncate text-stone-900 dark:text-zinc-100 flex items-center gap-2">
+                <span>${fName}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded font-normal bg-stone-100 dark:bg-zinc-800 text-stone-500">${file.engine || 'Supabase'}</span>
               </div>
               <div class="text-[11px] text-stone-500 mt-0.5">
                 ${file.category} · ${file.subcategory} · Modified ${file.modifiedDate || 'Recently'}
@@ -1679,7 +1931,7 @@
               </div>
 
               <p class="text-xs text-stone-500 line-clamp-2 mt-1">
-                ${file.description || 'No description added'}
+                ${file.description || 'Stored in Supabase Storage with Drive mirror'}
               </p>
 
               ${file.tags && file.tags.length > 0 ? `
@@ -1752,7 +2004,7 @@
             <td class="p-3 text-stone-600 dark:text-zinc-300">${file.category} · ${file.subcategory}</td>
             <td class="p-3">${file.importance}</td>
             <td class="p-3">${file.year || '-'}</td>
-            <td class="p-3">${file.modifiedDate || '-'}</td>
+            <td class="p-3 text-emerald-600 font-semibold">${file.engine || 'Supabase'}</td>
             <td class="p-3 text-right">
               <div class="flex items-center justify-end gap-1.5">
                 <button class="tbl-prev p-1 text-stone-600 dark:text-zinc-400 hover:text-stone-900 cursor-pointer" title="Preview">
@@ -1767,7 +2019,7 @@
                 <button class="tbl-download p-1 text-stone-600 dark:text-zinc-400 hover:text-stone-900 cursor-pointer" title="Download">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 </button>
-                <a href="${file.driveUrl || '#'}" target="_blank" rel="noreferrer" class="tbl-drive p-1 hover:text-stone-900" title="Open in Drive">
+                <a href="${file.storageUrl || file.driveUrl || '#'}" target="_blank" rel="noreferrer" class="tbl-drive p-1 hover:text-stone-900" title="Open Storage">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
               </div>
@@ -1911,7 +2163,7 @@
       document.getElementById('prevModalYear').textContent = file.year || '-';
       document.getElementById('prevModalPriority').textContent = file.importance || 'Normal';
       document.getElementById('prevModalModified').textContent = file.modifiedDate || '-';
-      document.getElementById('prevModalDbId').textContent = file.id || '-';
+      document.getElementById('prevModalEngine').textContent = file.engine || 'Supabase Storage';
       document.getElementById('prevModalDescription').textContent = file.description || 'No description provided.';
 
       const tagsWrap = document.getElementById('prevModalTagsContainer');
@@ -1928,28 +2180,27 @@
       const iframe = document.getElementById('prevModalIframe');
       const img = document.getElementById('prevModalImage');
       const fallback = document.getElementById('prevModalFallbackNotice');
-      const fallbackLink = document.getElementById('prevModalFallbackLink');
 
       iframe.classList.add('hidden');
       img.classList.add('hidden');
       fallback.classList.add('hidden');
 
-      const driveUrl = file.driveUrl || '';
-      fallbackLink.href = driveUrl;
+      const fileUrl = file.storageUrl || file.driveUrl || '';
+      document.getElementById('prevModalSupabaseBtn').href = file.storageUrl || '#';
+      document.getElementById('prevModalSupabaseLink').href = file.storageUrl || '#';
+      document.getElementById('prevModalDriveLink').href = file.driveUrl || '#';
 
-      // Check if drive URL has preview capability
-      if (driveUrl && driveUrl.includes('drive.google.com')) {
-        const embedUrl = driveUrl.replace(/\/view(\?usp=sharing)?$/, '/preview');
+      if (file.fileType === 'Image' && fileUrl) {
+        img.src = fileUrl;
+        img.classList.remove('hidden');
+      } else if (fileUrl.endsWith('.pdf') || (file.driveUrl && file.driveUrl.includes('drive.google.com'))) {
+        const embedUrl = file.driveUrl ? file.driveUrl.replace(/\/view(\?usp=sharing)?$/, '/preview') : fileUrl;
         iframe.src = embedUrl;
         iframe.classList.remove('hidden');
-      } else if (file.fileType === 'Image' && file.driveUrl) {
-        img.src = file.driveUrl;
-        img.classList.remove('hidden');
       } else {
         fallback.classList.remove('hidden');
       }
 
-      document.getElementById('prevModalDriveLink').href = file.driveUrl || '#';
       document.getElementById('previewModal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1977,8 +2228,8 @@
 
       updateModalSubcategories();
       document.getElementById('uploadModal').classList.remove('hidden');
-      document.getElementById('modalHeaderTitle').textContent = isBulk ? 'Bulk Upload Documents' : 'Upload Document';
-      document.getElementById('modalSubmitText').textContent = isBulk ? 'Upload All Files' : 'Save File';
+      document.getElementById('modalHeaderTitle').textContent = isBulk ? 'Bulk Upload to Supabase' : 'Upload Document to Supabase';
+      document.getElementById('modalSubmitText').textContent = isBulk ? 'Upload All Files' : 'Upload & Save';
       lucide.createIcons();
     }
 
@@ -2009,11 +2260,11 @@
 
       if (selectedFilesQueue.length > 1) {
         singleInputWrap.classList.add('hidden');
-        document.getElementById('modalSubmitText').textContent = `Upload ${selectedFilesQueue.length} Files`;
+        document.getElementById('modalSubmitText').textContent = `Upload ${selectedFilesQueue.length} Files to Supabase`;
       } else {
         singleInputWrap.classList.remove('hidden');
         document.getElementById('modalInputFileName').value = selectedFilesQueue[0].name;
-        document.getElementById('modalSubmitText').textContent = 'Save File';
+        document.getElementById('modalSubmitText').textContent = 'Upload & Save';
       }
 
       list.innerHTML = '';
@@ -2154,20 +2405,28 @@
         renderFilteredFiles();
       });
 
-      // Upload Modal controls
+      // Upload Modal trigger controls
       document.getElementById('openUploadModalBtn').addEventListener('click', () => openUploadModal(false));
-      document.getElementById('emptyStateUploadBtn').addEventListener('click', () => openUploadModal(false));
       document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
       document.getElementById('modalCancelBtn').addEventListener('click', closeUploadModal);
-      document.getElementById('modalClearFilesBtn').addEventListener('click', () => {
-        selectedFilesQueue = [];
-        updateSelectedFilesListUI();
-      });
+      const emptyStateUploadBtn = document.getElementById('emptyStateUploadBtn');
+      if (emptyStateUploadBtn) {
+        emptyStateUploadBtn.addEventListener('click', () => openUploadModal(false));
+      }
 
+      const modalClearFilesBtn = document.getElementById('modalClearFilesBtn');
+      if (modalClearFilesBtn) {
+        modalClearFilesBtn.addEventListener('click', () => {
+          selectedFilesQueue = [];
+          updateSelectedFilesListUI();
+        });
+      }
+
+      // Dropdown cascade listeners
       document.getElementById('modalCategorySelect').addEventListener('change', updateModalSubcategories);
       document.getElementById('modalSubcategorySelect').addEventListener('change', updateModalPathPreview);
 
-      // Multi-file chooser change
+      // Multi-file chooser change listener
       document.getElementById('modalFileInput').addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
         if (files.length > 0) {
@@ -2176,6 +2435,7 @@
         }
       });
 
+      // FORM SUBMISSION: AUTO-SAVE WITH AUTOMATIC FAILOVER BACKUP LOGIC
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         
@@ -2185,6 +2445,7 @@
         const importance = document.getElementById('modalPrioritySelect').value;
         const tagsInput = document.getElementById('modalInputTags').value;
         const description = document.getElementById('modalInputDescription').value.trim();
+        const shouldSyncDrive = document.getElementById('syncDriveCheck').checked;
 
         const submitBtn = document.getElementById('modalSubmitBtn');
         const submitText = document.getElementById('modalSubmitText');
@@ -2216,25 +2477,131 @@
           const pct = Math.round(((i) / total) * 100);
           progressBar.style.width = `${pct}%`;
           progressPercent.textContent = `${pct}%`;
-          progressStatus.textContent = `Uploading ${i + 1} of ${total}: ${fileName}`;
+          progressStatus.textContent = `Processing upload ${i + 1} of ${total}: ${fileName}`;
 
           const fileType = fileName.endsWith('.pdf') ? 'PDF' :
-                           fileName.match(/\.(png|jpe?g|webp)$/i) ? 'Image' : 'Document';
+                           fileName.match(/\.(png|jpe?g|webp|gif)$/i) ? 'Image' : 'Document';
 
-          let base64Data = null;
-          if (currentFile instanceof File) {
-            base64Data = await new Promise((resolve) => {
-              const reader = new FileReader();
-              reader.onloadend = () => {
-                const res = reader.result;
-                resolve(res && res.includes(',') ? res.split(',')[1] : res);
-              };
-              reader.readAsDataURL(currentFile);
-            });
+          const sanitizedName = fileName.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const storagePath = `${category}/${subcategory}/${Date.now()}_${sanitizedName}`;
+          let supabasePublicUrl = '';
+          let supabaseSucceeded = false;
+          let driveSucceeded = false;
+
+          // 1. ATTEMPT PRIMARY: Upload to Supabase Storage & Database
+          try {
+            if (supabaseClient && currentFile instanceof File) {
+              const { data: uploadData, error: uploadErr } = await supabaseClient.storage
+                .from(SECURE_CONFIG.STORAGE_BUCKET)
+                .upload(storagePath, currentFile, {
+                  cacheControl: '3600',
+                  upsert: true
+                });
+
+              if (!uploadErr) {
+                const { data: urlData } = supabaseClient.storage
+                  .from(SECURE_CONFIG.STORAGE_BUCKET)
+                  .getPublicUrl(storagePath);
+                supabasePublicUrl = urlData?.publicUrl || '';
+              } else {
+                console.warn('Supabase storage upload failed:', uploadErr.message);
+              }
+            }
+
+            const recordId = `PIMS-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            if (supabaseClient) {
+              const { error: dbErr } = await supabaseClient.from(SECURE_CONFIG.TABLE_NAME).insert([{
+                id: recordId,
+                file_name: fileName,
+                category,
+                subcategory,
+                file_type: fileType,
+                year,
+                importance,
+                tags: tags.length > 0 ? tags : ['General'],
+                description,
+                storage_path: storagePath,
+                storage_url: supabasePublicUrl,
+                file_size: currentFile.size || 0,
+                mime_type: currentFile.type || 'application/octet-stream'
+              }]);
+
+              if (!dbErr) {
+                supabaseSucceeded = true;
+              } else {
+                console.warn('Supabase table write failed:', dbErr.message);
+              }
+            }
+          } catch (supException) {
+            console.warn('Supabase primary upload exception:', supException.message);
           }
 
-          const newRecord = {
-            id: `PIMS-${Math.floor(1000 + Math.random() * 9000)}`,
+          // 2. ATTEMPT SECONDARY / MIRROR: Google Drive & Google Sheets Backup
+          let driveUrl = '';
+          let driveFileId = '';
+          const recordId = `PIMS-${Math.floor(1000 + Math.random() * 9000)}`;
+
+          if (shouldSyncDrive || !supabaseSucceeded) {
+            try {
+              let base64Data = null;
+              if (currentFile instanceof File) {
+                base64Data = await new Promise((resolve) => {
+                  const reader = new FileReader();
+                  reader.onloadend = () => {
+                    const res = reader.result;
+                    resolve(res && res.includes(',') ? res.split(',')[1] : res);
+                  };
+                  reader.readAsDataURL(currentFile);
+                });
+              }
+
+              const res = await fetchBackend('uploadFile', {
+                id: recordId,
+                fileName,
+                name: fileName,
+                category,
+                subcategory,
+                fileType,
+                year,
+                tags: tags.length > 0 ? tags : ['General'],
+                description,
+                importance,
+                categoryFolderName: CATEGORIES_CONFIG[category]?.folderName,
+                base64: base64Data,
+                mimeType: currentFile.type || 'application/octet-stream'
+              });
+
+              if (res && res.success && res.data) {
+                driveUrl = res.data.driveUrl || 'https://drive.google.com';
+                driveFileId = res.data.driveId || '';
+                driveSucceeded = true;
+              } else {
+                console.warn('Google Drive mirror failed:', res?.error);
+              }
+            } catch (drvException) {
+              console.warn('Google Drive mirror exception:', drvException.message);
+            }
+          }
+
+          // 3. FAILOVER ASSESSMENT: Determine active engine status
+          let engineLabel = 'Supabase + Drive';
+          if (supabaseSucceeded && driveSucceeded) {
+            engineLabel = 'Supabase + Drive (Dual Backup)';
+          } else if (supabaseSucceeded && !driveSucceeded) {
+            engineLabel = 'Supabase (Drive Backup Offline)';
+            triggerToast('Drive Offline', `${fileName} backed up safely in Supabase. Drive mirror failed.`, 'info');
+          } else if (!supabaseSucceeded && driveSucceeded) {
+            engineLabel = 'Google Drive (Supabase Offline)';
+            triggerToast('Supabase Offline', `${fileName} backed up safely in Google Drive. Supabase failed.`, 'info');
+          } else {
+            // Neither succeeded
+            triggerToast('Upload Failed', `Could not persist ${fileName} to either database.`, 'error');
+            continue;
+          }
+
+          const localRecord = {
+            id: recordId,
             fileName,
             name: fileName,
             category,
@@ -2244,43 +2611,28 @@
             tags: tags.length > 0 ? tags : ['General'],
             description,
             importance,
-            driveFileId: `DRIVE_${Date.now()}_${i}`,
-            driveUrl: 'https://drive.google.com',
-            createdDate: now,
+            storagePath,
+            storageUrl: supabasePublicUrl,
+            driveFileId,
+            driveUrl: driveUrl || 'https://drive.google.com',
             modifiedDate: now,
-            status: 'Active'
+            engine: engineLabel
           };
 
-          try {
-            const res = await fetchBackend('uploadFile', {
-              ...newRecord,
-              categoryFolderName: CATEGORIES_CONFIG[category]?.folderName,
-              base64: base64Data,
-              mimeType: currentFile.type || 'application/octet-stream'
-            });
-            if (res && res.data) {
-              newRecord.id = res.data.id || newRecord.id;
-              newRecord.driveUrl = res.data.driveUrl || newRecord.driveUrl;
-              newRecord.driveId = res.data.driveId || newRecord.driveFileId;
-            }
-          } catch (err) {
-            console.warn('Backend upload note for ' + fileName, err);
-          }
-
-          state.files.unshift(newRecord);
+          state.files.unshift(localRecord);
           uploadedCount++;
         }
 
         progressBar.style.width = '100%';
         progressPercent.textContent = '100%';
-        progressStatus.textContent = 'Completed!';
+        progressStatus.textContent = 'Saved with Backup!';
 
         submitBtn.disabled = false;
-        submitText.textContent = 'Save Files';
+        submitText.textContent = 'Upload & Save';
         selectedFilesQueue = [];
 
         closeUploadModal();
-        triggerToast('Upload Complete', `Successfully uploaded ${uploadedCount} document(s) to Drive & Sheets!`);
+        triggerToast('Upload & Backup Done', `Successfully processed ${uploadedCount} file(s) with automated database failover.`);
         renderDashboardData();
         renderFilteredFiles();
         populateYearFilter();
@@ -2289,24 +2641,16 @@
       // Preview Modal controls
       document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
       document.getElementById('prevModalRenameBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) {
-          openRenameModal(state.selectedPreviewFile);
-        }
+        if (state.selectedPreviewFile) openRenameModal(state.selectedPreviewFile);
       });
       document.getElementById('prevModalMoveBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) {
-          openMoveModal(state.selectedPreviewFile);
-        }
+        if (state.selectedPreviewFile) openMoveModal(state.selectedPreviewFile);
       });
       document.getElementById('prevModalChangePriorityBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) {
-          handleToggleImportance(state.selectedPreviewFile.id);
-        }
+        if (state.selectedPreviewFile) handleToggleImportance(state.selectedPreviewFile.id);
       });
       document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) {
-          handleDownloadFile(state.selectedPreviewFile);
-        }
+        if (state.selectedPreviewFile) handleDownloadFile(state.selectedPreviewFile);
       });
 
       // Rename Modal listeners
