@@ -181,11 +181,12 @@
     <!-- Top Sticky Header -->
     <header class="sticky top-0 z-30 border-b border-stone-300 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur px-4 lg:px-8 py-3 flex items-center justify-between gap-4">
       
-      <!-- Brand & Mobile Toggle -->
+      <!-- Brand & Mobile Menu Button -->
       <div class="flex items-center gap-3">
         <button
           id="mobileMenuToggleBtn"
           class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-zinc-800 lg:hidden text-stone-700 dark:text-zinc-300 cursor-pointer"
+          title="Toggle Navigation Menu"
         >
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
@@ -212,7 +213,7 @@
         </div>
       </div>
 
-      <!-- Global Search Bar -->
+      <!-- Desktop Search Bar (Hidden on Mobile) -->
       <div class="flex-1 max-w-lg hidden md:block">
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -271,6 +272,22 @@
         </button>
       </div>
     </header>
+
+    <!-- MOBILE SEARCH STRIP (Visible only on mobile/small screens < md) -->
+    <div id="mobileSearchStrip" class="block md:hidden border-b border-stone-300 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 px-4 py-2 sticky top-[57px] z-20 backdrop-blur">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="mobileSearchInput"
+          placeholder="Search files, tags, year, description..."
+          class="w-full pl-9 pr-8 py-1.5 rounded-lg text-xs bg-stone-100 dark:bg-zinc-800/90 border border-stone-300 dark:border-zinc-700 outline-none focus:border-stone-500"
+        />
+        <button id="clearMobileSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
 
     <div class="flex-1 flex overflow-hidden">
       
@@ -478,7 +495,7 @@
             <span class="text-stone-400 font-semibold ml-2 mr-1">Priority:</span>
             <div id="priorityFilterPills" class="flex items-center gap-1"></div>
 
-            <select id="yearFilterDropdown" class="px-2 py-1 rounded border border-stone-300 dark:border-zinc-700 bg-transparent text-xs ml-auto">
+            <select id="yearFilterDropdown" class="px-2 py-1 rounded border border-stone-300 dark:border-zinc-750 bg-transparent text-xs ml-auto">
               <option value="All">Year: All</option>
             </select>
           </div>
@@ -768,7 +785,7 @@
           <i data-lucide="shield-alert" class="w-6 h-6"></i>
         </div>
         <h3 id="securityModalTitle" class="font-bold text-base text-stone-900 dark:text-zinc-100">
-           Security Checkpoint
+          Bank Security Checkpoint
         </h3>
         <p id="securityModalPrompt" class="text-xs text-stone-500 dark:text-zinc-400">
           This document is protected. Enter one of your authorized passcodes to unlock.
@@ -897,12 +914,12 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Category</label>
-            <select id="moveModalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850"></select>
+            <select id="moveModalCategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-750 bg-stone-50 dark:bg-zinc-850"></select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1 text-stone-700 dark:text-zinc-300">Target Subcategory</label>
-            <select id="moveModalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-850"></select>
+            <select id="moveModalSubcategorySelect" class="w-full px-2 py-1.5 rounded border border-stone-300 dark:border-zinc-750 bg-stone-50 dark:bg-zinc-850"></select>
           </div>
         </div>
 
@@ -990,7 +1007,7 @@
     }
 
     const SECURE_CONFIG = Object.freeze({
-      // Embedded Database Credentials (fallback defaults)
+      // Embedded Database Credentials
       DATABASE_URL: resolveEnv('NEXT_PUBLIC_DATABASE_URL', 'DATABASE_URL') || "https://gducxaattdlmzaoairnj.supabase.co",
       DATABASE_ANON_KEY: resolveEnv('NEXT_PUBLIC_DATABASE_ANON_KEY', 'DATABASE_ANON_KEY') || "sb_publishable_40sG4Oj1OZ-ZQlQ5AxdWDw_Cxq7GctK",
       STORAGE_BUCKET: resolveEnv('NEXT_PUBLIC_STORAGE_BUCKET', 'STORAGE_BUCKET') || 'documents',
@@ -1129,7 +1146,7 @@
       }
 
       if (!SECURE_CONFIG.DATABASE_URL || !SECURE_CONFIG.DATABASE_ANON_KEY) {
-        errorMsg.textContent = 'Database variables missing in Vercel settings. Please configure NEXT_PUBLIC_DATABASE_URL and NEXT_PUBLIC_DATABASE_ANON_KEY.';
+        errorMsg.textContent = 'Database configuration unavailable.';
         errorBanner.classList.remove('hidden');
         return;
       }
@@ -1154,7 +1171,7 @@
           authUser = data.user;
           token = data.session?.access_token || '';
         } else {
-          // Direct Database Auth REST call
+          // Direct REST auth fallback
           const authEndpoint = `${SECURE_CONFIG.DATABASE_URL.replace(/\/+$/, '')}/auth/v1/token?grant_type=password`;
           const response = await fetch(authEndpoint, {
             method: 'POST',
@@ -1225,7 +1242,7 @@
 
       if (!dbClient) {
         state.isConnecting = false;
-        state.connectionError = 'Database client not initialized. Verify Vercel environment variables.';
+        state.connectionError = 'Database client not initialized.';
         updateSyncUI();
         return;
       }
@@ -1299,7 +1316,7 @@
         syncIcon.classList.remove('animate-spin');
         syncDot.className = 'w-2 h-2 rounded-full bg-rose-500';
         connectionBanner.classList.remove('hidden');
-        connectionBannerText.textContent = state.connectionError || 'Database is not reachable. Check your environment settings.';
+        connectionBannerText.textContent = state.connectionError || 'Database is not reachable.';
         if (sbStatus) {
           sbStatus.textContent = 'Offline';
           sbStatus.className = 'font-mono text-rose-600 dark:text-rose-400 font-semibold';
@@ -1321,7 +1338,7 @@
       const submitBtnText = document.getElementById('securitySubmitBtnText');
 
       if (modalTitle) {
-        modalTitle.textContent = action === 'preview' ? ' Security Checkpoint' : 'Security Checkpoint · Download Locked';
+        modalTitle.textContent = action === 'preview' ? 'Bank Security Checkpoint' : 'Security Checkpoint · Download Locked';
       }
       if (modalPrompt) {
         modalPrompt.textContent = action === 'preview' 
@@ -2304,27 +2321,44 @@
         renderFilteredFiles();
       });
 
-      // Search listeners
+      // TWO-WAY SYNCHRONIZED SEARCH LISTENERS (Desktop + Mobile)
       const searchInput = document.getElementById('globalSearchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const mobileSearchInput = document.getElementById('mobileSearchInput');
+      const clearMobileSearchBtn = document.getElementById('clearMobileSearchBtn');
 
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        if (state.searchQuery) {
-          clearSearchBtn.classList.remove('hidden');
+      function handleSearchInput(query) {
+        state.searchQuery = query;
+        if (searchInput && searchInput.value !== query) searchInput.value = query;
+        if (mobileSearchInput && mobileSearchInput.value !== query) mobileSearchInput.value = query;
+
+        if (query) {
+          if (clearSearchBtn) clearSearchBtn.classList.remove('hidden');
+          if (clearMobileSearchBtn) clearMobileSearchBtn.classList.remove('hidden');
           if (state.activeTab === 'dashboard') switchTab('files');
         } else {
-          clearSearchBtn.classList.add('hidden');
+          if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+          if (clearMobileSearchBtn) clearMobileSearchBtn.classList.add('hidden');
         }
         renderFilteredFiles();
-      });
+      }
 
-      clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
-        state.searchQuery = '';
-        clearSearchBtn.classList.add('hidden');
-        renderFilteredFiles();
-      });
+      function handleClearSearch() {
+        handleSearchInput('');
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => handleSearchInput(e.target.value));
+      }
+      if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('input', (e) => handleSearchInput(e.target.value));
+      }
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', handleClearSearch);
+      }
+      if (clearMobileSearchBtn) {
+        clearMobileSearchBtn.addEventListener('click', handleClearSearch);
+      }
 
       // Year dropdown
       document.getElementById('yearFilterDropdown').addEventListener('change', (e) => {
@@ -2366,7 +2400,7 @@
         e.preventDefault();
 
         if (!dbClient) {
-          triggerToast('Error', 'Database client is not connected. Check environment variables.', 'error');
+          triggerToast('Error', 'Database client is not connected.', 'error');
           return;
         }
         
@@ -2510,7 +2544,7 @@
         if (state.selectedPreviewFile) handleDeleteFile(state.selectedPreviewFile.id);
       });
       
-      // Inside the unlocked preview modal: user has already authenticated, direct download triggers
+      // Inside the unlocked preview modal
       document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) {
           executeDirectDownload(state.selectedPreviewFile);
