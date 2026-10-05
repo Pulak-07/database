@@ -2490,7 +2490,10 @@
         if (state.selectedPreviewFile) handleDeleteFile(state.selectedPreviewFile.id);
       });
       document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) promptSecurityForDownload(state.selectedPreviewFile);
+        if (state.selectedPreviewFile) {
+          // File has already passed security checkpoint to open the preview
+          executeDirectDownload(state.selectedPreviewFile);
+        }
       });
 
       // Security Passcode Modal controls
