@@ -1754,10 +1754,10 @@
             </div>
           `;
 
-          item.addEventListener('click', () => openPreviewModal(file));
+          item.addEventListener('click', () => promptSecurityGate(file, 'preview'));
           item.querySelector('.recent-preview-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            openPreviewModal(file);
+            promptSecurityGate(file, 'preview');
           });
           item.querySelector('.recent-rename-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1769,7 +1769,7 @@
           });
           item.querySelector('.recent-download-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            promptSecurityForDownload(file);
+            promptSecurityGate(file, 'download');
           });
           item.querySelector('.recent-star-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1924,8 +1924,14 @@
             handleToggleImportance(file.id);
           });
           card.querySelector('.card-preview-btn').addEventListener('click', (e) => {
+          card.addEventListener('click', () => promptSecurityGate(file, 'preview'));
+          card.querySelector('.card-star-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            openPreviewModal(file);
+            handleToggleImportance(file.id);
+          });
+          card.querySelector('.card-preview-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            promptSecurityGate(file, 'preview');
           });
           card.querySelector('.card-rename-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1937,7 +1943,7 @@
           });
           card.querySelector('.card-download-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            promptSecurityForDownload(file);
+            promptSecurityGate(file, 'download');
           });
           card.querySelector('.card-delete-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1977,17 +1983,14 @@
                 <button class="tbl-delete p-1 text-rose-500 hover:text-rose-700 cursor-pointer" title="Delete record">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
-                <a href="${file.storageUrl || '#'}" target="_blank" rel="noreferrer" class="tbl-storage p-1 hover:text-stone-900" title="Open Storage">
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
               </div>
             </td>
           `;
 
-          tr.addEventListener('click', () => openPreviewModal(file));
+          tr.addEventListener('click', () => promptSecurityGate(file, 'preview'));
           tr.querySelector('.tbl-prev').addEventListener('click', (e) => {
             e.stopPropagation();
-            openPreviewModal(file);
+            promptSecurityGate(file, 'preview');
           });
           tr.querySelector('.tbl-rename').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -1999,14 +2002,11 @@
           });
           tr.querySelector('.tbl-download').addEventListener('click', (e) => {
             e.stopPropagation();
-            promptSecurityForDownload(file);
+            promptSecurityGate(file, 'download');
           });
           tr.querySelector('.tbl-delete').addEventListener('click', (e) => {
             e.stopPropagation();
             handleDeleteFile(file.id);
-          });
-          tr.querySelector('.tbl-storage').addEventListener('click', (e) => {
-            e.stopPropagation();
           });
 
           tableBody.appendChild(tr);
