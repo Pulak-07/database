@@ -159,7 +159,7 @@
 
       <div class="text-center text-[11px] text-stone-400 dark:text-zinc-500 pt-2 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between">
         <span>Database Storage · Auto URL</span>
-        <span>Bank Security Enabled</span>
+        <span>Passcode Shield Active</span>
       </div>
     </div>
   </div>
@@ -326,9 +326,9 @@
             <span class="font-mono text-stone-700 dark:text-zinc-300 font-semibold">Cloud Bucket</span>
           </div>
           <div class="flex items-center justify-between pt-1 border-t border-stone-100 dark:border-zinc-850">
-            <span>Download Shield:</span>
+            <span>Security Gate:</span>
             <span class="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
-              <i data-lucide="shield-check" class="w-3 h-3"></i> Passcode Protected
+              <i data-lucide="shield-check" class="w-3 h-3"></i> Preview & Download
             </span>
           </div>
         </div>
@@ -347,7 +347,7 @@
               Welcome back, Pulak 👋
             </h1>
             <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
-              Securely stored in Database Storage with instant URL binding & bank-grade download passcodes.
+              Securely stored in Database Storage. All previews and downloads are locked behind your security passcode.
             </p>
           </div>
 
@@ -527,7 +527,7 @@
           <span id="modalFileNamePrompt" class="font-bold block text-stone-700 dark:text-zinc-300">
             Select or drop files (Single or Bulk)
           </span>
-          <span class="text-[11px] text-stone-400">Stores in cloud storage &rarr; Generates URL &rarr; Inserts Database row</span>
+          <span class="text-[11px] text-stone-400">Stores in Database &rarr; Generates URL &rarr; Inserts SQL record</span>
         </div>
 
         <!-- Queued Files Preview List -->
@@ -536,7 +536,7 @@
             <span id="modalFileCountBadge">0 files selected</span>
             <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear</button>
           </div>
-          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-850"></div>
+          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-700 rounded p-1.5 text-[11px] bg-stone-50 dark:bg-zinc-855"></div>
         </div>
 
         <div id="singleFileNameWrapper">
@@ -639,7 +639,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 4. RICH INTERACTIVE FILE PREVIEW MODAL (FULL FUNCTIONAL PREVIEW) -->
+  <!-- 4. RICH INTERACTIVE FILE PREVIEW MODAL (UNLOCKED VIA SECURITY CODE) -->
   <!-- ========================================================================= -->
   <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="w-full max-w-3xl bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-xl max-h-[94vh] overflow-y-auto">
@@ -669,13 +669,8 @@
         <div id="prevModalFallbackNotice" class="hidden text-center p-8 space-y-3">
           <i data-lucide="file-check" class="w-12 h-12 mx-auto text-stone-400"></i>
           <p class="text-xs text-stone-500 max-w-sm">
-            Stored in Database Storage. You can directly inspect the file or unlock a secure download with your security passcode.
+            Stored securely in Database Storage. Download the verified file directly below.
           </p>
-          <div class="flex items-center justify-center gap-2">
-            <a id="prevModalStorageLink" href="#" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
-              Open Raw Storage URL <i data-lucide="external-link" class="w-3 h-3"></i>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -733,13 +728,13 @@
         </div>
 
         <div class="flex items-center gap-1.5">
-          <!-- Secured Download Button -->
+          <!-- Secured Download Button (Already verified) -->
           <button
             id="prevModalDownloadBtn"
             class="px-3.5 py-1.5 rounded bg-stone-900 dark:bg-stone-100 hover:bg-stone-800 dark:hover:bg-white text-white dark:text-stone-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
-            <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Secured Download</span>
+            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Download File</span>
           </button>
         </div>
       </div>
@@ -748,7 +743,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. DOWNLOAD SECURITY PASSCODE MODAL (5+ CODES PROTECTION) -->
+  <!-- 5. BANK SECURITY CHECKPOINT MODAL (GATES BOTH PREVIEW AND DOWNLOAD) -->
   <!-- ========================================================================= -->
   <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
     <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-xl border border-stone-300 dark:border-zinc-800 p-6 space-y-4 shadow-2xl">
@@ -757,11 +752,11 @@
         <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
           <i data-lucide="shield-alert" class="w-6 h-6"></i>
         </div>
-        <h3 class="font-bold text-base text-stone-900 dark:text-zinc-100">
+        <h3 id="securityModalTitle" class="font-bold text-base text-stone-900 dark:text-zinc-100">
           Bank Security Checkpoint
         </h3>
-        <p class="text-xs text-stone-500 dark:text-zinc-400">
-          This download is locked. Enter one of your authorized security passcodes to proceed.
+        <p id="securityModalPrompt" class="text-xs text-stone-500 dark:text-zinc-400">
+          This document is protected. Enter one of your authorized passcodes to unlock.
         </p>
       </div>
 
@@ -783,7 +778,7 @@
               id="inputSecurityCode"
               required
               autocomplete="off"
-              placeholder="Enter 5+ security code"
+              placeholder="Enter authorized security code"
               class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-stone-900 dark:text-zinc-100 text-xs tracking-widest outline-none focus:border-stone-600 dark:focus:border-zinc-400"
             />
           </div>
@@ -803,7 +798,7 @@
             class="px-4 py-1.5 rounded bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
-            <span>Unlock & Download</span>
+            <span id="securitySubmitBtnText">Unlock & Proceed</span>
           </button>
         </div>
       </form>
@@ -955,9 +950,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 10. JAVASCRIPT: SUPABASE AUTH + STORAGE + AUTO-URL DB + 5+ SECURITY CODES -->
-  <!-- ========================================================================= -->
-  <!-- 10. JAVASCRIPT: DATABASE AUTH + STORAGE + AUTO-URL DB + 5+ SECURITY CODES -->
+  <!-- 10. JAVASCRIPT: AUTH + DATABASE STORAGE + GATED PREVIEW/DOWNLOAD LOGIC -->
   <!-- ========================================================================= -->
   <script>
     /**
@@ -966,7 +959,6 @@
      */
     const rawEnv = window.__ENV__ || window.ENV || (typeof process !== 'undefined' && process.env) || {};
 
-    // Helper to find and match any variable case-insensitively (e.g. DOWNLOAD_CODES == download_codes)
     function resolveEnv(...candidates) {
       for (const candidate of candidates) {
         if (rawEnv[candidate] !== undefined && rawEnv[candidate] !== null && rawEnv[candidate] !== '') {
@@ -983,7 +975,7 @@
     }
 
     const SECURE_CONFIG = Object.freeze({
-      // Embedded Database Credentials (No Vercel build variable required for DB)
+      // Embedded Database Credentials (fallback defaults)
       DATABASE_URL: resolveEnv('NEXT_PUBLIC_DATABASE_URL', 'DATABASE_URL') || "https://gducxaattdlmzaoairnj.supabase.co",
       DATABASE_ANON_KEY: resolveEnv('NEXT_PUBLIC_DATABASE_ANON_KEY', 'DATABASE_ANON_KEY') || "sb_publishable_40sG4Oj1OZ-ZQlQ5AxdWDw_Cxq7GctK",
       STORAGE_BUCKET: resolveEnv('NEXT_PUBLIC_STORAGE_BUCKET', 'STORAGE_BUCKET') || 'documents',
@@ -1062,7 +1054,7 @@
       connectionError: '',
       selectedPreviewFile: null,
       selectedActionFile: null,
-      pendingDownloadFile: null, // File waiting for security code verification
+      pendingSecurityAction: null, // { file, action: 'preview' | 'download' }
       toastTimer: null,
       mobileMenuOpen: false
     };
@@ -1301,14 +1293,29 @@
       lucide.createIcons();
     }
 
-    // 3. BANK-GRADE SECURITY GATE FOR DOWNLOADS (5+ PASSCODES)
-    function promptSecurityForDownload(file) {
+    // 3. BANK-GRADE SECURITY GATE (LOCKS BOTH PREVIEW & DIRECT DOWNLOAD)
+    function promptSecurityGate(file, action = 'preview') {
       if (!file) return;
-      state.pendingDownloadFile = file;
+      state.pendingSecurityAction = { file, action };
       
       const modal = document.getElementById('securityModal');
       const input = document.getElementById('inputSecurityCode');
       const errorBanner = document.getElementById('securityErrorBanner');
+      const modalTitle = document.getElementById('securityModalTitle');
+      const modalPrompt = document.getElementById('securityModalPrompt');
+      const submitBtnText = document.getElementById('securitySubmitBtnText');
+
+      if (modalTitle) {
+        modalTitle.textContent = action === 'preview' ? 'Bank Security Checkpoint' : 'Security Checkpoint · Download Locked';
+      }
+      if (modalPrompt) {
+        modalPrompt.textContent = action === 'preview' 
+          ? 'Previewing this file is secured. Enter one of your authorized security passcodes.' 
+          : 'This download is locked. Enter your security passcode to proceed.';
+      }
+      if (submitBtnText) {
+        submitBtnText.textContent = action === 'preview' ? 'Unlock & Preview' : 'Unlock & Download';
+      }
 
       input.value = '';
       errorBanner.classList.add('hidden');
@@ -1318,7 +1325,7 @@
 
     function closeSecurityModal() {
       document.getElementById('securityModal').classList.add('hidden');
-      state.pendingDownloadFile = null;
+      state.pendingSecurityAction = null;
     }
 
     function handleSecurityPasscodeSubmit(e) {
@@ -1333,21 +1340,27 @@
         return;
       }
 
-      // Check against any of the 5+ pre-authorized security codes
       const isValid = SECURE_CONFIG.DOWNLOAD_SECURITY_CODES.includes(codeInput);
 
       if (!isValid) {
         errorMsg.textContent = 'Security authorization failed. Access denied.';
         errorBanner.classList.remove('hidden');
-        triggerToast('Security Alert', 'Unauthorized download attempt blocked.', 'error');
+        triggerToast('Security Alert', 'Unauthorized access attempt blocked.', 'error');
         return;
       }
 
-      // Authorized! Execute secure download
-      const targetFile = state.pendingDownloadFile;
+      const actionData = state.pendingSecurityAction;
       closeSecurityModal();
-      triggerToast('Security Verified', 'Passcode accepted. Starting download...', 'success');
-      executeDirectDownload(targetFile);
+
+      if (!actionData || !actionData.file) return;
+
+      if (actionData.action === 'preview') {
+        triggerToast('Security Verified', 'Access granted. Opening document preview...', 'success');
+        openPreviewModal(actionData.file);
+      } else {
+        triggerToast('Security Verified', 'Passcode accepted. Starting secure download...', 'success');
+        executeDirectDownload(actionData.file);
+      }
     }
 
     function executeDirectDownload(file) {
@@ -1367,7 +1380,7 @@
       anchor.remove();
     }
 
-    // 4. RICH PREVIEW ENGINE (Images, PDFs, Text/Code)
+    // 4. RICH PREVIEW ENGINE (CALLED ONLY AFTER SECURITY VERIFICATION)
     async function openPreviewModal(file) {
       state.selectedPreviewFile = file;
       const fName = file.fileName || file.name;
@@ -1405,8 +1418,6 @@
       fallback.classList.add('hidden');
 
       const fileUrl = file.storageUrl || '';
-      document.getElementById('prevModalStorageLink').href = fileUrl || '#';
-
       const lowerName = fName.toLowerCase();
       const isImg = file.fileType === 'Image' || /\.(png|jpe?g|webp|gif|svg)$/i.test(lowerName);
       const isPdf = file.fileType === 'PDF' || lowerName.endsWith('.pdf');
@@ -1416,7 +1427,6 @@
         img.src = fileUrl;
         img.classList.remove('hidden');
       } else if (isPdf && fileUrl) {
-        // Embed PDF via iframe with standard browser viewer
         iframe.src = `${fileUrl}#toolbar=1&navpanes=0`;
         iframe.classList.remove('hidden');
       } else if (isTxt && fileUrl) {
@@ -1918,12 +1928,7 @@
             </div>
           `;
 
-          card.addEventListener('click', () => openPreviewModal(file));
-          card.querySelector('.card-star-btn').addEventListener('click', (e) => {
-            e.stopPropagation();
-            handleToggleImportance(file.id);
-          });
-          card.querySelector('.card-preview-btn').addEventListener('click', (e) => {
+          // Gated preview prompt on clicking card body or preview icon
           card.addEventListener('click', () => promptSecurityGate(file, 'preview'));
           card.querySelector('.card-star-btn').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -2116,7 +2121,7 @@
       });
     }
 
-    // 7. FILE UPLOAD LOGIC (UPLOAD TO STORAGE -> AUTO URL -> INSERT SQL ROW)
+    // 7. FILE UPLOAD LOGIC
     let selectedFilesQueue = [];
 
     function openUploadModal(isBulk = false) {
@@ -2213,7 +2218,7 @@
       document.getElementById('modalPathPreview').textContent = `Path: MY INFORMATION / ${folderName} / ${sub}`;
     }
 
-    // Initialize application listeners
+    // 8. INITIALIZE APPLICATION EVENT LISTENERS
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
       renderAppStructure();
@@ -2224,7 +2229,7 @@
 
       setupFilterPills();
 
-      // Theme toggle listeners
+      // Theme toggles
       document.getElementById('loginThemeToggle').addEventListener('click', toggleTheme);
       document.getElementById('appThemeToggle').addEventListener('click', toggleTheme);
 
@@ -2239,7 +2244,7 @@
       // Sign out
       document.getElementById('logoutBtn').addEventListener('click', handleLogout);
 
-      // Reload/Sync button
+      // Database Sync
       document.getElementById('syncCloudBtn').addEventListener('click', loadFilesFromDatabase);
 
       // Mobile Menu
@@ -2262,14 +2267,14 @@
         card.addEventListener('click', () => switchTab(card.getAttribute('data-target')));
       });
 
-      // Quick action buttons
+      // Quick actions
       document.getElementById('qaUploadBtn').addEventListener('click', () => openUploadModal(false));
       document.getElementById('qaBulkUploadBtn').addEventListener('click', () => openUploadModal(true));
       document.getElementById('qaSyncDriveBtn').addEventListener('click', loadFilesFromDatabase);
       document.getElementById('qaImportantBtn').addEventListener('click', () => switchTab('important'));
       document.getElementById('dashViewAllBtn').addEventListener('click', () => switchTab('files'));
 
-      // Grid/Table switch
+      // View mode
       document.getElementById('viewGridBtn').addEventListener('click', () => {
         state.viewMode = 'grid';
         document.getElementById('viewGridBtn').className = 'px-2 py-1 rounded bg-stone-200 dark:bg-zinc-700 font-bold cursor-pointer';
@@ -2306,7 +2311,7 @@
         renderFilteredFiles();
       });
 
-      // Year filter
+      // Year dropdown
       document.getElementById('yearFilterDropdown').addEventListener('change', (e) => {
         state.selectedYearFilter = e.target.value;
         renderFilteredFiles();
@@ -2341,7 +2346,7 @@
         }
       });
 
-      // Upload Form Submission (Storage -> Auto URL -> Insert Table)
+      // Upload Form Submission
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -2489,9 +2494,10 @@
       document.getElementById('prevModalDeleteBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) handleDeleteFile(state.selectedPreviewFile.id);
       });
+      
+      // Inside the unlocked preview modal: user has already authenticated, direct download triggers
       document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) {
-          // File has already passed security checkpoint to open the preview
           executeDirectDownload(state.selectedPreviewFile);
         }
       });
