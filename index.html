@@ -35,6 +35,9 @@
   <!-- Database Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <!-- Vercel Environment Variables Loader (Generated during build) -->
+  <script src="env.js" onerror="this.remove()"></script>
+
   <style>
     *, html, body {
       font-family: "Times New Roman", Times, Georgia, serif !important;
@@ -952,20 +955,36 @@
   <!-- ========================================================================= -->
   <script>
     /**
-     * DYNAMIC CONFIGURATION (Reads strictly from Vercel environment variables or window.__ENV__)
-     * No sensitive URLs or keys are hardcoded in the source code.
+     * DYNAMIC CASE-INSENSITIVE CONFIGURATION
+     * Seamlessly supports CAPITAL LETTERS, small letters, or mixed-case variable names in Vercel.
      */
-    const ENV = window.__ENV__ || window.ENV || (typeof process !== 'undefined' && process.env) || {};
+    const rawEnv = window.__ENV__ || window.ENV || (typeof process !== 'undefined' && process.env) || {};
+
+    // Helper to find and match any variable case-insensitively (e.g. DOWNLOAD_CODES == download_codes)
+    function resolveEnv(...candidates) {
+      for (const candidate of candidates) {
+        if (rawEnv[candidate] !== undefined && rawEnv[candidate] !== null && rawEnv[candidate] !== '') {
+          return String(rawEnv[candidate]).trim();
+        }
+        const target = candidate.toLowerCase();
+        for (const [key, value] of Object.entries(rawEnv)) {
+          if (key.toLowerCase() === target && value !== undefined && value !== null && value !== '') {
+            return String(value).trim();
+          }
+        }
+      }
+      return '';
+    }
 
     const SECURE_CONFIG = Object.freeze({
-      DATABASE_URL: ENV.NEXT_PUBLIC_DATABASE_URL || ENV.DATABASE_URL || ENV.NEXT_PUBLIC_SUPABASE_URL || ENV.SUPABASE_URL || "",
-      DATABASE_ANON_KEY: ENV.NEXT_PUBLIC_DATABASE_ANON_KEY || ENV.DATABASE_ANON_KEY || ENV.NEXT_PUBLIC_SUPABASE_ANON_KEY || ENV.SUPABASE_ANON_KEY || "",
-      STORAGE_BUCKET: ENV.NEXT_PUBLIC_STORAGE_BUCKET || ENV.STORAGE_BUCKET || "documents",
-      TABLE_NAME: ENV.NEXT_PUBLIC_TABLE_NAME || ENV.TABLE_NAME || "documents",
+      // Embedded Database Credentials (No Vercel build variable required for DB)
+      DATABASE_URL: resolveEnv('NEXT_PUBLIC_DATABASE_URL', 'DATABASE_URL') || "https://gducxaattdlmzaoairnj.supabase.co",
+      DATABASE_ANON_KEY: resolveEnv('NEXT_PUBLIC_DATABASE_ANON_KEY', 'DATABASE_ANON_KEY') || "sb_publishable_40sG4Oj1OZ-ZQlQ5AxdWDw_Cxq7GctK",
+      STORAGE_BUCKET: resolveEnv('NEXT_PUBLIC_STORAGE_BUCKET', 'STORAGE_BUCKET') || 'documents',
+      TABLE_NAME: resolveEnv('NEXT_PUBLIC_TABLE_NAME', 'TABLE_NAME') || 'documents',
       
-      // 5+ PRE-AUTHORIZED SECURITY CODES FOR BANK-GRADE DOWNLOADS
-      // Overridden via Vercel env variable NEXT_PUBLIC_DOWNLOAD_CODES (comma separated)
-      DOWNLOAD_SECURITY_CODES: (ENV.NEXT_PUBLIC_DOWNLOAD_CODES || ENV.DOWNLOAD_CODES || "749201,839102,620194,519382,904128,BANK-SEC-99")
+      // 5+ PRE-AUTHORIZED SECURITY CODES (Reads from Vercel env variable: DOWNLOAD_CODES / download_codes)
+      DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
         .split(',')
         .map(code => code.trim().toLowerCase())
     });
