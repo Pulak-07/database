@@ -724,6 +724,12 @@
           >
             <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Priority
           </button>
+          <button
+            id="prevModalDeleteBtn"
+            class="px-2.5 py-1.5 rounded border border-rose-300 dark:border-rose-900/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1 cursor-pointer"
+          >
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+          </button>
         </div>
 
         <div class="flex items-center gap-1.5">
@@ -1742,6 +1748,9 @@
               <button class="recent-star-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-amber-500 cursor-pointer" title="Toggle importance">
                 <i data-lucide="star" class="w-3.5 h-3.5 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
               </button>
+              <button class="recent-delete-btn p-1.5 rounded hover:bg-stone-200 dark:hover:bg-zinc-700 text-rose-500 cursor-pointer" title="Delete document">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
           `;
 
@@ -1765,6 +1774,10 @@
           item.querySelector('.recent-star-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             handleToggleImportance(file.id);
+          });
+          item.querySelector('.recent-delete-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleDeleteFile(file.id);
           });
 
           wrap.appendChild(item);
@@ -1961,6 +1974,9 @@
                 <button class="tbl-download p-1 text-amber-600 dark:text-amber-400 hover:text-amber-700 cursor-pointer" title="Secure Download">
                   <i data-lucide="lock" class="w-3.5 h-3.5"></i>
                 </button>
+                <button class="tbl-delete p-1 text-rose-500 hover:text-rose-700 cursor-pointer" title="Delete record">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
                 <a href="${file.storageUrl || '#'}" target="_blank" rel="noreferrer" class="tbl-storage p-1 hover:text-stone-900" title="Open Storage">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
@@ -1984,6 +2000,10 @@
           tr.querySelector('.tbl-download').addEventListener('click', (e) => {
             e.stopPropagation();
             promptSecurityForDownload(file);
+          });
+          tr.querySelector('.tbl-delete').addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleDeleteFile(file.id);
           });
           tr.querySelector('.tbl-storage').addEventListener('click', (e) => {
             e.stopPropagation();
@@ -2465,6 +2485,9 @@
       });
       document.getElementById('prevModalChangePriorityBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) handleToggleImportance(state.selectedPreviewFile.id);
+      });
+      document.getElementById('prevModalDeleteBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile) handleDeleteFile(state.selectedPreviewFile.id);
       });
       document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) promptSecurityForDownload(state.selectedPreviewFile);
