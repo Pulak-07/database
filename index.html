@@ -51,6 +51,9 @@
   <!-- Database Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+  <!-- jsPDF Library for Multi-Page Document Scanning to PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <!-- Vercel Environment Variables Loader -->
   <script src="env.js" onerror="this.remove()"></script>
 
@@ -307,6 +310,15 @@
             >
               <i data-lucide="plus-circle" class="w-4 h-4 text-[#1a64f0]"></i>
               <span>Upload New File</span>
+            </button>
+
+            <button
+              id="openDocScannerBtn"
+              class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400/25 to-teal-400/25 hover:from-emerald-400/35 hover:to-teal-400/35 text-white border border-emerald-300/30 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              title="Scan physical documents with Camera or Photos and compile to PDF"
+            >
+              <i data-lucide="scan-line" class="w-4 h-4 text-emerald-300"></i>
+              <span>Google Doc Scanner &rarr; PDF</span>
             </button>
 
             <button
@@ -931,9 +943,10 @@
             <i data-lucide="plus" class="w-5 h-5"></i>
           </button>
 
-          <button data-mob-tab="important" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
-            <i data-lucide="star" class="w-4 h-4"></i>
-            <span>Important</span>
+          <!-- Mobile Quick Scanner Trigger -->
+          <button id="mobileBottomScanBtn" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-emerald-600 dark:text-emerald-400 font-bold text-[10px] gap-0.5 cursor-pointer" title="Scan Document to PDF">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span>Scan PDF</span>
           </button>
 
           <button id="mobileBottomMenuBtn" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
@@ -948,10 +961,10 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL (Database Storage Auto URL + SQL Persistence) -->
+  <!-- 3. UPLOAD FILE MODAL (Database Storage Auto URL + Dual-DB Persistence) -->
   <!-- ========================================================================= -->
-  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <h3 id="modalHeaderTitle" class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
@@ -966,22 +979,22 @@
       <form id="uploadDocumentForm" class="space-y-3.5 text-xs">
         
         <!-- Multi-File Drop Area -->
-        <div class="p-6 border-2 border-dashed border-blue-300 dark:border-zinc-700 rounded-2xl text-center cursor-pointer relative hover:border-blue-500 bg-blue-50/40 dark:bg-zinc-800/40 transition-colors">
+        <div class="p-6 border-2 border-dashed border-blue-200 dark:border-zinc-700 rounded-2xl text-center cursor-pointer relative hover:border-blue-500 bg-blue-50/40 dark:bg-zinc-800/40 transition-colors">
           <input type="file" id="modalFileInput" multiple class="absolute inset-0 opacity-0 cursor-pointer" />
-          <i data-lucide="upload-cloud" class="w-9 h-9 mx-auto text-blue-500 mb-2"></i>
+          <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-blue-500 mb-2"></i>
           <span id="modalFileNamePrompt" class="font-bold block text-slate-700 dark:text-zinc-200 text-xs">
             Choose files or drag & drop here
           </span>
-          <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Database Bucket &rarr; Generates Public URL &rarr; SQL Record</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Supabase + Replicates to MongoDB</span>
         </div>
 
         <!-- Queued Files Preview List -->
         <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-            <span id="modalFileCountBadge">0 files selected</span>
+            <span id="modalFileCountBadge">0 files queued</span>
             <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear All</button>
           </div>
-          <div id="modalSelectedFilesList" class="max-h-28 overflow-y-auto divide-y divide-slate-100 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-2 text-[11px] bg-slate-50 dark:bg-zinc-800/60"></div>
+          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-slate-100 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-2 text-[11px] bg-slate-50 dark:bg-zinc-850"></div>
         </div>
 
         <div id="singleFileNameWrapper">
@@ -994,54 +1007,46 @@
           />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
-            <select id="modalCategorySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+            <select id="modalCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Subcategory</label>
-            <select id="modalSubcategorySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+            <select id="modalSubcategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
           </div>
         </div>
 
-        <div id="modalPathPreview" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-[10px] sm:text-[11px] text-slate-600 dark:text-zinc-400 font-mono truncate">
+        <div id="modalPathPreview" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-[11px] text-slate-600 dark:text-zinc-400 font-mono">
           Path: MY INFORMATION / 02_EDUCATION / Certificates
         </div>
 
-        <!-- Dual Database Target Selector (Supabase + MongoDB) -->
-        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <i data-lucide="layers" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
-            <div>
-              <div class="font-bold text-[11px] text-slate-800 dark:text-zinc-100">Dual-Database Write Target</div>
-              <div class="text-[10px] text-slate-500 dark:text-zinc-400">Simultaneous replication across SQL & NoSQL</div>
-            </div>
-          </div>
-          <select id="modalDbTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-zinc-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 outline-none cursor-pointer">
-            <option value="both" selected>⚡ Both (Supabase + MongoDB)</option>
-            <option value="supabase">DB1 Only (Supabase SQL)</option>
-            <option value="mongodb">DB2 Only (MongoDB NoSQL)</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Year</label>
             <input
               type="text"
               id="modalInputYear"
               value="2026"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
             />
           </div>
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
-            <select id="modalPrioritySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
+            <select id="modalPrioritySelect" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
               <option value="Critical">Critical (⭐⭐⭐)</option>
               <option value="Important">Important (⭐⭐)</option>
               <option value="Normal" selected>Normal (⭐)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-emerald-600 dark:text-emerald-400">Write Target</label>
+            <select id="modalDbTargetSelect" class="w-full px-2.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold text-xs">
+              <option value="both" selected>⚡ Both (SQL+Mongo)</option>
+              <option value="supabase">DB1: Supabase</option>
+              <option value="mongodb">DB2: MongoDB</option>
             </select>
           </div>
         </div>
@@ -1051,8 +1056,8 @@
           <input
             type="text"
             id="modalInputTags"
-            placeholder="Academic, Certificate, Official, Project"
-            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
+            placeholder="Academic, Certificate, Project"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
           />
         </div>
 
@@ -1061,7 +1066,7 @@
           <textarea
             id="modalInputDescription"
             rows="2"
-            placeholder="Add brief details or notes about these documents..."
+            placeholder="Add brief details about these documents..."
             class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
           ></textarea>
         </div>
@@ -1069,7 +1074,7 @@
         <!-- Upload Progress Bar -->
         <div id="modalUploadProgressContainer" class="hidden space-y-1.5 pt-1">
           <div class="flex justify-between text-[11px] text-slate-600 dark:text-zinc-300 font-semibold">
-            <span id="modalProgressStatus">Uploading to Database Storage...</span>
+            <span id="modalProgressStatus">Uploading to Dual Databases...</span>
             <span id="modalProgressPercent">0%</span>
           </div>
           <div class="w-full h-2 bg-slate-100 dark:bg-zinc-700 rounded-full overflow-hidden">
@@ -1081,14 +1086,14 @@
           <button
             type="button"
             id="modalCancelBtn"
-            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="modalSubmitBtn"
-            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
             <span id="modalSubmitText">Upload & Save</span>
@@ -1100,98 +1105,158 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 4. RICH PREVIEW & METADATA INSPECTOR MODAL (ENHANCED WITH COPY URL + EDIT)-->
+  <!-- 3B. CREATE CLOUD NOTE / CODE SNIPPET MODAL -->
   <!-- ========================================================================= -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
-    <div class="w-full max-w-4xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-4 sm:p-7 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
+  <div id="quickNoteModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <h3 class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
+          <i data-lucide="file-plus-2" class="w-5 h-5 text-blue-600"></i>
+          <span>Create Cloud Note / Snippet</span>
+        </h3>
+        <button id="closeQuickNoteModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="quickNoteForm" class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note File Name *</label>
+            <input
+              type="text"
+              id="noteTitleInput"
+              required
+              placeholder="e.g. Server_Credentials_2026.md"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 outline-none focus:border-blue-500 text-xs"
+            />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
+            <select id="noteCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note / Markdown Content *</label>
+          <textarea
+            id="noteContentInput"
+            required
+            rows="7"
+            placeholder="# Write your note, credentials, or code snippet here..."
+            class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs outline-none focus:border-blue-500"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
+            <select id="notePrioritySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
+              <option value="Important" selected>Important (⭐⭐)</option>
+              <option value="Critical">Critical (⭐⭐⭐)</option>
+              <option value="Normal">Normal (⭐)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Tags</label>
+            <input
+              type="text"
+              id="noteTagsInput"
+              placeholder="Note, Cloud, Snippet"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
+            />
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
+          <button type="button" id="cancelQuickNoteBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-md">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i> Save to Cloud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. RICH PREVIEW & METADATA INSPECTOR MODAL -->
+  <!-- ========================================================================= -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+    <div class="w-full max-w-3xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-4 sm:p-7 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
       
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800 gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <div class="flex items-center gap-2.5 max-w-[78%]">
           <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <i data-lucide="file-text" class="w-4 h-4"></i>
           </div>
-          <div class="min-w-0">
+          <div class="truncate">
             <h3 id="prevModalFileName" class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white truncate">File Name</h3>
-            <div class="text-[11px] text-slate-400 font-mono truncate" id="prevModalIdDisplay">ID: -</div>
+            <span id="prevModalIdDisplay" class="text-[10px] font-mono text-slate-400">ID: -</span>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="prevModalCopyLinkBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Copy Cloud Storage URL">
-            <i data-lucide="link" class="w-3.5 h-3.5 text-blue-500"></i>
-            <span class="hidden sm:inline">Copy Link</span>
+        <div class="flex items-center gap-1.5">
+          <button id="prevModalCopyLinkBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950 text-slate-600 dark:text-zinc-300 hover:text-blue-600 cursor-pointer" title="Copy Public Storage Link">
+            <i data-lucide="link" class="w-4 h-4"></i>
           </button>
-          <button id="prevModalOpenNewTabBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-600 dark:text-zinc-300 cursor-pointer" title="Open raw file in new tab">
+          <button id="prevModalOpenNewTabBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-blue-950 text-slate-600 dark:text-zinc-300 hover:text-blue-600 cursor-pointer" title="Open in New Tab">
             <i data-lucide="external-link" class="w-4 h-4"></i>
           </button>
-          <button id="closePreviewModalBtn" class="text-slate-400 hover:text-slate-600 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+          <button id="closePreviewModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Multi-Format Preview Frame (Supports PDF, Image, Audio, Video, Code/Text) -->
-      <div id="prevModalViewerWrapper" class="w-full bg-slate-100/70 dark:bg-zinc-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 flex items-center justify-center min-h-[320px] max-h-[480px] relative">
-        <iframe id="prevModalIframe" class="preview-frame hidden w-full h-[460px]" src="" allow="autoplay"></iframe>
-        <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2 transition-transform duration-200" src="" alt="Document Preview" />
-        <video id="prevModalVideo" controls class="hidden max-h-[440px] max-w-full"></video>
-        <audio id="prevModalAudio" controls class="hidden w-3/4"></audio>
-        <div id="prevModalTextWrapper" class="hidden w-full h-[440px] p-5 overflow-auto text-left font-mono text-xs bg-slate-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed"></div>
+      <!-- Preview Frame -->
+      <div id="prevModalViewerWrapper" class="w-full bg-slate-50 dark:bg-zinc-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 flex items-center justify-center min-h-[240px] sm:min-h-[320px] max-h-[480px]">
+        <iframe id="prevModalIframe" class="preview-frame hidden w-full h-[320px] sm:h-[460px]" src="" allow="autoplay"></iframe>
+        <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2" src="" alt="Document Preview" />
+        <video id="prevModalVideo" class="hidden max-h-[440px] max-w-full" controls></video>
+        <audio id="prevModalAudio" class="hidden w-4/5" controls></audio>
+        <div id="prevModalTextWrapper" class="hidden w-full h-[320px] sm:h-[440px] p-4 overflow-auto text-left font-mono text-xs bg-slate-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 whitespace-pre-wrap"></div>
         <div id="prevModalFallbackNotice" class="hidden text-center p-8 space-y-3">
           <i data-lucide="file-check" class="w-12 h-12 mx-auto text-blue-500"></i>
           <p class="text-xs text-slate-500 max-w-sm">
-            Stored securely in Database Storage. Click "Download File" below to save this document to your device.
+            Stored securely in Database Storage. Download the verified file directly below.
           </p>
         </div>
       </div>
 
-      <!-- Metadata Ledger & Inline Details Editor (NEW FUNCTION) -->
+      <!-- Metadata Ledger -->
       <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800">
-          <div><span class="text-[10px] uppercase text-slate-400 block">Category</span> <strong id="prevModalCategory" class="text-slate-900 dark:text-zinc-100 block truncate mt-0.5">-</strong></div>
-          <div><span class="text-[10px] uppercase text-slate-400 block">Subcategory</span> <strong id="prevModalSubcategory" class="text-slate-900 dark:text-zinc-100 block truncate mt-0.5">-</strong></div>
-          <div><span class="text-[10px] uppercase text-slate-400 block">Year</span> <strong id="prevModalYear" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
-          <div><span class="text-[10px] uppercase text-slate-400 block">Priority</span> <strong id="prevModalPriority" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
-          <div><span class="text-[10px] uppercase text-slate-400 block">Size</span> <strong id="prevModalSize" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
-          <div><span class="text-[10px] uppercase text-slate-400 block">Modified</span> <strong id="prevModalModified" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800">
+          <div>Category: <strong id="prevModalCategory" class="text-slate-900 dark:text-zinc-100 block truncate">-</strong></div>
+          <div>Subcategory: <strong id="prevModalSubcategory" class="text-slate-900 dark:text-zinc-100 block truncate">-</strong></div>
+          <div>Year: <strong id="prevModalYear" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
+          <div>Priority: <strong id="prevModalPriority" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
+          <div>Size: <strong id="prevModalSize" class="text-slate-900 dark:text-zinc-100 block font-mono">-</strong></div>
+          <div>Modified: <strong id="prevModalModified" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="font-semibold text-slate-700 dark:text-zinc-300">Description:</span>
-              <button id="prevModalEditMetaToggleBtn" class="text-[11px] text-blue-600 hover:underline font-semibold cursor-pointer">Edit Notes & Tags</button>
-            </div>
-            <p id="prevModalDescription" class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 text-xs min-h-[48px]">
-              No description provided.
-            </p>
+        <div class="bg-slate-50 dark:bg-zinc-800/40 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-700 dark:text-zinc-300">Description & Tags</span>
+            <button id="prevModalEditMetaToggleBtn" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
+              <i data-lucide="pencil" class="w-3 h-3"></i> Edit Metadata
+            </button>
           </div>
+          <p id="prevModalDescription" class="text-slate-600 dark:text-zinc-300 text-xs">
+            No description provided.
+          </p>
+          <div id="prevModalTagsContainer" class="flex flex-wrap gap-1.5 pt-1"></div>
 
-          <div>
-            <span class="font-semibold text-slate-700 dark:text-zinc-300 block mb-1">Indexed Tags:</span>
-            <div id="prevModalTagsContainer" class="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 min-h-[48px] items-center"></div>
-          </div>
-        </div>
-
-        <!-- Inline Metadata Editor Drawer (Hidden until clicked) -->
-        <div id="prevModalMetaEditor" class="hidden p-4 rounded-2xl bg-blue-50/60 dark:bg-zinc-800 border border-blue-200 dark:border-zinc-700 space-y-3">
-          <div class="font-bold text-xs text-blue-900 dark:text-blue-300">Update Document Metadata</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold mb-1">Tags (comma separated)</label>
-              <input type="text" id="prevEditTagsInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+          <div id="prevModalMetaEditor" class="hidden pt-2 border-t border-slate-200 dark:border-zinc-700 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input type="text" id="prevEditTagsInput" placeholder="Tags (comma separated)" class="sm:col-span-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+              <input type="text" id="prevEditYearInput" placeholder="Year" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold mb-1">Document Year</label>
-              <input type="text" id="prevEditYearInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+            <textarea id="prevEditDescInput" rows="2" placeholder="Update description..." class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"></textarea>
+            <div class="flex justify-end gap-2">
+              <button type="button" id="cancelMetaEditBtn" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 text-[11px] font-semibold cursor-pointer">Cancel</button>
+              <button type="button" id="saveMetaEditBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-bold cursor-pointer">Save Changes</button>
             </div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold mb-1">Description / Notes</label>
-            <textarea id="prevEditDescInput" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"></textarea>
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" id="cancelMetaEditBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-600 text-xs font-semibold cursor-pointer">Cancel</button>
-            <button type="button" id="saveMetaEditBtn" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer">Save Metadata</button>
           </div>
         </div>
       </div>
@@ -1199,37 +1264,22 @@
       <!-- File Actions Toolbar -->
       <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button
-            id="prevModalRenameBtn"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
-          >
+          <button id="prevModalRenameBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer">
             <i data-lucide="edit-3" class="w-3.5 h-3.5 text-blue-500"></i> Rename
           </button>
-          <button
-            id="prevModalMoveBtn"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
-          >
+          <button id="prevModalMoveBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer">
             <i data-lucide="folder-input" class="w-3.5 h-3.5 text-emerald-500"></i> Move
           </button>
-          <button
-            id="prevModalChangePriorityBtn"
-            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
-          >
+          <button id="prevModalChangePriorityBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer">
             <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Priority
           </button>
-          <button
-            id="prevModalDeleteBtn"
-            class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1.5 cursor-pointer"
-          >
+          <button id="prevModalDeleteBtn" class="px-3 py-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1 cursor-pointer">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
           </button>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button
-            id="prevModalDownloadBtn"
-            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
-          >
+          <button id="prevModalDownloadBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
             <i data-lucide="download" class="w-3.5 h-3.5 text-white"></i>
             <span>Download File</span>
           </button>
@@ -1240,13 +1290,13 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. BANK SECURITY CHECKPOINT MODAL (WITH 15-MIN SESSION MEMORY OPTION) -->
+  <!-- 5. BANK SECURITY CHECKPOINT MODAL -->
   <!-- ========================================================================= -->
-  <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+  <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
     <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 sm:p-7 space-y-4 shadow-2xl">
       
       <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto shadow-inner">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
         <h3 id="securityModalTitle" class="font-extrabold text-base text-slate-800 dark:text-zinc-100">
@@ -1280,25 +1330,16 @@
           </div>
         </div>
 
-        <!-- Optional 15-Minute Session Unlock Checkbox (NEW) -->
-        <label class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-zinc-400 cursor-pointer select-none pt-0.5">
+        <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-zinc-400 cursor-pointer select-none pt-0.5">
           <input type="checkbox" id="rememberSecuritySessionChk" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
-          <span>Keep vault unlocked for 15 minutes in this session</span>
+          <span>Keep vault unlocked for 15 minutes</span>
         </label>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button
-            type="button"
-            id="cancelSecurityModalBtn"
-            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+          <button type="button" id="cancelSecurityModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
             Cancel
           </button>
-          <button
-            type="submit"
-            id="submitSecurityModalBtn"
-            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
-          >
+          <button type="submit" id="submitSecurityModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
             <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
             <span id="securitySubmitBtnText">Unlock & Proceed</span>
           </button>
@@ -1340,18 +1381,10 @@
         </div>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button
-            type="button"
-            id="cancelRenameModalBtn"
-            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+          <button type="button" id="cancelRenameModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
             Cancel
           </button>
-          <button
-            type="submit"
-            id="submitRenameModalBtn"
-            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
-          >
+          <button type="submit" id="submitRenameModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Save
           </button>
         </div>
@@ -1398,18 +1431,10 @@
         </div>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button
-            type="button"
-            id="cancelMoveModalBtn"
-            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
-          >
+          <button type="button" id="cancelMoveModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
             Cancel
           </button>
-          <button
-            type="submit"
-            id="submitMoveModalBtn"
-            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
-          >
+          <button type="submit" id="submitMoveModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Move File
           </button>
         </div>
@@ -1418,70 +1443,18 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 8. CLOUD QUICK NOTE / TEXT GENERATOR MODAL (NEW USEFUL FUNCTION) -->
-  <!-- ========================================================================= -->
-  <div id="quickNoteModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
-        <h3 class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
-          <i data-lucide="file-plus-2" class="w-5 h-5 text-blue-600"></i>
-          <span>Create Cloud Note / Snippet</span>
-        </h3>
-        <button id="closeQuickNoteModalBtn" class="text-slate-400 hover:text-slate-600 p-1 rounded-full cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form id="quickNoteForm" class="space-y-3 text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="sm:col-span-2">
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note Title / File Name *</label>
-            <input type="text" id="noteTitleInput" required placeholder="e.g. Semester_Exam_Plan.md" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 outline-none focus:border-blue-500 text-xs" />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
-            <select id="noteCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note Content (Markdown / Plain Text / Code) *</label>
-          <textarea id="noteContentInput" required rows="7" placeholder="# Heading&#10;Write your important credentials, notes, or code snippets here. It will be compiled into a file and uploaded to your Database..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs outline-none focus:border-blue-500"></textarea>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
-            <select id="notePrioritySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
-              <option value="Important" selected>Important (⭐⭐)</option>
-              <option value="Critical">Critical (⭐⭐⭐)</option>
-              <option value="Normal">Normal (⭐)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Tags</label>
-            <input type="text" id="noteTagsInput" value="Note, CloudSnippet" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs" />
-          </div>
-        </div>
-
-        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button type="button" id="cancelQuickNoteBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">Cancel</button>
-          <button type="submit" id="submitQuickNoteBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-md">
-            <i data-lucide="save" class="w-3.5 h-3.5"></i> Save to Cloud
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- 9. COMMAND PALETTE MODAL (CTRL+K / ⌘K INSTANT LAUNCHER - NEW FUNCTION) -->
+  <!-- 8. COMMAND PALETTE MODAL (Ctrl+K / ⌘K) -->
   <!-- ========================================================================= -->
   <div id="commandPaletteModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-slate-950/60 backdrop-blur-xs">
-    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
       <div class="p-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center gap-3">
         <i data-lucide="terminal" class="w-4 h-4 text-blue-600 ml-1"></i>
-        <input type="text" id="cmdPaletteInput" placeholder="Type a command or search files (e.g. 'upload', 'note', 'education', 'export')..." class="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-zinc-100 outline-none" />
+        <input
+          type="text"
+          id="cmdPaletteInput"
+          placeholder="Type a command or search any document..."
+          class="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-zinc-100 outline-none"
+        />
         <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-400">ESC</span>
       </div>
       <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto p-2 divide-y divide-slate-50 dark:divide-zinc-800/50 text-xs"></div>
@@ -1489,10 +1462,10 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 10. SECURITY & ACTIVITY AUDIT LOG MODAL (NEW FUNCTION) -->
+  <!-- 9. SECURITY & ACTIVITY AUDIT LOG MODAL -->
   <!-- ========================================================================= -->
-  <div id="auditLogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+  <div id="auditLogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <h3 class="font-extrabold text-sm text-slate-800 dark:text-white flex items-center gap-2">
           <i data-lucide="shield-alert" class="w-4 h-4 text-blue-600"></i>
@@ -1502,18 +1475,18 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="auditLogList" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs font-mono"></div>
-      <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center text-[11px] text-slate-400">
-        <span>Bank-Grade Audit Trail</span>
+      <div id="auditLogList" class="max-h-72 overflow-y-auto space-y-2 text-xs font-mono pr-1"></div>
+      <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center text-[11px] text-slate-400">
+        <span>Real-time session telemetry</span>
         <button id="clearAuditLogBtn" class="text-rose-500 hover:underline font-sans font-semibold cursor-pointer">Clear History</button>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 10B. DUAL-DATABASE ENGINE MANAGER MODAL (SUPABASE + MONGODB ATLAS) -->
+  <!-- 10. DUAL-DATABASE CLUSTER MANAGER MODAL (SUPABASE + MONGODB ATLAS) -->
   <!-- ========================================================================= -->
-  <div id="dualDbModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
+  <div id="dualDbModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
     <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div class="flex items-center gap-2.5">
@@ -1521,10 +1494,8 @@
             <i data-lucide="layers" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">
-              Dual-Database Hybrid Cluster Manager
-            </h3>
-            <p class="text-[11px] text-slate-400">Run Primary Supabase (PostgreSQL) + Secondary MongoDB (NoSQL) at 1 time</p>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Dual-Database Cluster Manager</h3>
+            <p class="text-[11px] text-slate-400">Simultaneous Supabase (PostgreSQL) + MongoDB NoSQL Engine</p>
           </div>
         </div>
         <button id="closeDualDbModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
@@ -1532,168 +1503,366 @@
         </button>
       </div>
 
-      <!-- Live Cluster Status Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 space-y-1.5">
+        <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
-              <i data-lucide="database" class="w-3.5 h-3.5"></i> DB-1 · Supabase SQL
+              <i data-lucide="database" class="w-3.5 h-3.5"></i> DB 1 · Supabase SQL
             </span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">Active</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Primary</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-zinc-400 truncate font-mono" id="db1HostDisplay">gducxaattdlmzaoairnj.supabase.co</div>
-          <div class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Handles: Object Storage Bucket + SQL Table</div>
+          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">gducxaattdlmzaoairnj.supabase.co</p>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+        <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB-2 · MongoDB Atlas
+              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB 2 · MongoDB
             </span>
-            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">cluster0.2mu5cjr</span>
+            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Active Replica</span>
           </div>
-          <div class="text-[11px] text-slate-500 dark:text-zinc-400 truncate font-mono" id="db2HostDisplay">pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net</div>
-          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Handles: NoSQL Document Mirror + Failover</div>
+          <p id="db2HostDisplay" class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net</p>
         </div>
       </div>
 
       <form id="dualDbConfigForm" class="space-y-3 text-xs">
-        <!-- Direct MongoDB SRV Connection String + Password Box -->
-        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/90 border border-slate-200 dark:border-zinc-700 space-y-2.5">
+        <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label class="font-extrabold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5">
-              <i data-lucide="key-round" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>MongoDB Atlas SRV URI (`cluster0.2mu5cjr.mongodb.net`)</span>
+            <label class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="link-2" class="w-3.5 h-3.5"></i> Your MongoDB Atlas SRV Connection String
             </label>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">Pre-Configured</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">cluster0.2mu5cjr.mongodb.net</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="sm:col-span-2">
-              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Cluster SRV Connection String</label>
-              <input
-                type="text"
-                id="mongoSrvUriInput"
-                value="mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-[11px] outline-none focus:border-emerald-500"
-              />
-            </div>
+          <input
+            type="text"
+            id="mongoSrvUriInput"
+            value="mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/"
+            class="w-full px-3 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-zinc-900 font-mono text-[11px]"
+          />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Database Password (`<db_password>`)</label>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Database Password (`&lt;db_password&gt;`)</label>
               <input
                 type="password"
                 id="mongoDbPasswordInput"
-                placeholder="Enter DB password..."
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-[11px] outline-none focus:border-emerald-500"
+                placeholder="Enter password for pulakchakma336_db_user"
+                class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
               />
             </div>
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication Mode</label>
+              <select id="dualDbModeSelect" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold">
+                <option value="mirror" selected>⚡ Active-Active Mirror (Both)</option>
+                <option value="failover">🛡️ Failover Backup</option>
+                <option value="split">🔀 Split Routing</option>
+              </select>
+            </div>
           </div>
-          <div class="text-[10px] text-slate-500 dark:text-zinc-400">
-            Enter your `<db_password>` above—the app will automatically inject it into your `mongodb+srv://` URI and forward it to your `/api/mongodb` serverless bridge or local BSON replica.
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB Data API / Bridge Endpoint</label>
+            <input
+              type="text"
+              id="mongoEndpointInput"
+              value="/api/mongodb"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-[11px]"
+            />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Collection Name</label>
+            <input
+              type="text"
+              id="mongoCollectionInput"
+              value="documents"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
+            />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication & Routing Mode</label>
-            <select id="dualDbModeSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold">
-              <option value="mirror">Dual Mirror (Write & Read Both DBs Simultaneously)</option>
-              <option value="failover">Primary Supabase + Auto-Failover to MongoDB</option>
-              <option value="split">Smart Split (Files in Supabase, Metadata in MongoDB)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB Collection Name</label>
-            <input type="text" id="mongoCollectionInput" value="documents" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">
-            Serverless Bridge / Data API Endpoint (Default: `/api/mongodb`)
-          </label>
-          <input
-            type="text"
-            id="mongoEndpointInput"
-            value="/api/mongodb"
-            placeholder="/api/mongodb or https://data.mongodb-api.com/app/..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs outline-none focus:border-emerald-500"
-          />
-          <span class="text-[10px] text-slate-400 block mt-1">
-            Automatically attempts `/api/mongodb` using your `cluster0.2mu5cjr.mongodb.net` URI, and seamlessly falls back to the built-in BSON Document Store if running as a static HTML file.
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB API Key (Optional)</label>
-            <input type="password" id="mongoApiKeyInput" placeholder="Optional API Key..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB API Key / Bearer Token</label>
+            <input
+              type="password"
+              id="mongoApiKeyInput"
+              placeholder="Optional Data API Key"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
+            />
           </div>
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Database Name</label>
-            <input type="text" id="mongoDbNameInput" value="pulak_hub_nosql" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
+            <input
+              type="text"
+              id="mongoDbNameInput"
+              value="pulak_hub_nosql"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
+            />
           </div>
         </div>
 
-        <!-- Interactive MongoDB Connection Setup Guide + Live Ping Tester -->
-        <div class="p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2.5">
+        <div id="mongoPingResultBanner" class="hidden p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300"></div>
+
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/70 dark:border-zinc-700/60 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 text-xs">
-              <i data-lucide="plug-zap" class="w-4 h-4"></i> Ready-to-Use `/api/mongodb.js` for `cluster0.2mu5cjr.mongodb.net`
+            <span class="font-bold text-[11px] text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
+              <i data-lucide="code-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+              <span>Using a `mongodb+srv://` Connection String?</span>
             </span>
-            <button type="button" id="testMongoPingBtn" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer shadow-2xs">
-              <i data-lucide="activity" class="w-3 h-3"></i> Test Connection
+            <button type="button" id="toggleVercelSnippetBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+              View / Copy `/api/mongodb.js` Code
             </button>
           </div>
-
-          <div id="mongoPingResultBanner" class="hidden p-2 rounded-xl text-[11px] font-mono bg-white dark:bg-zinc-900 border border-emerald-200 dark:border-zinc-700"></div>
-
-          <div class="pt-1 flex items-center justify-between">
-            <button type="button" id="toggleVercelSnippetBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
-              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
-              <span>View / Copy Pre-Configured `/api/mongodb.js` File</span>
-            </button>
-            <button type="button" id="copyVercelSnippetBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-semibold cursor-pointer">
-              Copy Code
-            </button>
-          </div>
-
-          <pre id="vercelMongoSnippetBox" class="hidden p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed">// Save as: /api/mongodb.js in your project (Uses your cluster0.2mu5cjr.mongodb.net URI)
-import { MongoClient } from 'mongodb';
-
+          <pre id="vercelMongoSnippetBox" class="hidden p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed select-all">import { MongoClient } from 'mongodb';
+const client = new MongoClient(process.env.MONGODB_URI);
 export default async function handler(req, res) {
-  const { uri, database, collection, filter, document, update } = req.body || {};
-  const mongoUri = process.env.MONGODB_URI || uri || "mongodb+srv://pulakchakma336_db_user:YOUR_PASSWORD@cluster0.2mu5cjr.mongodb.net/";
-  const client = new MongoClient(mongoUri);
+  const { action } = req.query;
+  const { database = 'pulak_hub_nosql', collection = 'documents', document, filter, update } = req.body || {};
   await client.connect();
-  const col = client.db(database || 'pulak_hub_nosql').collection(collection || 'documents');
-  const url = req.url || '';
-  if (url.includes('insertOne')) return res.json(await col.insertOne(document));
-  if (url.includes('updateOne')) return res.json(await col.updateOne(filter, update, { upsert: true }));
-  if (url.includes('deleteOne')) return res.json(await col.deleteOne(filter));
-  const documents = await col.find(filter || {}).sort({ updated_at: -1 }).toArray();
-  return res.json({ documents });
+  const col = client.db(database).collection(collection);
+  if (req.url.includes('insertOne')) return res.json(await col.insertOne(document));
+  if (req.url.includes('updateOne')) return res.json(await col.updateOne(filter, update, { upsert: true }));
+  if (req.url.includes('deleteOne')) return res.json(await col.deleteOne(filter));
+  return res.json({ documents: await col.find({}).sort({ _id: -1 }).toArray() });
 }</pre>
-        </div>
-
-        <!-- One-Click Cross-Database Sync Utility -->
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200/70 dark:border-zinc-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <div class="font-bold text-slate-800 dark:text-zinc-100">Cross-Database Replica Sync</div>
-            <div class="text-[11px] text-slate-400">Clone all existing Supabase records into MongoDB NoSQL collection</div>
+          <div class="flex items-center justify-between pt-0.5">
+            <button type="button" id="testMongoPingBtn" class="px-3 py-1.5 rounded-xl bg-slate-200/80 dark:bg-zinc-700 hover:bg-slate-300 text-slate-800 dark:text-zinc-100 font-bold text-[11px] flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-500"></i> Test Connection
+            </button>
+            <button type="button" id="copyVercelSnippetBtn" class="hidden px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold text-[11px] cursor-pointer">
+              Copy `/api/mongodb.js`
+            </button>
           </div>
-          <button type="button" id="forceCloneToMongoBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs">
-            <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
-            <span>Mirror DB1 &harr; DB2 Now</span>
-          </button>
         </div>
 
-        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button type="button" id="cancelDualDbModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">Close</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-md">
-            <i data-lucide="check" class="w-3.5 h-3.5"></i> Save Dual-DB Settings
+        <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="forceCloneToMongoBtn" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
+            <span>Mirror DB1 &leftrightarrow; DB2 Now</span>
           </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" id="cancelDualDbModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">
+              Close
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shadow-md">
+              Save Dual-DB Settings
+            </button>
+          </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 10C. GOOGLE DRIVE-STYLE SMART DOCUMENT SCANNER & PDF MAKER MODAL -->
+  <!-- ========================================================================= -->
+  <div id="docScannerModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-4xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-4 sm:p-6 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="scan-line" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white flex items-center gap-2">
+              <span>Google Smart Document Scanner &rarr; PDF</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-mono">Multi-Page</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">Capture via camera or import images, apply Magic Scan enhancement, and compile into a cloud PDF</p>
+          </div>
+        </div>
+        <button id="closeDocScannerModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+        
+        <!-- Left 7 Cols: Live Scanner Canvas / Camera Viewport + Filter Toolbar -->
+        <div class="lg:col-span-7 space-y-3">
+          
+          <!-- Top Capture / Import Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-zinc-800/70 p-2.5 rounded-2xl border border-slate-200/70 dark:border-zinc-700/60">
+            <div class="flex items-center gap-2">
+              <button type="button" id="scanStartCameraBtn" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span id="scanCameraBtnText">Open Camera</span>
+              </button>
+              <button type="button" id="scanCaptureSnapBtn" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold flex items-center gap-1.5 cursor-pointer shadow-md animate-pulse">
+                <i data-lucide="aperture" class="w-3.5 h-3.5"></i>
+                <span>Snap Page</span>
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-700 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5 text-indigo-500"></i>
+                <span>Import Photos</span>
+                <input type="file" id="scanImportImagesInput" accept="image/*" multiple capture="environment" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Page Manipulation (Rotate / Delete Page) -->
+            <div class="flex items-center gap-1">
+              <button type="button" id="scanRotateBtn" class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-blue-600 cursor-pointer" title="Rotate 90°">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" id="scanRemovePageBtn" class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-rose-500 hover:bg-rose-50 cursor-pointer" title="Remove Current Page">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scanner Preview Stage -->
+          <div class="relative w-full h-[320px] sm:h-[360px] rounded-2xl bg-slate-950 border-2 border-slate-200 dark:border-zinc-800 overflow-hidden flex items-center justify-center">
+            <!-- Live Camera Video Feed -->
+            <video id="scanCameraVideo" autoplay playsinline class="hidden w-full h-full object-contain"></video>
+            <!-- Document Alignment Guide Overlay when Camera Active -->
+            <div id="scanGuideFrame" class="hidden absolute inset-6 border-2 border-dashed border-emerald-400/80 rounded-xl pointer-events-none flex items-end justify-center pb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-black/60 text-emerald-300 text-[10px] font-mono">Align document inside frame</span>
+            </div>
+
+            <!-- Processed Page Canvas -->
+            <canvas id="scanPreviewCanvas" class="hidden max-h-full max-w-full object-contain shadow-lg"></canvas>
+
+            <!-- Empty Scanner State -->
+            <div id="scanEmptyPrompt" class="text-center p-6 space-y-2 text-slate-400">
+              <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 text-emerald-400 flex items-center justify-center mx-auto">
+                <i data-lucide="scan" class="w-6 h-6"></i>
+              </div>
+              <div class="font-bold text-xs text-slate-200">No Scanned Pages Yet</div>
+              <p class="text-[11px] text-slate-400 max-w-xs mx-auto">
+                Click <strong>"Open Camera"</strong> to scan a physical page or <strong>"Import Photos"</strong> to convert existing images into a clean PDF document.
+              </p>
+            </div>
+          </div>
+
+          <!-- Google Drive Scan Filter Presets -->
+          <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-zinc-800/70 p-2.5 rounded-2xl border border-slate-200/70 dark:border-zinc-700/60 overflow-x-auto no-scrollbar">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 pl-1 shrink-0">Scan Filter:</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-scan-filter="magic" class="scan-filter-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px] cursor-pointer">
+                ✨ Magic Color
+              </button>
+              <button type="button" data-scan-filter="bw" class="scan-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 font-semibold text-[11px] cursor-pointer">
+                📄 B&W Document
+              </button>
+              <button type="button" data-scan-filter="grayscale" class="scan-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 font-semibold text-[11px] cursor-pointer">
+                🌗 Grayscale
+              </button>
+              <button type="button" data-scan-filter="original" class="scan-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 font-semibold text-[11px] cursor-pointer">
+                🖼 Original
+              </button>
+            </div>
+          </div>
+
+          <!-- Multi-Page Thumbnail Strip -->
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
+              <span id="scanPageCountLabel">Scanned Pages (0)</span>
+              <button type="button" id="scanClearAllPagesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear All</button>
+            </div>
+            <div id="scanThumbnailsStrip" class="flex items-center gap-2 overflow-x-auto pb-1 min-h-[64px] p-2 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-800">
+              <span class="text-[11px] text-slate-400 mx-auto">Pages will appear here as thumbnails...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: PDF Output Settings & Cloud Save Destination -->
+        <form id="compileScannedPdfForm" class="lg:col-span-5 flex flex-col justify-between bg-slate-50/70 dark:bg-zinc-800/40 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 space-y-3">
+          <div class="space-y-3">
+            <div class="font-extrabold text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+              <i data-lucide="file-check-2" class="w-4 h-4"></i>
+              <span>PDF Document Output Settings</span>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Output PDF File Name *</label>
+              <input
+                type="text"
+                id="scanPdfFileNameInput"
+                required
+                placeholder="e.g. 2026_Scanned_Marksheet_Pulak.pdf"
+                value="2026_Scanned_Document.pdf"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-medium text-xs outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
+                <select id="scanCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"></select>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Subcategory</label>
+                <select id="scanSubcategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"></select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Paper Size</label>
+                <select id="scanPaperSizeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs">
+                  <option value="a4" selected>A4 Standard Document</option>
+                  <option value="letter">US Letter</option>
+                  <option value="fit">Auto-Fit Image Dimensions</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
+                <select id="scanPrioritySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs">
+                  <option value="Important" selected>Important (⭐⭐)</option>
+                  <option value="Critical">Critical (⭐⭐⭐)</option>
+                  <option value="Normal">Normal (⭐)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Tags</label>
+              <input
+                type="text"
+                id="scanTagsInput"
+                value="Scanned, PDF, Official"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"
+              />
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Description / Notes</label>
+              <textarea
+                id="scanDescInput"
+                rows="2"
+                placeholder="Notes about this scanned PDF..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 dark:border-zinc-700 space-y-2">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="scanDownloadLocalPdfBtn"
+                class="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600"></i>
+                <span>Download PDF</span>
+              </button>
+              <button
+                type="submit"
+                id="scanSaveCloudPdfBtn"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1a64f0] to-emerald-600 hover:opacity-95 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+              >
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+                <span id="scanSaveCloudBtnText">Make PDF & Save</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
     </div>
   </div>
 
@@ -3350,6 +3519,7 @@ export default async function handler(req, res) {
       const q = query.toLowerCase().trim();
 
       const quickActions = [
+        { label: 'Google Smart Document Scanner -> Make PDF', icon: 'scan-line', run: () => openDocScannerModal() },
         { label: 'Upload New File to Cloud', icon: 'upload-cloud', run: () => openUploadModal() },
         { label: 'Create Cloud Note / Snippet', icon: 'file-plus-2', run: () => document.getElementById('openQuickNoteModalBtn').click() },
         { label: 'Sync Database Now', icon: 'refresh-cw', run: () => loadFilesFromDatabase() },
@@ -3439,7 +3609,472 @@ export default async function handler(req, res) {
         });
       });
       document.getElementById('mobileBottomUploadBtn').addEventListener('click', () => openUploadModal());
+      document.getElementById('mobileBottomScanBtn').addEventListener('click', () => openDocScannerModal());
       document.getElementById('mobileBottomMenuBtn').addEventListener('click', openMobileSidebar);
+
+      // =======================================================================
+      // GOOGLE DRIVE-STYLE DOCUMENT SCANNER & MULTI-PAGE PDF COMPILER ENGINE
+      // =======================================================================
+      const scannerState = {
+        pages: [], // Array of { id, originalDataUrl, processedDataUrl, filter: 'magic', rotation: 0 }
+        activeIndex: -1,
+        currentFilter: 'magic',
+        stream: null
+      };
+
+      function stopScannerCamera() {
+        if (scannerState.stream) {
+          scannerState.stream.getTracks().forEach(t => t.stop());
+          scannerState.stream = null;
+        }
+        const video = document.getElementById('scanCameraVideo');
+        if (video) {
+          video.srcObject = null;
+          video.classList.add('hidden');
+        }
+        document.getElementById('scanGuideFrame').classList.add('hidden');
+        document.getElementById('scanCaptureSnapBtn').classList.add('hidden');
+        document.getElementById('scanCameraBtnText').textContent = 'Open Camera';
+      }
+
+      function openDocScannerModal() {
+        const catSel = document.getElementById('scanCategorySelect');
+        catSel.innerHTML = '';
+        Object.keys(CATEGORIES_CONFIG).forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          catSel.appendChild(opt);
+        });
+        updateScannerSubcategories();
+        document.getElementById('docScannerModal').classList.remove('hidden');
+        renderScannerStage();
+        lucide.createIcons();
+      }
+
+      function closeDocScannerModal() {
+        stopScannerCamera();
+        document.getElementById('docScannerModal').classList.add('hidden');
+      }
+
+      function updateScannerSubcategories() {
+        const cat = document.getElementById('scanCategorySelect').value;
+        const subSel = document.getElementById('scanSubcategorySelect');
+        subSel.innerHTML = '';
+        (CATEGORIES_CONFIG[cat]?.subcategories || []).forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s;
+          opt.textContent = s;
+          subSel.appendChild(opt);
+        });
+      }
+
+      // Apply Google Drive Scan Image Processing (Magic Color, B&W Threshold, Grayscale, Rotation)
+      function processScannedPageImage(pageObj) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const rot = ((pageObj.rotation % 360) + 360) % 360;
+            const swapDims = rot === 90 || rot === 270;
+            const maxDim = 1600;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+
+            canvas.width = swapDims ? h : w;
+            canvas.height = swapDims ? w : h;
+            const ctx = canvas.getContext('2d');
+
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate((rot * Math.PI) / 180);
+            ctx.drawImage(img, -w / 2, -h / 2, w, h);
+            ctx.restore();
+
+            if (pageObj.filter !== 'original') {
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const d = imgData.data;
+              const filter = pageObj.filter;
+
+              for (let i = 0; i < d.length; i += 4) {
+                const r = d[i];
+                const g = d[i + 1];
+                const b = d[i + 2];
+                const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+                if (filter === 'grayscale') {
+                  // High-contrast document grayscale
+                  const c = Math.min(255, Math.max(0, (lum - 128) * 1.25 + 135));
+                  d[i] = d[i + 1] = d[i + 2] = c;
+                } else if (filter === 'bw') {
+                  // Crisp adaptive-style B&W document threshold
+                  const v = lum > 142 ? 255 : (lum < 85 ? 15 : Math.round((lum - 85) * 4.2));
+                  d[i] = d[i + 1] = d[i + 2] = Math.min(255, Math.max(0, v));
+                } else if (filter === 'magic') {
+                  // Google Drive "Magic Color": whiten paper background & boost ink contrast
+                  if (lum > 185) {
+                    d[i] = Math.min(255, r + 38);
+                    d[i + 1] = Math.min(255, g + 38);
+                    d[i + 2] = Math.min(255, b + 38);
+                  } else {
+                    d[i] = Math.min(255, Math.max(0, (r - 128) * 1.35 + 128));
+                    d[i + 1] = Math.min(255, Math.max(0, (g - 128) * 1.35 + 128));
+                    d[i + 2] = Math.min(255, Math.max(0, (b - 128) * 1.35 + 128));
+                  }
+                }
+              }
+              ctx.putImageData(imgData, 0, 0);
+            }
+
+            pageObj.processedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            pageObj.width = canvas.width;
+            pageObj.height = canvas.height;
+            resolve();
+          };
+          img.src = pageObj.originalDataUrl;
+        });
+      }
+
+      function renderScannerStage() {
+        const previewCanvas = document.getElementById('scanPreviewCanvas');
+        const emptyPrompt = document.getElementById('scanEmptyPrompt');
+        const strip = document.getElementById('scanThumbnailsStrip');
+        const countLabel = document.getElementById('scanPageCountLabel');
+
+        countLabel.textContent = `Scanned Pages (${scannerState.pages.length})`;
+
+        // Highlight active filter button
+        const activePage = scannerState.pages[scannerState.activeIndex];
+        const currentFilter = activePage ? activePage.filter : scannerState.currentFilter;
+        document.querySelectorAll('.scan-filter-btn').forEach(btn => {
+          if (btn.getAttribute('data-scan-filter') === currentFilter) {
+            btn.className = 'scan-filter-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px] cursor-pointer shadow-xs';
+          } else {
+            btn.className = 'scan-filter-btn px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 font-semibold text-[11px] cursor-pointer';
+          }
+        });
+
+        if (scannerState.pages.length === 0) {
+          previewCanvas.classList.add('hidden');
+          if (!scannerState.stream) emptyPrompt.classList.remove('hidden');
+          strip.innerHTML = '<span class="text-[11px] text-slate-400 mx-auto">Pages will appear here as thumbnails...</span>';
+          return;
+        }
+
+        if (!scannerState.stream) {
+          emptyPrompt.classList.add('hidden');
+          previewCanvas.classList.remove('hidden');
+          const page = scannerState.pages[scannerState.activeIndex] || scannerState.pages[0];
+          const img = new Image();
+          img.onload = () => {
+            previewCanvas.width = img.width;
+            previewCanvas.height = img.height;
+            previewCanvas.getContext('2d').drawImage(img, 0, 0);
+          };
+          img.src = page.processedDataUrl;
+        }
+
+        // Render thumbnail strip
+        strip.innerHTML = '';
+        scannerState.pages.forEach((p, idx) => {
+          const thumb = document.createElement('div');
+          const isCurrent = idx === scannerState.activeIndex;
+          thumb.className = `relative w-14 h-16 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer transition-all ${
+            isCurrent ? 'border-emerald-500 scale-105 shadow-md' : 'border-slate-300 dark:border-zinc-700 opacity-75 hover:opacity-100'
+          }`;
+          thumb.innerHTML = `
+            <img src="${p.processedDataUrl}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-black/75 text-white font-mono text-[9px]">${idx + 1}</span>
+          `;
+          thumb.addEventListener('click', () => {
+            stopScannerCamera();
+            scannerState.activeIndex = idx;
+            renderScannerStage();
+          });
+          strip.appendChild(thumb);
+        });
+      }
+
+      async function addRawImageToScanner(dataUrl) {
+        const pageObj = {
+          id: `SCAN-${Date.now()}-${Math.random()}`,
+          originalDataUrl: dataUrl,
+          processedDataUrl: dataUrl,
+          filter: scannerState.currentFilter,
+          rotation: 0,
+          width: 800,
+          height: 1100
+        };
+        await processScannedPageImage(pageObj);
+        scannerState.pages.push(pageObj);
+        scannerState.activeIndex = scannerState.pages.length - 1;
+        renderScannerStage();
+      }
+
+      // Build Multi-Page PDF Blob from Scanned Pages using jsPDF
+      async function compileScannedPagesToPdfBlob() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          throw new Error('PDF compiler library not loaded.');
+        }
+        const { jsPDF } = window.jspdf;
+        const paperMode = document.getElementById('scanPaperSizeSelect').value;
+        let pdf = null;
+
+        for (let i = 0; i < scannerState.pages.length; i++) {
+          const page = scannerState.pages[i];
+          const isLandscape = page.width > page.height;
+          const orientation = isLandscape ? 'l' : 'p';
+
+          if (paperMode === 'fit') {
+            if (i === 0) {
+              pdf = new jsPDF({ orientation, unit: 'px', format: [page.width, page.height] });
+            } else {
+              pdf.addPage([page.width, page.height], orientation);
+            }
+            pdf.addImage(page.processedDataUrl, 'JPEG', 0, 0, page.width, page.height);
+          } else {
+            if (i === 0) {
+              pdf = new jsPDF({ orientation, unit: 'mm', format: paperMode });
+            } else {
+              pdf.addPage(paperMode, orientation);
+            }
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const margin = 6;
+            const availW = pageW - margin * 2;
+            const availH = pageH - margin * 2;
+            const ratio = Math.min(availW / page.width, availH / page.height);
+            const drawW = page.width * ratio;
+            const drawH = page.height * ratio;
+            const offsetX = (pageW - drawW) / 2;
+            const offsetY = (pageH - drawH) / 2;
+            pdf.addImage(page.processedDataUrl, 'JPEG', offsetX, offsetY, drawW, drawH);
+          }
+        }
+
+        return pdf.output('blob');
+      }
+
+      document.getElementById('openDocScannerBtn').addEventListener('click', openDocScannerModal);
+      document.getElementById('closeDocScannerModalBtn').addEventListener('click', closeDocScannerModal);
+      document.getElementById('scanCategorySelect').addEventListener('change', updateScannerSubcategories);
+
+      // Start / Stop Live Camera inside Scanner
+      document.getElementById('scanStartCameraBtn').addEventListener('click', async () => {
+        if (scannerState.stream) {
+          stopScannerCamera();
+          renderScannerStage();
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+            audio: false
+          });
+          scannerState.stream = stream;
+          const video = document.getElementById('scanCameraVideo');
+          video.srcObject = stream;
+          video.classList.remove('hidden');
+          document.getElementById('scanGuideFrame').classList.remove('hidden');
+          document.getElementById('scanCaptureSnapBtn').classList.remove('hidden');
+          document.getElementById('scanPreviewCanvas').classList.add('hidden');
+          document.getElementById('scanEmptyPrompt').classList.add('hidden');
+          document.getElementById('scanCameraBtnText').textContent = 'Close Camera';
+        } catch (err) {
+          triggerToast('Camera Unavailable', 'Use "Import Photos" to select or take pictures from your device.', 'info');
+        }
+      });
+
+      // Snap Frame from Live Video
+      document.getElementById('scanCaptureSnapBtn').addEventListener('click', async () => {
+        const video = document.getElementById('scanCameraVideo');
+        if (!video || !scannerState.stream) return;
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = video.videoWidth || 1280;
+        tempCanvas.height = video.videoHeight || 720;
+        tempCanvas.getContext('2d').drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+        const rawDataUrl = tempCanvas.toDataURL('image/jpeg', 0.92);
+        stopScannerCamera();
+        await addRawImageToScanner(rawDataUrl);
+        triggerToast('Page Captured', `Page ${scannerState.pages.length} enhanced with ${scannerState.currentFilter} filter.`);
+      });
+
+      // Import Photos from Device
+      document.getElementById('scanImportImagesInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        stopScannerCamera();
+        for (const f of files) {
+          const dataUrl = await new Promise((res) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result);
+            reader.readAsDataURL(f);
+          });
+          await addRawImageToScanner(dataUrl);
+        }
+        e.target.value = '';
+        triggerToast('Pages Imported', `Added ${files.length} page(s) to PDF Scanner.`);
+      });
+
+      // Filter Preset Buttons
+      document.querySelectorAll('.scan-filter-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const chosen = btn.getAttribute('data-scan-filter');
+          scannerState.currentFilter = chosen;
+          const activePage = scannerState.pages[scannerState.activeIndex];
+          if (activePage) {
+            activePage.filter = chosen;
+            await processScannedPageImage(activePage);
+          }
+          renderScannerStage();
+        });
+      });
+
+      // Rotate Current Page 90 deg
+      document.getElementById('scanRotateBtn').addEventListener('click', async () => {
+        const activePage = scannerState.pages[scannerState.activeIndex];
+        if (!activePage) return;
+        activePage.rotation = (activePage.rotation + 90) % 360;
+        await processScannedPageImage(activePage);
+        renderScannerStage();
+      });
+
+      // Remove Active Page
+      document.getElementById('scanRemovePageBtn').addEventListener('click', () => {
+        if (scannerState.activeIndex < 0 || !scannerState.pages.length) return;
+        scannerState.pages.splice(scannerState.activeIndex, 1);
+        scannerState.activeIndex = Math.max(0, scannerState.pages.length - 1);
+        renderScannerStage();
+      });
+
+      // Clear All Scanned Pages
+      document.getElementById('scanClearAllPagesBtn').addEventListener('click', () => {
+        scannerState.pages = [];
+        scannerState.activeIndex = -1;
+        renderScannerStage();
+      });
+
+      // Download Compiled PDF Directly to Device
+      document.getElementById('scanDownloadLocalPdfBtn').addEventListener('click', async () => {
+        if (scannerState.pages.length === 0) {
+          triggerToast('No Pages', 'Please scan or import at least 1 page first.', 'error');
+          return;
+        }
+        let pdfName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
+        if (!pdfName.toLowerCase().endsWith('.pdf')) pdfName += '.pdf';
+        const pdfBlob = await compileScannedPagesToPdfBlob();
+        const url = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = pdfName;
+        a.click();
+        URL.revokeObjectURL(url);
+        triggerToast('PDF Downloaded', `Saved "${pdfName}" (${scannerState.pages.length} pages).`);
+      });
+
+      // Compile Scanned Pages to PDF & Upload to Both Databases (Supabase + MongoDB)
+      document.getElementById('compileScannedPdfForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (scannerState.pages.length === 0) {
+          triggerToast('No Pages Scanned', 'Capture or import at least 1 page to build a PDF.', 'error');
+          return;
+        }
+
+        const saveBtn = document.getElementById('scanSaveCloudPdfBtn');
+        const saveBtnText = document.getElementById('scanSaveCloudBtnText');
+        saveBtn.disabled = true;
+        saveBtnText.textContent = 'Building PDF...';
+
+        try {
+          let pdfName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
+          if (!pdfName.toLowerCase().endsWith('.pdf')) pdfName += '.pdf';
+
+          const category = document.getElementById('scanCategorySelect').value;
+          const subcategory = document.getElementById('scanSubcategorySelect').value;
+          const importance = document.getElementById('scanPrioritySelect').value;
+          const tags = document.getElementById('scanTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+          const description = document.getElementById('scanDescInput').value.trim() || `Scanned ${scannerState.pages.length}-page PDF document.`;
+
+          const pdfBlob = await compileScannedPagesToPdfBlob();
+          const pdfFile = new File([pdfBlob], pdfName, { type: 'application/pdf' });
+          const recordId = `SCANPDF-${Date.now()}`;
+          const storagePath = `${category}/${subcategory}/${Date.now()}_${pdfName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          let publicUrl = '';
+
+          if (dbClient) {
+            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, pdfFile, { upsert: true });
+            const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+            publicUrl = urlData?.publicUrl || '';
+          }
+
+          if (!publicUrl) {
+            publicUrl = URL.createObjectURL(pdfBlob);
+          }
+
+          const payload = {
+            id: recordId,
+            file_name: pdfName,
+            category,
+            subcategory,
+            file_type: 'PDF',
+            year: '2026',
+            importance,
+            tags,
+            description,
+            storage_path: storagePath,
+            storage_url: publicUrl,
+            file_size: pdfBlob.size
+          };
+
+          await Promise.all([
+            dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([payload]) : Promise.resolve(),
+            mongoDbClient.insertOne(payload)
+          ]);
+
+          state.files.unshift({
+            id: recordId,
+            fileName: pdfName,
+            name: pdfName,
+            category,
+            subcategory,
+            fileType: 'PDF',
+            year: '2026',
+            importance,
+            tags,
+            description,
+            storagePath,
+            storageUrl: publicUrl,
+            fileSize: pdfBlob.size,
+            createdAt: new Date().toISOString(),
+            modifiedDate: new Date().toISOString().slice(0, 10),
+            dbSources: ['Supabase', 'MongoDB']
+          });
+
+          logAuditEvent('DOC_SCAN_PDF', `Compiled ${scannerState.pages.length}-page PDF "${pdfName}" & synced to Dual-DB`);
+          scannerState.pages = [];
+          scannerState.activeIndex = -1;
+          closeDocScannerModal();
+          renderCategoryNav();
+          renderFilteredFiles();
+          updateDashboardStats();
+          triggerToast('Scanned PDF Saved', `"${pdfName}" uploaded to Supabase & MongoDB!`);
+        } catch (err) {
+          console.error('PDF Scan error:', err);
+          triggerToast('Scan Error', err.message || 'Could not compile PDF.', 'error');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtnText.textContent = 'Make PDF & Save';
+        }
+      });
 
       // Session Lock Badge Click
       document.getElementById('sessionUnlockBadgeBtn').addEventListener('click', () => {
@@ -4100,6 +4735,7 @@ export default async function handler(req, res) {
           closeUploadModal();
           closeRenameModal();
           closeMoveModal();
+          closeDocScannerModal();
           document.getElementById('quickNoteModal').classList.add('hidden');
           document.getElementById('auditLogModal').classList.add('hidden');
         }
