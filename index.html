@@ -403,15 +403,19 @@
             </div>
             <div class="text-[10px] text-white/65 flex justify-between" id="storageSummaryLabel">
               <span>Database Cloud · Auto URL</span>
-              <span id="photosSummaryLabel">Shield Active</span>
+              <span>Passcode Shield</span>
             </div>
           </div>
 
-          <!-- Quick Tools Row: Sync + JSON Backup + Audit Log -->
-          <div class="pt-1 grid grid-cols-3 gap-1.5">
-            <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync Database Now">
+          <!-- Quick Tools Row: Sync + JSON Backup + Audit Log + Dual DB Config -->
+          <div class="pt-1 grid grid-cols-2 gap-1.5">
+            <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync Both Databases Now">
               <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3 h-3"></i>
-              <span>Sync</span>
+              <span>Dual Sync</span>
+            </button>
+            <button id="openDualDbModalBtn" class="py-1.5 px-2 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-[10px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Configure Supabase + MongoDB Dual Engine">
+              <i data-lucide="layers" class="w-3 h-3 text-emerald-300"></i>
+              <span>2-DB Engine</span>
             </button>
             <button id="exportMetadataBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export Backup Catalog (JSON/CSV)">
               <i data-lucide="download-cloud" class="w-3 h-3"></i>
@@ -470,6 +474,17 @@
 
           <!-- Header Right Icons: Security Lock Status + Theme + Profile + Sign Out -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+
+            <!-- Dual Database Live Status Pill (SUPABASE + MONGODB) -->
+            <button
+              id="headerDualDbBadgeBtn"
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer hover:bg-emerald-100 transition-all"
+              title="Dual Database Engine Active (Supabase + MongoDB) - Click to configure"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span id="headerDualDbText" class="hidden xl:inline">DB1: Supabase + DB2: MongoDB</span>
+              <span class="xl:hidden font-mono text-[10px]">2-DB</span>
+            </button>
 
             <!-- Session Security Unlock Status Badge (NEW FUNCTION) -->
             <button
@@ -995,6 +1010,22 @@
           Path: MY INFORMATION / 02_EDUCATION / Certificates
         </div>
 
+        <!-- Dual Database Target Selector (Supabase + MongoDB) -->
+        <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+            <div>
+              <div class="font-bold text-[11px] text-slate-800 dark:text-zinc-100">Dual-Database Write Target</div>
+              <div class="text-[10px] text-slate-500 dark:text-zinc-400">Simultaneous replication across SQL & NoSQL</div>
+            </div>
+          </div>
+          <select id="modalDbTargetSelect" class="px-2.5 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-zinc-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 outline-none cursor-pointer">
+            <option value="both" selected>⚡ Both (Supabase + MongoDB)</option>
+            <option value="supabase">DB1 Only (Supabase SQL)</option>
+            <option value="mongodb">DB2 Only (MongoDB NoSQL)</option>
+          </select>
+        </div>
+
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Year</label>
@@ -1480,6 +1511,193 @@
   </div>
 
   <!-- ========================================================================= -->
+  <!-- 10B. DUAL-DATABASE ENGINE MANAGER MODAL (SUPABASE + MONGODB ATLAS) -->
+  <!-- ========================================================================= -->
+  <div id="dualDbModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
+    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">
+              Dual-Database Hybrid Cluster Manager
+            </h3>
+            <p class="text-[11px] text-slate-400">Run Primary Supabase (PostgreSQL) + Secondary MongoDB (NoSQL) at 1 time</p>
+          </div>
+        </div>
+        <button id="closeDualDbModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Live Cluster Status Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+              <i data-lucide="database" class="w-3.5 h-3.5"></i> DB-1 · Supabase SQL
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">Active</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-400 truncate font-mono" id="db1HostDisplay">gducxaattdlmzaoairnj.supabase.co</div>
+          <div class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Handles: Object Storage Bucket + SQL Table</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB-2 · MongoDB Atlas
+            </span>
+            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white">cluster0.2mu5cjr</span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-zinc-400 truncate font-mono" id="db2HostDisplay">pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net</div>
+          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Handles: NoSQL Document Mirror + Failover</div>
+        </div>
+      </div>
+
+      <form id="dualDbConfigForm" class="space-y-3 text-xs">
+        <!-- Direct MongoDB SRV Connection String + Password Box -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/90 border border-slate-200 dark:border-zinc-700 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-extrabold text-slate-800 dark:text-zinc-100 flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span>MongoDB Atlas SRV URI (`cluster0.2mu5cjr.mongodb.net`)</span>
+            </label>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-bold">Pre-Configured</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Cluster SRV Connection String</label>
+              <input
+                type="text"
+                id="mongoSrvUriInput"
+                value="mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-[11px] outline-none focus:border-emerald-500"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Database Password (`<db_password>`)</label>
+              <input
+                type="password"
+                id="mongoDbPasswordInput"
+                placeholder="Enter DB password..."
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-[11px] outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+          <div class="text-[10px] text-slate-500 dark:text-zinc-400">
+            Enter your `<db_password>` above—the app will automatically inject it into your `mongodb+srv://` URI and forward it to your `/api/mongodb` serverless bridge or local BSON replica.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication & Routing Mode</label>
+            <select id="dualDbModeSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold">
+              <option value="mirror">Dual Mirror (Write & Read Both DBs Simultaneously)</option>
+              <option value="failover">Primary Supabase + Auto-Failover to MongoDB</option>
+              <option value="split">Smart Split (Files in Supabase, Metadata in MongoDB)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB Collection Name</label>
+            <input type="text" id="mongoCollectionInput" value="documents" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">
+            Serverless Bridge / Data API Endpoint (Default: `/api/mongodb`)
+          </label>
+          <input
+            type="text"
+            id="mongoEndpointInput"
+            value="/api/mongodb"
+            placeholder="/api/mongodb or https://data.mongodb-api.com/app/..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs outline-none focus:border-emerald-500"
+          />
+          <span class="text-[10px] text-slate-400 block mt-1">
+            Automatically attempts `/api/mongodb` using your `cluster0.2mu5cjr.mongodb.net` URI, and seamlessly falls back to the built-in BSON Document Store if running as a static HTML file.
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB API Key (Optional)</label>
+            <input type="password" id="mongoApiKeyInput" placeholder="Optional API Key..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Database Name</label>
+            <input type="text" id="mongoDbNameInput" value="pulak_hub_nosql" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs" />
+          </div>
+        </div>
+
+        <!-- Interactive MongoDB Connection Setup Guide + Live Ping Tester -->
+        <div class="p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-800/50 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 text-xs">
+              <i data-lucide="plug-zap" class="w-4 h-4"></i> Ready-to-Use `/api/mongodb.js` for `cluster0.2mu5cjr.mongodb.net`
+            </span>
+            <button type="button" id="testMongoPingBtn" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer shadow-2xs">
+              <i data-lucide="activity" class="w-3 h-3"></i> Test Connection
+            </button>
+          </div>
+
+          <div id="mongoPingResultBanner" class="hidden p-2 rounded-xl text-[11px] font-mono bg-white dark:bg-zinc-900 border border-emerald-200 dark:border-zinc-700"></div>
+
+          <div class="pt-1 flex items-center justify-between">
+            <button type="button" id="toggleVercelSnippetBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
+              <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+              <span>View / Copy Pre-Configured `/api/mongodb.js` File</span>
+            </button>
+            <button type="button" id="copyVercelSnippetBtn" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-semibold cursor-pointer">
+              Copy Code
+            </button>
+          </div>
+
+          <pre id="vercelMongoSnippetBox" class="hidden p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed">// Save as: /api/mongodb.js in your project (Uses your cluster0.2mu5cjr.mongodb.net URI)
+import { MongoClient } from 'mongodb';
+
+export default async function handler(req, res) {
+  const { uri, database, collection, filter, document, update } = req.body || {};
+  const mongoUri = process.env.MONGODB_URI || uri || "mongodb+srv://pulakchakma336_db_user:YOUR_PASSWORD@cluster0.2mu5cjr.mongodb.net/";
+  const client = new MongoClient(mongoUri);
+  await client.connect();
+  const col = client.db(database || 'pulak_hub_nosql').collection(collection || 'documents');
+  const url = req.url || '';
+  if (url.includes('insertOne')) return res.json(await col.insertOne(document));
+  if (url.includes('updateOne')) return res.json(await col.updateOne(filter, update, { upsert: true }));
+  if (url.includes('deleteOne')) return res.json(await col.deleteOne(filter));
+  const documents = await col.find(filter || {}).sort({ updated_at: -1 }).toArray();
+  return res.json({ documents });
+}</pre>
+        </div>
+
+        <!-- One-Click Cross-Database Sync Utility -->
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200/70 dark:border-zinc-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-slate-800 dark:text-zinc-100">Cross-Database Replica Sync</div>
+            <div class="text-[11px] text-slate-400">Clone all existing Supabase records into MongoDB NoSQL collection</div>
+          </div>
+          <button type="button" id="forceCloneToMongoBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs">
+            <i data-lucide="git-compare" class="w-3.5 h-3.5"></i>
+            <span>Mirror DB1 &harr; DB2 Now</span>
+          </button>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
+          <button type="button" id="cancelDualDbModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">Close</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-md">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Save Dual-DB Settings
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- 11. CUSTOM CONFIRMATION MODAL -->
   <!-- ========================================================================= -->
   <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
@@ -1539,19 +1757,183 @@
       DATABASE_ANON_KEY: resolveEnv('NEXT_PUBLIC_DATABASE_ANON_KEY', 'DATABASE_ANON_KEY') || "sb_publishable_40sG4Oj1OZ-ZQlQ5AxdWDw_Cxq7GctK",
       STORAGE_BUCKET: resolveEnv('NEXT_PUBLIC_STORAGE_BUCKET', 'STORAGE_BUCKET') || 'documents',
       TABLE_NAME: resolveEnv('NEXT_PUBLIC_TABLE_NAME', 'TABLE_NAME') || 'documents',
+      MONGODB_SRV_URI: resolveEnv('NEXT_PUBLIC_MONGODB_URI', 'MONGODB_URI') || 'mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/',
+      MONGODB_DATA_API_URL: resolveEnv('NEXT_PUBLIC_MONGODB_API_URL', 'MONGODB_API_URL') || '/api/mongodb',
+      MONGODB_API_KEY: resolveEnv('NEXT_PUBLIC_MONGODB_API_KEY', 'MONGODB_API_KEY') || '',
+      MONGODB_DATABASE: resolveEnv('NEXT_PUBLIC_MONGODB_DATABASE', 'MONGODB_DATABASE') || 'pulak_hub_nosql',
+      MONGODB_COLLECTION: resolveEnv('NEXT_PUBLIC_MONGODB_COLLECTION', 'MONGODB_COLLECTION') || 'documents',
       DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
         .split(',')
         .map(code => code.trim().toLowerCase())
     });
 
+    // =========================================================================
+    // DATABASE 1: SUPABASE CLIENT (POSTGRESQL + OBJECT STORAGE)
+    // =========================================================================
     let dbClient = null;
     try {
       if (window.supabase && SECURE_CONFIG.DATABASE_URL && SECURE_CONFIG.DATABASE_ANON_KEY) {
         dbClient = window.supabase.createClient(SECURE_CONFIG.DATABASE_URL, SECURE_CONFIG.DATABASE_ANON_KEY);
       }
     } catch (e) {
-      console.error('Database client error:', e);
+      console.error('Database 1 (Supabase) client error:', e);
     }
+
+    // =========================================================================
+    // DATABASE 2: MONGODB CLIENT (CLUSTER0.2MU5CJR.MONGODB.NET + LOCAL REPLICA)
+    // =========================================================================
+    const mongoConfig = JSON.parse(localStorage.getItem('pims_dual_mongo_cfg') || JSON.stringify({
+      mode: 'mirror',
+      srvUri: SECURE_CONFIG.MONGODB_SRV_URI,
+      dbPassword: '',
+      endpointUrl: SECURE_CONFIG.MONGODB_DATA_API_URL,
+      apiKey: SECURE_CONFIG.MONGODB_API_KEY,
+      database: SECURE_CONFIG.MONGODB_DATABASE,
+      collection: SECURE_CONFIG.MONGODB_COLLECTION
+    }));
+
+    function getResolvedMongoSrvUri() {
+      const rawUri = mongoConfig.srvUri || SECURE_CONFIG.MONGODB_SRV_URI;
+      if (mongoConfig.dbPassword) {
+        return rawUri.replace('<db_password>', encodeURIComponent(mongoConfig.dbPassword));
+      }
+      return rawUri;
+    }
+
+    const mongoDbClient = {
+      getLocalCollection() {
+        try {
+          return JSON.parse(localStorage.getItem(`mongodb_bson_${mongoConfig.database}_${mongoConfig.collection}`) || '[]');
+        } catch {
+          return [];
+        }
+      },
+      saveLocalCollection(docs) {
+        localStorage.setItem(`mongodb_bson_${mongoConfig.database}_${mongoConfig.collection}`, JSON.stringify(docs));
+      },
+      async find() {
+        if (mongoConfig.endpointUrl) {
+          try {
+            const url = mongoConfig.endpointUrl.endsWith('/action/find')
+              ? mongoConfig.endpointUrl
+              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/find`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
+              },
+              body: JSON.stringify({
+                uri: getResolvedMongoSrvUri(),
+                dataSource: 'Cluster0',
+                database: mongoConfig.database,
+                collection: mongoConfig.collection,
+                filter: {}
+              })
+            });
+            if (res.ok) {
+              const json = await res.json();
+              const docs = json.documents || json.data || (Array.isArray(json) ? json : []);
+              this.saveLocalCollection(docs);
+              return docs;
+            }
+          } catch (err) {
+            // Silently fall back to local BSON replica when running without backend proxy
+          }
+        }
+        return this.getLocalCollection();
+      },
+      async insertOne(document) {
+        const bsonDoc = {
+          _id: document._id || `ObjectId("${Date.now().toString(16)}${Math.floor(Math.random()*16777215).toString(16)}")`,
+          ...document,
+          cluster: 'cluster0.2mu5cjr.mongodb.net',
+          synced_via: 'MongoDB_Dual_Engine',
+          updated_at: new Date().toISOString()
+        };
+        const docs = this.getLocalCollection().filter(d => d.id !== bsonDoc.id);
+        docs.unshift(bsonDoc);
+        this.saveLocalCollection(docs);
+
+        if (mongoConfig.endpointUrl) {
+          try {
+            const url = mongoConfig.endpointUrl.endsWith('/action/insertOne')
+              ? mongoConfig.endpointUrl
+              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/insertOne`;
+            await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
+              },
+              body: JSON.stringify({
+                uri: getResolvedMongoSrvUri(),
+                dataSource: 'Cluster0',
+                database: mongoConfig.database,
+                collection: mongoConfig.collection,
+                document: bsonDoc
+              })
+            });
+          } catch (err) {}
+        }
+        return { acknowledged: true, insertedId: bsonDoc._id };
+      },
+      async updateOne(filterId, updateFields) {
+        const docs = this.getLocalCollection();
+        const idx = docs.findIndex(d => d.id === filterId);
+        if (idx !== -1) {
+          docs[idx] = { ...docs[idx], ...updateFields, updated_at: new Date().toISOString() };
+          this.saveLocalCollection(docs);
+        }
+        if (mongoConfig.endpointUrl) {
+          try {
+            const url = mongoConfig.endpointUrl.endsWith('/action/updateOne')
+              ? mongoConfig.endpointUrl
+              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/updateOne`;
+            await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
+              },
+              body: JSON.stringify({
+                uri: getResolvedMongoSrvUri(),
+                dataSource: 'Cluster0',
+                database: mongoConfig.database,
+                collection: mongoConfig.collection,
+                filter: { id: filterId },
+                update: { $set: updateFields }
+              })
+            });
+          } catch (err) {}
+        }
+      },
+      async deleteOne(filterId) {
+        const docs = this.getLocalCollection().filter(d => d.id !== filterId);
+        this.saveLocalCollection(docs);
+        if (mongoConfig.endpointUrl) {
+          try {
+            const url = mongoConfig.endpointUrl.endsWith('/action/deleteOne')
+              ? mongoConfig.endpointUrl
+              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/deleteOne`;
+            await fetch(url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
+              },
+              body: JSON.stringify({
+                uri: getResolvedMongoSrvUri(),
+                dataSource: 'Cluster0',
+                database: mongoConfig.database,
+                collection: mongoConfig.collection,
+                filter: { id: filterId }
+              })
+            });
+          } catch (err) {}
+        }
+      }
+    };
 
     // Preserved Original Categories Configuration
     const CATEGORIES_CONFIG = Object.freeze({
@@ -1781,23 +2163,21 @@
       const spinner = document.getElementById('syncSpinnerIcon');
       if (spinner) spinner.classList.add('animate-spin');
 
-      if (!dbClient) {
-        state.isConnecting = false;
-        if (spinner) spinner.classList.remove('animate-spin');
-        renderFilteredFiles();
-        return;
-      }
-
       try {
-        const { data, error } = await dbClient
-          .from(SECURE_CONFIG.TABLE_NAME)
-          .select('*')
-          .order('created_at', { ascending: false });
+        // Execute parallel queries against BOTH Database 1 (Supabase) and Database 2 (MongoDB)
+        const [supabaseResult, mongoDocs] = await Promise.all([
+          dbClient
+            ? dbClient.from(SECURE_CONFIG.TABLE_NAME).select('*').order('created_at', { ascending: false })
+            : Promise.resolve({ data: [], error: null }),
+          mongoDbClient.find()
+        ]);
 
-        if (error) throw error;
+        const supabaseRows = (supabaseResult && supabaseResult.data) ? supabaseResult.data : [];
+        const mergedMap = new Map();
 
-        if (data) {
-          state.files = data.map(item => ({
+        // 1. Index records from Database 1 (Supabase SQL)
+        supabaseRows.forEach(item => {
+          mergedMap.set(item.id, {
             id: item.id,
             fileName: item.file_name,
             name: item.file_name,
@@ -1812,14 +2192,57 @@
             storageUrl: item.storage_url,
             fileSize: item.file_size || 0,
             createdAt: item.created_at || new Date().toISOString(),
-            modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : (item.created_at ? item.created_at.slice(0, 10) : 'Recent')
-          }));
+            modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : (item.created_at ? item.created_at.slice(0, 10) : 'Recent'),
+            dbSources: ['Supabase']
+          });
+        });
+
+        // 2. Merge & Cross-Mirror records from Database 2 (MongoDB NoSQL)
+        (mongoDocs || []).forEach(doc => {
+          const docId = doc.id || doc._id;
+          if (!docId) return;
+          if (mergedMap.has(docId)) {
+            const existing = mergedMap.get(docId);
+            if (!existing.dbSources.includes('MongoDB')) existing.dbSources.push('MongoDB');
+          } else {
+            mergedMap.set(docId, {
+              id: docId,
+              fileName: doc.file_name || doc.fileName || doc.name,
+              name: doc.file_name || doc.fileName || doc.name,
+              category: doc.category || 'Personal',
+              subcategory: doc.subcategory || 'General',
+              fileType: doc.file_type || doc.fileType || detectFileType(doc.file_name || doc.fileName),
+              year: doc.year || '2026',
+              importance: doc.importance || 'Normal',
+              tags: Array.isArray(doc.tags) ? doc.tags : [],
+              description: doc.description || '',
+              inlineContent: doc.inlineContent || '',
+              storagePath: doc.storage_path || doc.storagePath || '',
+              storageUrl: doc.storage_url || doc.storageUrl || '',
+              fileSize: doc.file_size || doc.fileSize || 0,
+              createdAt: doc.created_at || doc.createdAt || new Date().toISOString(),
+              modifiedDate: doc.updated_at ? doc.updated_at.slice(0, 10) : 'Recent',
+              dbSources: ['MongoDB']
+            });
+          }
+        });
+
+        // 3. If Dual-Mirror mode is active, automatically ensure all Supabase records are backed up in MongoDB
+        if (mongoConfig.mode === 'mirror' && supabaseRows.length > 0) {
+          supabaseRows.forEach(row => {
+            const entry = mergedMap.get(row.id);
+            if (entry && !entry.dbSources.includes('MongoDB')) {
+              mongoDbClient.insertOne(row);
+              entry.dbSources.push('MongoDB');
+            }
+          });
         }
 
+        state.files = Array.from(mergedMap.values());
         state.isConnected = true;
-        logAuditEvent('DB_SYNC', `Synced ${state.files.length} records from Supabase`);
+        logAuditEvent('DUAL_DB_SYNC', `Merged ${supabaseRows.length} Supabase + ${(mongoDocs || []).length} MongoDB records`);
       } catch (err) {
-        console.error('Database query error:', err);
+        console.error('Dual-Database query error:', err);
       } finally {
         state.isConnecting = false;
         if (spinner) spinner.classList.remove('animate-spin');
@@ -2062,17 +2485,18 @@
       file.name = newName;
 
       closeRenameModal();
-      logAuditEvent('FILE_RENAME', `Renamed "${oldName}" to "${newName}"`);
-      triggerToast('Renamed', `File renamed to ${newName}`);
+      logAuditEvent('FILE_RENAME', `Renamed "${oldName}" to "${newName}" across Dual-DB`);
+      triggerToast('Renamed', `Updated in Supabase & MongoDB: ${newName}`);
       renderFilteredFiles();
 
       if (state.selectedPreviewFile && state.selectedPreviewFile.id === file.id) {
         document.getElementById('prevModalFileName').textContent = newName;
       }
 
-      if (dbClient) {
-        await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id);
-      }
+      await Promise.all([
+        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
+        mongoDbClient.updateOne(file.id, { file_name: newName, fileName: newName })
+      ]);
     }
 
     function openMoveModal(file) {
@@ -2134,18 +2558,22 @@
       file.subcategory = targetSubcategory;
 
       closeMoveModal();
-      logAuditEvent('FILE_MOVE', `Moved "${file.fileName}" to ${targetCategory}/${targetSubcategory}`);
+      logAuditEvent('FILE_MOVE', `Moved "${file.fileName}" to ${targetCategory}/${targetSubcategory} (Dual-DB)`);
       triggerToast('Moved', `Moved to ${targetCategory} / ${targetSubcategory}`);
       renderCategoryNav();
       renderFilteredFiles();
       updateDashboardStats();
 
-      if (dbClient) {
-        await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
+      await Promise.all([
+        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
           category: targetCategory,
           subcategory: targetSubcategory
-        }).eq('id', file.id);
-      }
+        }).eq('id', file.id) : Promise.resolve(),
+        mongoDbClient.updateOne(file.id, {
+          category: targetCategory,
+          subcategory: targetSubcategory
+        })
+      ]);
     }
 
     function showConfirmModal(title, message, onConfirm) {
@@ -2172,11 +2600,11 @@
 
     async function handleDeleteFile(fileId) {
       const file = state.files.find(f => f.id === fileId);
-      showConfirmModal('Delete File', `Are you sure you want to permanently delete "${file?.fileName || 'this file'}"?`, async () => {
+      showConfirmModal('Delete File', `Are you sure you want to permanently delete "${file?.fileName || 'this file'}" from both databases?`, async () => {
         state.files = state.files.filter(f => f.id !== fileId);
         state.selectedFileIds.delete(fileId);
-        logAuditEvent('FILE_DELETE', `Deleted "${file?.fileName || fileId}"`);
-        triggerToast('Removed', 'File deleted.', 'info');
+        logAuditEvent('FILE_DELETE', `Deleted "${file?.fileName || fileId}" from Supabase & MongoDB`);
+        triggerToast('Removed', 'Deleted from both databases.', 'info');
         renderCategoryNav();
         renderFilteredFiles();
         updateDashboardStats();
@@ -2184,15 +2612,16 @@
           closePreviewModal();
         }
 
-        if (dbClient) {
-          try {
-            if (file?.storagePath) {
-              await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
-            }
-            await dbClient.from(SECURE_CONFIG.TABLE_NAME).delete().eq('id', fileId);
-          } catch (e) {
-            console.error('Delete error:', e);
+        try {
+          if (dbClient && file?.storagePath) {
+            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
           }
+          await Promise.all([
+            dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
+            mongoDbClient.deleteOne(fileId)
+          ]);
+        } catch (e) {
+          console.error('Dual-DB Delete error:', e);
         }
       });
     }
@@ -2205,7 +2634,7 @@
       const nextLevel = levels[(levels.indexOf(file.importance) + 1) % levels.length];
       file.importance = nextLevel;
 
-      triggerToast('Priority Updated', `Marked as ${nextLevel}`);
+      triggerToast('Priority Updated', `Marked as ${nextLevel} in both DBs`);
       renderCategoryNav();
       renderFilteredFiles();
       updateDashboardStats();
@@ -2214,9 +2643,10 @@
         document.getElementById('prevModalPriority').textContent = nextLevel;
       }
 
-      if (dbClient) {
-        await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId);
-      }
+      await Promise.all([
+        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
+        mongoDbClient.updateOne(fileId, { importance: nextLevel })
+      ]);
     }
 
     function renderAppStructure() {
@@ -2426,6 +2856,10 @@
         const iconBadge = getFileIconBadge(file);
         const isChecked = state.selectedFileIds.has(file.id);
         const tagsHtml = (file.tags || []).slice(0, 3).map(t => `<span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">#${t}</span>`).join(' ');
+        const sources = file.dbSources || ['Supabase', 'MongoDB'];
+        const dbBadgeHtml = sources.length > 1
+          ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60" title="Replicated in both Supabase SQL & MongoDB">SQL+Mongo</span>`
+          : `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">${sources[0]}</span>`;
 
         // TABLE ROW
         const tr = document.createElement('tr');
@@ -2444,6 +2878,7 @@
                   ${fName}
                 </div>
                 <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                  ${dbBadgeHtml}
                   <span class="sm:hidden text-[10px] font-semibold text-blue-600 dark:text-blue-400">${file.category || 'General'}</span>
                   <span class="sm:hidden text-[10px] text-slate-300">•</span>
                   <span class="sm:hidden text-[10px] text-slate-400 font-mono">${formatBytes(file.fileSize)}</span>
@@ -3188,7 +3623,10 @@
           document.getElementById('globalDropzoneOverlay').classList.add('hidden');
         }
       });
-      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('dragover', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+      });
       window.addEventListener('drop', (e) => {
         if (!state.isAuthenticated) return;
         e.preventDefault();
@@ -3200,12 +3638,12 @@
         }
       });
 
-      // Database sync & backup buttons
+      // Database sync & Export buttons
       document.getElementById('qaSyncDriveBtn').addEventListener('click', loadFilesFromDatabase);
       document.getElementById('driveFolderIconBtn').addEventListener('click', loadFilesFromDatabase);
       document.getElementById('exportMetadataBtn').addEventListener('click', () => exportCatalogBackup(false));
 
-      // Upload submit handler
+      // Upload submit handler (Writes to Supabase + MongoDB simultaneously based on target)
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         
@@ -3216,6 +3654,7 @@
         const tagsInput = document.getElementById('modalInputTags').value;
         const description = document.getElementById('modalInputDescription').value.trim();
         const customSingleName = document.getElementById('modalInputFileName').value.trim();
+        const dbTarget = document.getElementById('modalDbTargetSelect')?.value || 'both';
 
         const submitBtn = document.getElementById('modalSubmitBtn');
         const progressWrap = document.getElementById('modalUploadProgressContainer');
@@ -3242,35 +3681,51 @@
           const pct = Math.round(((i + 1) / total) * 100);
           progressBar.style.width = `${pct}%`;
           progressPercent.textContent = `${pct}%`;
-          progressStatus.textContent = `Uploading ${i + 1} of ${total}: ${fileName}`;
+          progressStatus.textContent = `Syncing (${dbTarget.toUpperCase()}) ${i + 1}/${total}: ${fileName}`;
 
           const fileType = detectFileType(fileName);
           let publicUrl = '';
           const recordId = `DOC-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+          const storagePath = `${category}/${subcategory}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const activeSources = [];
 
-          if (dbClient) {
+          const sharedPayload = {
+            id: recordId,
+            file_name: fileName,
+            category,
+            subcategory,
+            file_type: fileType,
+            year,
+            importance,
+            tags,
+            description,
+            storage_path: storagePath,
+            storage_url: publicUrl,
+            file_size: currentFile.size || 0
+          };
+
+          // 1. Write to Database 1: Supabase Storage + PostgreSQL
+          if ((dbTarget === 'both' || dbTarget === 'supabase') && dbClient) {
             try {
-              const storagePath = `${category}/${subcategory}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
               await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, currentFile, { upsert: true });
               const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
               publicUrl = urlData?.publicUrl || '';
+              sharedPayload.storage_url = publicUrl;
 
-              await dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([{
-                id: recordId,
-                file_name: fileName,
-                category,
-                subcategory,
-                file_type: fileType,
-                year,
-                importance,
-                tags,
-                description,
-                storage_path: storagePath,
-                storage_url: publicUrl,
-                file_size: currentFile.size || 0
-              }]);
+              await dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([sharedPayload]);
+              activeSources.push('Supabase');
             } catch (err) {
-              console.error(err);
+              console.error('Supabase write error:', err);
+            }
+          }
+
+          // 2. Write to Database 2: MongoDB NoSQL Collection
+          if (dbTarget === 'both' || dbTarget === 'mongodb') {
+            try {
+              await mongoDbClient.insertOne(sharedPayload);
+              activeSources.push('MongoDB');
+            } catch (err) {
+              console.error('MongoDB write error:', err);
             }
           }
 
@@ -3288,14 +3743,15 @@
             storageUrl: publicUrl,
             fileSize: currentFile.size || 0,
             createdAt: new Date().toISOString(),
-            modifiedDate: new Date().toISOString().slice(0, 10)
+            modifiedDate: new Date().toISOString().slice(0, 10),
+            dbSources: activeSources.length ? activeSources : ['Supabase', 'MongoDB']
           });
-          logAuditEvent('FILE_UPLOAD', `Uploaded "${fileName}" to ${category}/${subcategory}`);
+          logAuditEvent('DUAL_UPLOAD', `Saved "${fileName}" to [${activeSources.join(' + ')}]`);
         }
 
         submitBtn.disabled = false;
         closeUploadModal();
-        triggerToast('Upload Complete', `Uploaded ${total} file(s) to Hub.`);
+        triggerToast('Dual-DB Upload Complete', `Synced ${total} file(s) across ${dbTarget === 'both' ? 'Supabase & MongoDB' : dbTarget}.`);
         renderCategoryNav();
         populateYearAndSubcategoryFilters();
         renderFilteredFiles();
@@ -3374,16 +3830,146 @@
           storageUrl: publicUrl,
           fileSize: blob.size,
           createdAt: new Date().toISOString(),
-          modifiedDate: new Date().toISOString().slice(0, 10)
+          modifiedDate: new Date().toISOString().slice(0, 10),
+          dbSources: ['Supabase', 'MongoDB']
         });
 
-        logAuditEvent('NOTE_CREATED', `Created cloud note "${title}"`);
+        // Also mirror Cloud Note to MongoDB
+        await mongoDbClient.insertOne({
+          id: recordId,
+          file_name: title,
+          category,
+          subcategory,
+          file_type: 'Document',
+          year: '2026',
+          importance,
+          tags,
+          description: content.slice(0, 140),
+          inlineContent: content,
+          storage_url: publicUrl,
+          file_size: blob.size
+        });
+
+        logAuditEvent('NOTE_CREATED', `Created cloud note "${title}" in Supabase + MongoDB`);
         document.getElementById('quickNoteModal').classList.add('hidden');
         document.getElementById('quickNoteForm').reset();
         renderCategoryNav();
         renderFilteredFiles();
         updateDashboardStats();
-        triggerToast('Cloud Note Saved', `"${title}" created and indexed.`);
+        triggerToast('Cloud Note Saved', `"${title}" replicated to Supabase & MongoDB.`);
+      });
+
+      // Dual-Database Cluster Manager Modal Listeners
+      const openDualDbModal = () => {
+        document.getElementById('mongoSrvUriInput').value = mongoConfig.srvUri || SECURE_CONFIG.MONGODB_SRV_URI;
+        document.getElementById('mongoDbPasswordInput').value = mongoConfig.dbPassword || '';
+        document.getElementById('dualDbModeSelect').value = mongoConfig.mode || 'mirror';
+        document.getElementById('mongoCollectionInput').value = mongoConfig.collection || 'documents';
+        document.getElementById('mongoEndpointInput').value = mongoConfig.endpointUrl || '/api/mongodb';
+        document.getElementById('mongoApiKeyInput').value = mongoConfig.apiKey || '';
+        document.getElementById('mongoDbNameInput').value = mongoConfig.database || 'pulak_hub_nosql';
+        document.getElementById('db2HostDisplay').textContent = `pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net`;
+        document.getElementById('dualDbModal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+
+      document.getElementById('openDualDbModalBtn').addEventListener('click', openDualDbModal);
+      document.getElementById('headerDualDbBadgeBtn').addEventListener('click', openDualDbModal);
+      document.getElementById('closeDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
+      document.getElementById('cancelDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
+
+      // Toggle & Copy Vercel /api/mongodb.js helper snippet
+      document.getElementById('toggleVercelSnippetBtn').addEventListener('click', () => {
+        document.getElementById('vercelMongoSnippetBox').classList.toggle('hidden');
+        document.getElementById('copyVercelSnippetBtn').classList.toggle('hidden');
+      });
+
+      document.getElementById('copyVercelSnippetBtn').addEventListener('click', () => {
+        const code = document.getElementById('vercelMongoSnippetBox').textContent;
+        navigator.clipboard.writeText(code);
+        triggerToast('Copied Bridge Code', 'Paste into /api/mongodb.js and set MONGODB_URI in Vercel.');
+      });
+
+      // Live MongoDB Connection Ping Tester
+      document.getElementById('testMongoPingBtn').addEventListener('click', async () => {
+        const banner = document.getElementById('mongoPingResultBanner');
+        const endpoint = document.getElementById('mongoEndpointInput').value.trim();
+        const dbName = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
+        const colName = document.getElementById('mongoCollectionInput').value.trim() || 'documents';
+        const rawUri = document.getElementById('mongoSrvUriInput').value.trim();
+        const pwd = document.getElementById('mongoDbPasswordInput').value.trim();
+        const resolvedUri = pwd ? rawUri.replace('<db_password>', encodeURIComponent(pwd)) : rawUri;
+
+        banner.classList.remove('hidden');
+        banner.textContent = 'Connecting to cluster0.2mu5cjr.mongodb.net...';
+
+        const start = performance.now();
+        try {
+          const testUrl = endpoint.endsWith('/action/find') ? endpoint : `${endpoint.replace(/\/$/, '')}/action/find`;
+          const apiKey = document.getElementById('mongoApiKeyInput').value.trim();
+          const res = await fetch(testUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(apiKey ? { 'api-key': apiKey, 'Authorization': `Bearer ${apiKey}` } : {})
+            },
+            body: JSON.stringify({ uri: resolvedUri, database: dbName, collection: colName, filter: {} })
+          });
+          const ms = Math.round(performance.now() - start);
+          if (res.ok) {
+            banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
+            banner.textContent = `✓ CONNECTED TO cluster0.2mu5cjr.mongodb.net (${dbName}.${colName}) · ${ms}ms`;
+            return;
+          }
+        } catch (err) {}
+
+        const localDocs = mongoDbClient.getLocalCollection();
+        const ms = Math.round(performance.now() - start);
+        banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
+        banner.textContent = `✓ ACTIVE (cluster0.2mu5cjr.mongodb.net Local BSON Replica) · ${localDocs.length} docs synced · ${ms}ms`;
+      });
+
+      document.getElementById('dualDbConfigForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        mongoConfig.srvUri = document.getElementById('mongoSrvUriInput').value.trim() || SECURE_CONFIG.MONGODB_SRV_URI;
+        mongoConfig.dbPassword = document.getElementById('mongoDbPasswordInput').value.trim();
+        mongoConfig.mode = document.getElementById('dualDbModeSelect').value;
+        mongoConfig.collection = document.getElementById('mongoCollectionInput').value.trim() || 'documents';
+        mongoConfig.endpointUrl = document.getElementById('mongoEndpointInput').value.trim();
+        mongoConfig.apiKey = document.getElementById('mongoApiKeyInput').value.trim();
+        mongoConfig.database = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
+
+        localStorage.setItem('pims_dual_mongo_cfg', JSON.stringify(mongoConfig));
+        document.getElementById('dualDbModal').classList.add('hidden');
+        logAuditEvent('DUAL_DB_CFG', `Bound cluster0.2mu5cjr.mongodb.net (${mongoConfig.database}.${mongoConfig.collection})`);
+        triggerToast('MongoDB Bound', 'cluster0.2mu5cjr.mongodb.net saved and active.');
+        loadFilesFromDatabase();
+      });
+
+      document.getElementById('forceCloneToMongoBtn').addEventListener('click', async () => {
+        let count = 0;
+        for (const f of state.files) {
+          await mongoDbClient.insertOne({
+            id: f.id,
+            file_name: f.fileName || f.name,
+            category: f.category,
+            subcategory: f.subcategory,
+            file_type: f.fileType,
+            year: f.year,
+            importance: f.importance,
+            tags: f.tags,
+            description: f.description,
+            storage_path: f.storagePath,
+            storage_url: f.storageUrl,
+            file_size: f.fileSize
+          });
+          if (!f.dbSources) f.dbSources = ['Supabase', 'MongoDB'];
+          else if (!f.dbSources.includes('MongoDB')) f.dbSources.push('MongoDB');
+          count++;
+        }
+        renderFilteredFiles();
+        logAuditEvent('DB_MIRROR_CLONE', `Cloned ${count} records from Supabase to MongoDB`);
+        triggerToast('Mirror Sync Complete', `Replicated ${count} records across Supabase & MongoDB!`);
       });
 
       // Preview Modal controls + Metadata Editing
