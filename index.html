@@ -13,10 +13,10 @@
   <!-- Custom Favicon -->
   <link rel="icon" type="image/png" href="https://gducxaattdlmzaoairnj.supabase.co/storage/v1/object/public/documents/Personal/Photos/1791171214381_logo.png" />
   
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,15 +26,18 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
             brand: {
               50: '#eff6ff',
               100: '#dbeafe',
+              400: '#3b82f6',
               500: '#1a64f0',
               600: '#1553c7',
-              700: '#0f3fa0'
+              700: '#0f3fa0',
+              900: '#0a2768'
             }
           }
         }
@@ -53,7 +56,10 @@
 
   <style>
     *, html, body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace !important;
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -63,38 +69,84 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(160, 185, 230, 0.45);
+      background: rgba(148, 163, 184, 0.35);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(120, 155, 215, 0.7);
+      background: rgba(100, 116, 139, 0.6);
+    }
+    /* Hide scrollbar for clean mobile horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     .preview-frame {
       width: 100%;
-      height: 480px;
+      height: 320px;
       border: 1px solid rgba(160, 160, 160, 0.2);
-      border-radius: 14px;
+      border-radius: 16px;
     }
-    /* Vibrant modern background like the reference photo */
+    @media (min-width: 640px) {
+      .preview-frame {
+        height: 480px;
+      }
+    }
+    /* Modern atmospheric gradient stage */
     .drive-stage-bg {
-      background: radial-gradient(circle at 10% 20%, #2b77fc 0%, #165be2 50%, #0d46ba 100%);
+      background: radial-gradient(circle at 12% 18%, #2563eb 0%, #1d4ed8 42%, #0f172a 100%);
+    }
+    .dark .drive-stage-bg {
+      background: radial-gradient(circle at 12% 18%, #0f172a 0%, #090d16 55%, #020617 100%);
+    }
+    /* Subtle glass effect */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
   </style>
 </head>
 
-<body class="drive-stage-bg text-slate-800 dark:text-zinc-100 min-h-screen flex flex-col p-2 sm:p-4 md:p-6 lg:p-8 antialiased selection:bg-blue-200">
+<body class="drive-stage-bg text-slate-800 dark:text-zinc-100 min-h-screen flex flex-col p-0 sm:p-3 md:p-5 lg:p-6 antialiased selection:bg-blue-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+  <!-- GLOBAL FULL-SCREEN DRAG & DROP OVERLAY (NEW FUNCTION) -->
+  <div id="globalDropzoneOverlay" class="hidden fixed inset-0 z-[90] bg-blue-600/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-white pointer-events-none transition-all">
+    <div class="w-full max-w-xl border-4 border-dashed border-white/70 rounded-[36px] p-12 text-center flex flex-col items-center space-y-4 bg-white/10 shadow-2xl">
+      <div class="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-xl animate-bounce">
+        <i data-lucide="upload-cloud" class="w-10 h-10"></i>
+      </div>
+      <h2 class="text-2xl font-extrabold tracking-tight">Drop Files Anywhere to Upload</h2>
+      <p class="text-sm text-blue-100 max-w-md">
+        Release your files to immediately open thePulak Chakma Cloud Uploader with your documents queued.
+      </p>
+    </div>
+  </div>
 
   <!-- ========================================================================= -->
-  <!-- 1. LOGIN SCREEN CONTAINER -->
+  <!-- 1. LOGIN SCREEN CONTAINER (ENHANCED ENTERPRISE GLASS DESIGN) -->
   <!-- ========================================================================= -->
-  <div id="loginSection" class="min-h-[88vh] flex flex-col justify-center items-center px-4 relative my-auto">
+  <div id="loginSection" class="min-h-[92vh] flex flex-col justify-center items-center px-4 relative my-auto">
     
     <!-- Top Theme Toggle Button -->
-    <div class="absolute top-2 right-2 flex items-center gap-3">
+    <div class="absolute top-3 right-3 flex items-center gap-2.5">
+      <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Encrypted Cloud Vault v2.5</span>
+      </div>
       <button
         id="loginThemeToggle"
         type="button"
-        class="p-2.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-colors cursor-pointer shadow-lg"
+        class="p-2.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white hover:bg-white/25 transition-all cursor-pointer shadow-lg"
         title="Toggle dark/light mode"
       >
         <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
@@ -102,12 +154,15 @@
       </button>
     </div>
 
-    <!-- Login Card Styled with sleek rounded geometry -->
-    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-[32px] p-8 md:p-10 shadow-2xl border border-white/40 dark:border-zinc-800 space-y-6">
+    <!-- Login Card -->
+    <div class="w-full max-w-md bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-[26px] sm:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-2xl border border-white/50 dark:border-zinc-800 space-y-5 sm:space-y-6 relative overflow-hidden">
       
+      <!-- Top decorative accent bar -->
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400"></div>
+
       <!-- User Previous Logo & Identity Branding -->
-      <div class="text-center space-y-3">
-        <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-full border-2 border-blue-100 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-blue-50 dark:bg-zinc-800 shadow-md">
+      <div class="text-center space-y-3 pt-1">
+        <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-2xl border-2 border-blue-100 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-blue-50 dark:bg-zinc-800 shadow-lg ring-4 ring-blue-500/10">
           <img
             src="https://gducxaattdlmzaoairnj.supabase.co/storage/v1/object/public/documents/Personal/Photos/1791171214381_logo.png"
             alt="Pulak Chakma Logo"
@@ -120,7 +175,10 @@
         </div>
 
         <div>
-          <h1 class="text-xl font-bold text-slate-800 dark:text-zinc-100" id="loginAppTitle">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-1">
+            <i data-lucide="lock" class="w-3 h-3"></i> Private Cloud Workspace
+          </div>
+          <h1 class="text-2xl font-extrabold text-slate-900 dark:text-zinc-100 tracking-tight" id="loginAppTitle">
             Pulak Chakma
           </h1>
           <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5" id="loginSubtitle">
@@ -133,83 +191,88 @@
       <form id="loginForm" class="space-y-4 text-sm">
         
         <!-- Error Banner -->
-        <div id="loginErrorBanner" class="hidden p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
-          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <div id="loginErrorBanner" class="hidden p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-rose-500"></i>
           <span id="loginErrorMessage">Invalid credentials.</span>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5 text-slate-600 dark:text-zinc-300">
+          <label class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-zinc-300">
             User Email (Database Auth)
           </label>
           <div class="relative">
-            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
             <input
               type="email"
               id="inputLoginEmail"
               required
               placeholder="name@domain.com"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-full border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 text-xs outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+              class="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-zinc-700/80 bg-slate-50/80 dark:bg-zinc-800/80 text-slate-900 dark:text-zinc-100 text-xs outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
             />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold mb-1.5 text-slate-600 dark:text-zinc-300">
+          <label class="block text-xs font-semibold mb-1.5 text-slate-700 dark:text-zinc-300">
             Password
           </label>
           <div class="relative">
-            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
             <input
               type="password"
               id="inputLoginPassword"
               required
               placeholder="••••••••••••"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-full border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 text-xs outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+              class="w-full pl-11 pr-10 py-3 rounded-2xl border border-slate-200 dark:border-zinc-700/80 bg-slate-50/80 dark:bg-zinc-800/80 text-slate-900 dark:text-zinc-100 text-xs outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
             />
+            <button type="button" id="toggleLoginPassVis" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
           </div>
         </div>
 
         <button
           type="submit"
           id="loginSubmitBtn"
-          class="w-full py-3 px-4 rounded-full bg-[#1a64f0] hover:bg-[#1553c7] active:bg-[#0f3fa0] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer mt-2"
+          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#1a64f0] to-[#1553c7] hover:from-[#1553c7] hover:to-[#0f3fa0] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer mt-2 active:scale-[0.99]"
         >
-          <i data-lucide="shield" id="loginBtnIcon" class="w-4 h-4"></i>
-          <span id="loginBtnText">Sign In</span>
+          <i data-lucide="shield-check" id="loginBtnIcon" class="w-4 h-4"></i>
+          <span id="loginBtnText">Sign In to Vault</span>
         </button>
       </form>
 
-      <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500 pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
-        <span>Database Storage · Auto URL</span>
-        <span>Passcode Shield Active</span>
+      <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
+        <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3 text-blue-500"></i> Supabase Cloud Sync</span>
+        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> Passcode Shield Active</span>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 2. MAIN APPLICATION DASHBOARD (MATCHING THE PHOTO'S DESIGN) -->
+  <!-- 2. MAIN APPLICATION WORKSPACE (REDESIGNED FULL-STACK INTERFACE) -->
   <!-- ========================================================================= -->
-  <div id="appSection" class="hidden w-full max-w-[1540px] mx-auto bg-white dark:bg-zinc-900 rounded-[24px] md:rounded-[36px] shadow-2xl overflow-hidden flex flex-col my-auto border border-white/20">
+  <div id="appSection" class="hidden w-full max-w-[1620px] mx-auto bg-white dark:bg-zinc-900 rounded-none sm:rounded-[24px] md:rounded-[32px] shadow-2xl overflow-hidden flex flex-col my-0 sm:my-auto min-h-screen sm:min-h-0 border-0 sm:border border-white/20 dark:border-zinc-800/90">
     
     <!-- Outer Application Body: Left Blue Sidebar + Right Content Area -->
-    <div class="flex-1 flex flex-col lg:flex-row min-h-[860px]">
+    <div class="flex-1 flex flex-col lg:flex-row min-h-screen sm:min-h-[880px] relative">
       
+      <!-- Mobile Backdrop Overlay -->
+      <div id="mobileSidebarBackdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 lg:hidden"></div>
+
       <!-- ===================================================================== -->
-      <!-- LEFT BLUE SIDEBAR (PHOTO DESIGN WITH PULAK CHAKMA BRANDING) -->
+      <!-- LEFT BLUE SIDEBAR (SLEEK BRAND GRADIENT + ANALYTICS METERS) -->
       <!-- ===================================================================== -->
       <aside
         id="appSidebar"
-        class="w-full lg:w-[260px] bg-[#1a64f0] text-white flex flex-col justify-between shrink-0 select-none relative transition-all"
+        class="fixed lg:static inset-y-0 left-0 z-40 w-[84vw] max-w-[300px] lg:w-[272px] bg-gradient-to-b from-[#1a64f0] via-[#1553c7] to-[#0e3a94] text-white flex flex-col justify-between shrink-0 select-none transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none overflow-y-auto lg:overflow-visible"
       >
         <!-- Top Logo & Navigation Section -->
-        <div class="p-6 pb-2">
+        <div class="p-5 pb-2 flex-1 flex flex-col overflow-hidden">
           
           <!-- Pulak Chakma Custom Logo + Name in Header -->
-          <div class="flex items-center justify-between">
-            <div id="brandHeaderBtn" class="flex items-center gap-3 cursor-pointer">
-              <!-- Pulak Chakma Previous Logo -->
-              <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white/50 bg-white/10 flex items-center justify-center shrink-0 shadow">
+          <div class="flex items-center justify-between pb-1">
+            <div id="brandHeaderBtn" class="flex items-center gap-3 cursor-pointer group">
+              <div class="w-10 h-10 rounded-xl overflow-hidden border-2 border-white/60 bg-white/10 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
                 <img
                   src="https://gducxaattdlmzaoairnj.supabase.co/storage/v1/object/public/documents/Personal/Photos/1791171214381_logo.png"
                   alt="Pulak Chakma Logo"
@@ -220,125 +283,144 @@
               </div>
 
               <div>
-                <div class="text-lg font-bold tracking-tight text-white leading-tight">
-                  Pulak Chakma
+                <div class="text-base font-extrabold tracking-tight text-white leading-tight flex items-center gap-1.5">
+                  <span>Pulak Chakma</span>
+                  <i data-lucide="badge-check" class="w-4 h-4 text-sky-300 shrink-0"></i>
                 </div>
-                <div class="text-[10px] text-white/70">
+                <div class="text-[10px] text-blue-100/80 font-medium">
                   Personal Information Hub
                 </div>
               </div>
             </div>
 
             <!-- Mobile Close Button -->
-            <button id="closeMobileNavBtn" class="lg:hidden p-1.5 rounded-full hover:bg-white/20 text-white cursor-pointer">
+            <button id="closeMobileNavBtn" class="lg:hidden p-1.5 rounded-xl hover:bg-white/20 text-white cursor-pointer">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
 
-          <!-- "Upload New File" Pill Button matching Photo -->
-          <div class="mt-6 mb-6">
+          <!-- Primary Action Buttons: Upload File + Quick Note Generator (NEW) -->
+          <div class="mt-5 mb-5 space-y-2">
             <button
               id="openUploadModalBtn"
-              class="w-full py-3 px-5 rounded-full bg-white hover:bg-blue-50 text-[#1a64f0] font-bold text-xs shadow-lg shadow-black/10 transition-transform active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-blue-50 text-[#1a64f0] font-extrabold text-xs shadow-lg shadow-black/15 transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
             >
-              <i data-lucide="plus" class="w-4 h-4 text-[#1a64f0]"></i>
+              <i data-lucide="plus-circle" class="w-4 h-4 text-[#1a64f0]"></i>
               <span>Upload New File</span>
+            </button>
+
+            <button
+              id="openQuickNoteModalBtn"
+              class="w-full py-2.5 px-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              title="Create a text/markdown document directly in the cloud"
+            >
+              <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-sky-200"></i>
+              <span>Create Cloud Note / Snippet</span>
             </button>
           </div>
 
-          <!-- Workspace Links (Matching Photo style with original section names) -->
+          <!-- Workspace Navigation Links -->
           <div class="space-y-1 text-xs">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-blue-200/70 px-3.5 mb-1.5">
+              Workspace Views
+            </div>
             <button
               data-tab="dashboard"
-              class="sidebar-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full font-semibold transition-all text-white/90 hover:bg-white/15 cursor-pointer bg-white/20"
+              class="sidebar-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition-all text-white hover:bg-white/15 cursor-pointer bg-white/20 shadow-xs"
             >
-              <i data-lucide="compass" class="w-4 h-4"></i>
-              <span>Dashboard</span>
+              <div class="flex items-center gap-3">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span>Dashboard</span>
+              </div>
+              <span class="text-[10px] text-white/70 font-mono">HOME</span>
             </button>
 
             <button
               data-tab="files"
-              class="sidebar-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full font-semibold transition-all text-white/80 hover:bg-white/15 cursor-pointer"
+              class="sidebar-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition-all text-white/85 hover:bg-white/15 cursor-pointer"
             >
-              <div class="flex items-center gap-3.5">
-                <i data-lucide="folder" class="w-4 h-4"></i>
+              <div class="flex items-center gap-3">
+                <i data-lucide="folder-open" class="w-4 h-4"></i>
                 <span>All Files</span>
               </div>
-              <span id="sidebarTotalCount" class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">0</span>
+              <span id="sidebarTotalCount" class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-mono">0</span>
             </button>
 
             <button
               data-tab="important"
-              class="sidebar-nav-btn w-full flex items-center justify-between px-4 py-2.5 rounded-full font-semibold transition-all text-white/80 hover:bg-white/15 cursor-pointer"
+              class="sidebar-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition-all text-white/85 hover:bg-white/15 cursor-pointer"
             >
-              <div class="flex items-center gap-3.5">
-                <i data-lucide="star" class="w-4 h-4"></i>
+              <div class="flex items-center gap-3">
+                <i data-lucide="star" class="w-4 h-4 text-amber-300"></i>
                 <span>Important</span>
               </div>
-              <span id="sidebarImportantCount" class="text-[10px] bg-amber-400 text-amber-950 font-bold px-2 py-0.5 rounded-full">0</span>
+              <span id="sidebarImportantCount" class="text-[10px] bg-amber-400 text-amber-950 font-bold px-2 py-0.5 rounded-full font-mono">0</span>
             </button>
 
             <button
               data-tab="recent"
-              class="sidebar-nav-btn w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full font-semibold transition-all text-white/80 hover:bg-white/15 cursor-pointer"
+              class="sidebar-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold transition-all text-white/85 hover:bg-white/15 cursor-pointer"
             >
-              <i data-lucide="clock" class="w-4 h-4"></i>
-              <span>Recent Files</span>
+              <div class="flex items-center gap-3">
+                <i data-lucide="clock" class="w-4 h-4 text-sky-200"></i>
+                <span>Recent Files</span>
+              </div>
+              <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full">New</span>
             </button>
           </div>
 
-          <!-- Categories Sub-list (Original Categories) -->
-          <div class="mt-5 pt-4 border-t border-white/15">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-white/60 px-4">
-              Categories
-            </span>
-            <div id="categoryNavList" class="mt-1 space-y-0.5 max-h-48 overflow-y-auto pr-1"></div>
+          <!-- Categories Sub-list (Original 7 Categories Preserved) -->
+          <div class="mt-4 pt-3 border-t border-white/15 flex-1 flex flex-col min-h-0">
+            <div class="flex items-center justify-between px-3.5 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200/70">
+                Directory Folders
+              </span>
+              <span class="text-[10px] text-blue-200/60">7 Active</span>
+            </div>
+            <div id="categoryNavList" class="space-y-0.5 overflow-y-auto pr-1 flex-1"></div>
           </div>
         </div>
 
-        <!-- STORAGE DETAILS (Matching Photo) -->
-        <div class="p-6 pt-3 space-y-4 border-t border-white/15 text-xs text-white/90">
-          <div class="text-[11px] font-bold tracking-wider uppercase text-white/70">
-            STORAGE DETAILS
-          </div>
-
-          <!-- Storage Meter -->
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2 font-medium">
-              <i data-lucide="cloud" class="w-4 h-4 text-white/90"></i>
-              <span>Storage</span>
-            </div>
-            <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-              <div id="storageProgressBar" class="bg-white h-full rounded-full" style="width: 42%"></div>
-            </div>
-            <div class="text-[11px] text-white/70" id="storageSummaryLabel">
-              Database Cloud · Auto URL
-            </div>
-          </div>
-
-          <!-- Photos / Media Meter -->
-          <div class="space-y-1.5">
-            <div class="flex items-center gap-2 font-medium">
-              <i data-lucide="image" class="w-4 h-4 text-white/90"></i>
-              <span>Media Files</span>
-            </div>
-            <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-              <div class="bg-white h-full rounded-full" style="width: 25%"></div>
-            </div>
-            <div class="text-[11px] text-white/70" id="photosSummaryLabel">
-              Passcode Shield Active
-            </div>
-          </div>
-
-          <!-- Upgrade Storage / Status Button -->
-          <div class="pt-1 flex items-center justify-between">
-            <button id="qaSyncDriveBtn" class="text-xs font-semibold text-white hover:underline flex items-center gap-1 cursor-pointer">
-              <span>Sync Database</span>
-              <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3.5 h-3.5"></i>
-            </button>
-            <span id="sidebarDbStatus" class="text-[10px] bg-emerald-400 text-emerald-950 font-bold px-2 py-0.5 rounded-full">
-              Live
+        <!-- STORAGE DETAILS & SYSTEM TOOLS FOOTER -->
+        <div class="p-5 pt-3.5 space-y-3.5 border-t border-white/15 bg-black/15 text-xs text-white/90">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold tracking-wider uppercase text-blue-200/80">
+              STORAGE TELEMETRY
             </span>
+            <span id="sidebarDbStatus" class="text-[10px] bg-emerald-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> Live
+            </span>
+          </div>
+
+          <!-- Dynamic Storage Meter -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="flex items-center gap-1.5 font-medium"><i data-lucide="hard-drive" class="w-3.5 h-3.5 text-sky-300"></i> Cloud Volume</span>
+              <span id="sidebarStorageBytes" class="font-mono text-[10px] text-sky-200">0 B</span>
+            </div>
+            <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
+              <div id="storageProgressBar" class="bg-gradient-to-r from-sky-300 to-emerald-300 h-full rounded-full transition-all duration-500" style="width: 35%"></div>
+            </div>
+            <div class="text-[10px] text-white/65 flex justify-between" id="storageSummaryLabel">
+              <span>Database Cloud · Auto URL</span>
+              <span id="photosSummaryLabel">Shield Active</span>
+            </div>
+          </div>
+
+          <!-- Quick Tools Row: Sync + JSON Backup + Audit Log -->
+          <div class="pt-1 grid grid-cols-3 gap-1.5">
+            <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync Database Now">
+              <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3 h-3"></i>
+              <span>Sync</span>
+            </button>
+            <button id="exportMetadataBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export Backup Catalog (JSON/CSV)">
+              <i data-lucide="download-cloud" class="w-3 h-3"></i>
+              <span>Backup</span>
+            </button>
+            <button id="openAuditLogBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Security & Activity Audit Log">
+              <i data-lucide="shield-alert" class="w-3 h-3"></i>
+              <span>Audit</span>
+            </button>
           </div>
         </div>
       </aside>
@@ -346,43 +428,72 @@
       <!-- ===================================================================== -->
       <!-- RIGHT MAIN CONTENT AREA -->
       <!-- ===================================================================== -->
-      <div class="flex-1 flex flex-col overflow-hidden bg-white dark:bg-zinc-900">
+      <div class="flex-1 flex flex-col overflow-hidden bg-slate-50/50 dark:bg-zinc-900 pb-20 lg:pb-0">
         
-        <!-- TOP APP HEADER (SEARCH BAR + PULAK CHAKMA PROFILE + CONTROLS) -->
-        <header class="px-6 lg:px-10 py-5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-4">
+        <!-- TOP APP HEADER (COMMAND BAR + TOOLS + PULAK CHAKMA PROFILE) -->
+        <header class="px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
           
           <!-- Mobile Hamburger Toggle -->
           <button
             id="mobileMenuToggleBtn"
-            class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 cursor-pointer"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 cursor-pointer shrink-0 active:scale-95 transition-transform"
             title="Toggle Menu"
           >
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
-          <!-- Search Bar (Styled exactly like the photo: Pill shaped, light gray) -->
-          <div class="flex-1 max-w-xl">
-            <div class="relative flex items-center">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4"></i>
+          <!-- Search & Command Palette Bar (Supports Ctrl+K / ⌘K) -->
+          <div class="flex-1 max-w-2xl flex items-center gap-2 min-w-0">
+            <div class="relative flex-1 flex items-center min-w-0">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
               <input
                 type="text"
                 id="globalSearchInput"
-                placeholder="Search files, tags, year, description..."
-                class="w-full pl-11 pr-10 py-2.5 rounded-full text-xs sm:text-sm bg-[#f1f4f9] dark:bg-zinc-800/80 border-none outline-none focus:ring-2 focus:ring-blue-500/20 text-slate-800 dark:text-zinc-100 placeholder:text-slate-400 transition-all"
+                placeholder="Search files, #tags, year..."
+                class="w-full pl-9 sm:pl-11 pr-9 sm:pr-20 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm bg-slate-100/90 dark:bg-zinc-800/90 border border-transparent focus:border-blue-500/40 focus:bg-white dark:focus:bg-zinc-800 outline-none focus:ring-4 focus:ring-blue-500/10 text-slate-800 dark:text-zinc-100 placeholder:text-slate-400 transition-all"
               />
-              <button id="clearSearchBtn" class="hidden absolute right-3.5 text-slate-400 hover:text-slate-600 cursor-pointer">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
+              <div class="absolute right-2.5 sm:right-3 flex items-center gap-1">
+                <button id="clearSearchBtn" class="hidden p-1 text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 cursor-pointer" title="Clear Search">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+                <button
+                  id="openCommandPaletteBtn"
+                  type="button"
+                  class="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-white dark:bg-zinc-700 text-[10px] font-mono font-semibold text-slate-500 dark:text-zinc-300 border border-slate-200 dark:border-zinc-600 shadow-2xs hover:border-blue-400 cursor-pointer"
+                  title="Open Quick Command Palette (Ctrl+K)"
+                >
+                  <span>⌘K</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Header Right Icons: Settings Theme Toggle + Pulak Chakma Profile + Sign Out -->
-          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Header Right Icons: Security Lock Status + Theme + Profile + Sign Out -->
+          <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
-            <!-- Settings Button configured as Theme & Dark Mode Toggle -->
+            <!-- Session Security Unlock Status Badge (NEW FUNCTION) -->
+            <button
+              id="sessionUnlockBadgeBtn"
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold cursor-pointer hover:bg-amber-100 transition-all"
+              title="Click to lock or manage Security Passcode session"
+            >
+              <i data-lucide="shield" id="sessionLockIcon" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+              <span id="sessionLockText" class="hidden md:inline">Passcode Gate: Armed</span>
+            </button>
+
+            <!-- Command Palette Trigger (Mobile/Tablet) -->
+            <button
+              id="mobileCmdBtn"
+              class="sm:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-all cursor-pointer"
+              title="Command Palette (Ctrl+K)"
+            >
+              <i data-lucide="terminal" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Settings Theme Toggle -->
             <button
               id="appThemeToggle"
-              class="p-2.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-all cursor-pointer shadow-sm"
+              class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-all cursor-pointer"
               title="Toggle Dark / Light Mode"
             >
               <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
@@ -390,13 +501,18 @@
             </button>
 
             <!-- Pulak Chakma Profile Avatar Pill -->
-            <div class="flex items-center gap-2.5 pl-1 sm:pl-2">
-              <span class="hidden md:inline-block text-xs font-semibold text-slate-700 dark:text-zinc-200" id="userDisplayName">
-                Pulak Chakma
-              </span>
+            <div class="flex items-center gap-2 pl-1 border-l border-slate-200 dark:border-zinc-800">
+              <div class="hidden xl:block text-right">
+                <div class="text-xs font-bold text-slate-800 dark:text-zinc-100 leading-none" id="userDisplayName">
+                  Pulak Chakma
+                </div>
+                <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+                  Admin · Verified
+                </div>
+              </div>
               <div
                 id="userAvatarBtn"
-                class="w-9 h-9 rounded-full overflow-hidden bg-[#1a64f0] text-white font-bold text-sm flex items-center justify-center shadow-sm cursor-pointer select-none ring-2 ring-blue-100 dark:ring-blue-900"
+                class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden bg-[#1a64f0] text-white font-bold text-sm flex items-center justify-center shadow-sm cursor-pointer select-none ring-2 ring-blue-500/20 hover:ring-blue-500 transition-all"
                 title="Pulak Chakma (Click to Log out)"
               >
                 <img
@@ -410,81 +526,170 @@
             </div>
 
             <!-- Sign Out Icon -->
-            <button id="logoutBtn" class="p-2 rounded-full hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer" title="Sign out">
-              <i data-lucide="log-out" class="w-5 h-5"></i>
+            <button id="logoutBtn" class="hidden sm:inline-flex p-2.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer" title="Sign out">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
         </header>
 
         <!-- MAIN SCROLLABLE CONTENT BODY -->
-        <main class="flex-1 overflow-y-auto px-6 lg:px-10 py-6 space-y-8">
+        <main class="flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
           
-          <!-- Heading Bar: Main Heading + folder icon + layout view switches -->
-          <div class="flex items-center justify-between pb-1">
-            <div class="flex items-center gap-3">
-              <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white" id="mainSectionHeading">
-                Welcome back, Pulak 👋
-              </h1>
-              <button id="driveFolderIconBtn" class="w-8 h-8 rounded-lg bg-[#1a64f0] text-white flex items-center justify-center shadow-sm hover:bg-blue-700 transition-all cursor-pointer" title="Personal Hub Storage">
-                <i data-lucide="folder-symlink" class="w-4 h-4"></i>
-              </button>
+          <!-- Breadcrumb + Heading Bar + View & Sort Controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-1">
+            <div>
+              <!-- Dynamic Breadcrumb Trail (NEW) -->
+              <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-slate-400 dark:text-zinc-500 mb-0.5 sm:mb-1">
+                <span class="hover:text-blue-600 cursor-pointer" id="breadcrumbRootBtn">MY INFORMATION</span>
+                <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                <span id="breadcrumbCurrent" class="text-blue-600 dark:text-blue-400 font-semibold truncate">Dashboard Overview</span>
+              </div>
+              <div class="flex items-center justify-between sm:justify-start gap-3">
+                <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate" id="mainSectionHeading">
+                  Welcome back, Pulak 👋
+                </h1>
+                <button id="driveFolderIconBtn" class="w-8 h-8 rounded-xl bg-[#1a64f0] text-white flex items-center justify-center shadow-sm hover:bg-blue-700 transition-all cursor-pointer shrink-0" title="Refresh Cloud Storage">
+                  <i data-lucide="folder-symlink" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
 
-            <!-- Grid & Info Controls (Matching Photo) -->
-            <div class="flex items-center gap-2">
-              <button id="viewTableBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 transition-colors cursor-pointer" title="List / Table View">
-                <i data-lucide="list" class="w-4 h-4"></i>
-              </button>
-              <button id="viewGridBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer" title="Grid View">
-                <i data-lucide="layout-grid" class="w-4 h-4"></i>
-              </button>
-              <button id="quickInfoBtn" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 hover:text-slate-800 transition-colors cursor-pointer" title="Storage Details">
-                <i data-lucide="info" class="w-4 h-4"></i>
+            <!-- Right Controls: Sort Dropdown + View Switchers + Analytics Toggle -->
+            <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+              
+              <!-- Multi-Attribute Sort Engine (NEW FUNCTION) -->
+              <div class="flex-1 sm:flex-initial flex items-center bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/80 rounded-xl px-2.5 py-1.5 text-xs shadow-2xs min-w-0">
+                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-400 mr-1.5 shrink-0"></i>
+                <select id="sortOrderSelect" class="w-full bg-transparent text-slate-700 dark:text-zinc-200 font-semibold outline-none cursor-pointer text-xs truncate">
+                  <option value="newest">Sort: Newest First</option>
+                  <option value="oldest">Sort: Oldest First</option>
+                  <option value="name_asc">Sort: Name (A &rarr; Z)</option>
+                  <option value="name_desc">Sort: Name (Z &rarr; A)</option>
+                  <option value="size_desc">Sort: Size (Largest)</option>
+                  <option value="priority">Sort: Priority (Critical First)</option>
+                </select>
+              </div>
+
+              <!-- View Mode Group: Table / Grid / Compact -->
+              <div class="flex items-center bg-slate-100 dark:bg-zinc-800 p-1 rounded-xl border border-slate-200/60 dark:border-zinc-700/60 shrink-0">
+                <button id="viewTableBtn" class="p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer" title="Table View">
+                  <i data-lucide="list" class="w-4 h-4"></i>
+                </button>
+                <button id="viewGridBtn" class="p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer" title="Card Grid View">
+                  <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <button id="quickInfoBtn" class="p-2 rounded-xl bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/80 text-slate-600 dark:text-zinc-300 hover:border-blue-400 transition-colors cursor-pointer shrink-0" title="Toggle Telemetry & Analytics">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
           <!-- ================================================================= -->
-          <!-- SECTION 1: QUICK ACCESS (PHOTO FOLDER CARDS STYLE) -->
+          <!-- LIVE ANALYTICS & TELEMETRY RIBBON (RESPONSIVE 2x2 ON MOBILE) -->
           <!-- ================================================================= -->
-          <section class="space-y-4">
+          <section id="analyticsRibbonSection" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Total Indexed</div>
+                <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5" id="statTotalFiles">0</div>
+                <div class="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 flex items-center gap-1 truncate">
+                  <i data-lucide="check-circle-2" class="w-3 h-3 shrink-0"></i> Cloud Synced
+                </div>
+              </div>
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <i data-lucide="files" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">High Priority</div>
+                <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5" id="statHighPriority">0</div>
+                <div class="text-[10px] sm:text-[11px] text-amber-600 dark:text-amber-400 font-medium mt-0.5 truncate">
+                  Critical & Starred
+                </div>
+              </div>
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center shrink-0">
+                <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Volume</div>
+                <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate" id="statTotalSize">0 KB</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate" id="statMediaCount">
+                  0 PDFs · 0 Images
+                </div>
+              </div>
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i data-lucide="database" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Vault Security</div>
+                <div class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate" id="statVaultStatus">Protected</div>
+                <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate">
+                  Passcode Gate
+                </div>
+              </div>
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================= -->
+          <!-- SECTION 1: QUICK ACCESS (SWIPEABLE ON MOBILE, GRID ON DESKTOP) -->
+          <!-- ================================================================= -->
+          <section id="quickAccessSection" class="space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-zinc-400">
-                QUICK ACCESS
-              </h2>
-              <button id="quickAccessArrowBtn" class="text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xs font-extrabold tracking-wider uppercase text-slate-500 dark:text-zinc-400">
+                  QUICK ACCESS FOLDERS
+                </h2>
+                <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-zinc-800 text-blue-600 dark:text-blue-400 font-semibold">Click to filter</span>
+              </div>
+              <button id="quickAccessArrowBtn" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer">
+                <span>View All Files</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
 
-            <!-- Quick Access 4-Card Grid matching photo cards with your categories -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Horizontal snap scroll on mobile, 4-column grid on desktop -->
+            <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
               
               <!-- Card 1: Active Blue Folder (03_PROJECTS / Projects) -->
               <div
                 data-category="projects"
-                class="quick-folder-card relative bg-[#1a64f0] text-white p-5 rounded-[22px] shadow-lg shadow-blue-500/15 cursor-pointer hover:shadow-xl hover:scale-[1.02] transition-all flex flex-col justify-between min-h-[148px]"
+                class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-gradient-to-br from-[#1a64f0] to-[#1246b5] text-white p-4 sm:p-5 rounded-[22px] shadow-lg shadow-blue-500/15 cursor-pointer hover:shadow-xl hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
               >
-                <div>
-                  <div class="text-[10px] font-bold tracking-wider uppercase text-white/70">
-                    CATEGORY
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-white/75">
+                      03_PROJECTS
+                    </div>
+                    <div class="flex items-center -space-x-1.5 mt-2.5">
+                      <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-amber-950">💻</div>
+                      <div class="w-6 h-6 rounded-full bg-rose-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-white">🌐</div>
+                      <div class="w-6 h-6 rounded-full bg-orange-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-white">🐙</div>
+                      <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-emerald-950">📄</div>
+                    </div>
                   </div>
-                  <!-- Avatar Stack matching photo -->
-                  <div class="flex items-center -space-x-1.5 mt-2.5">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-amber-950">💻</div>
-                    <div class="w-6 h-6 rounded-full bg-rose-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-white">🌐</div>
-                    <div class="w-6 h-6 rounded-full bg-orange-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-white">🐙</div>
-                    <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-[#1a64f0] flex items-center justify-center text-[10px] font-bold text-emerald-950">📄</div>
-                  </div>
+                  <span id="qaCountProjects" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">0 files</span>
                 </div>
 
                 <div class="mt-4 flex items-center justify-between">
                   <div>
                     <div class="text-[10px] uppercase tracking-wider text-white/70">FOLDER</div>
-                    <div class="font-bold text-sm text-white">Projects</div>
+                    <div class="font-extrabold text-sm text-white">Projects</div>
                   </div>
-                  <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white">
-                    <i data-lucide="mouse-pointer" class="w-3.5 h-3.5 fill-white"></i>
+                  <div class="w-7 h-7 rounded-full bg-white/20 group-hover:bg-white group-hover:text-blue-600 flex items-center justify-center text-white transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                   </div>
                 </div>
               </div>
@@ -492,69 +697,85 @@
               <!-- Card 2: Soft Folder (02_EDUCATION / Education) -->
               <div
                 data-category="education"
-                class="quick-folder-card relative bg-[#f1f4f9] dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-5 rounded-[22px] border border-slate-100 dark:border-zinc-700/60 cursor-pointer hover:shadow-md hover:scale-[1.02] transition-all flex flex-col justify-between min-h-[148px]"
+                class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
               >
-                <div>
-                  <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-400">
-                    CATEGORY
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-400">
+                      02_EDUCATION
+                    </div>
+                    <div class="flex items-center -space-x-1.5 mt-2.5">
+                      <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🎓</div>
+                      <div class="w-6 h-6 rounded-full bg-rose-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📚</div>
+                      <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📜</div>
+                    </div>
                   </div>
-                  <div class="flex items-center -space-x-1.5 mt-2.5">
-                    <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🎓</div>
-                    <div class="w-6 h-6 rounded-full bg-rose-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📚</div>
-                    <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📜</div>
-                  </div>
+                  <span id="qaCountEducation" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300">0 files</span>
                 </div>
 
-                <div class="mt-4">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
-                  <div class="font-bold text-sm text-[#1a64f0] dark:text-blue-400">Education</div>
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
+                    <div class="font-extrabold text-sm text-[#1a64f0] dark:text-blue-400">Education</div>
+                  </div>
+                  <i data-lucide="folder" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors"></i>
                 </div>
               </div>
 
               <!-- Card 3: Soft Folder (01_PERSONAL / Personal) -->
               <div
                 data-category="personal"
-                class="quick-folder-card relative bg-[#f1f4f9] dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-5 rounded-[22px] border border-slate-100 dark:border-zinc-700/60 cursor-pointer hover:shadow-md hover:scale-[1.02] transition-all flex flex-col justify-between min-h-[148px]"
+                class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
               >
-                <div>
-                  <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-400">
-                    CATEGORY
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-400">
+                      01_PERSONAL
+                    </div>
+                    <div class="flex items-center -space-x-1.5 mt-2.5">
+                      <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🆔</div>
+                      <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🔒</div>
+                      <div class="w-6 h-6 rounded-full bg-teal-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📄</div>
+                    </div>
                   </div>
-                  <div class="flex items-center -space-x-1.5 mt-2.5">
-                    <div class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🆔</div>
-                    <div class="w-6 h-6 rounded-full bg-amber-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">🔒</div>
-                    <div class="w-6 h-6 rounded-full bg-teal-400 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px]">📄</div>
-                  </div>
+                  <span id="qaCountPersonal" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300">0 files</span>
                 </div>
 
-                <div class="mt-4">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
-                  <div class="font-bold text-sm text-[#1a64f0] dark:text-blue-400">Personal</div>
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
+                    <div class="font-extrabold text-sm text-[#1a64f0] dark:text-blue-400">Personal</div>
+                  </div>
+                  <i data-lucide="folder" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors"></i>
                 </div>
               </div>
 
               <!-- Card 4: Soft Folder (04_CAREER / Career) -->
               <div
                 data-category="career"
-                class="quick-folder-card relative bg-[#f1f4f9] dark:bg-zinc-800/90 p-5 rounded-[22px] border border-slate-100 dark:border-zinc-700/60 cursor-pointer hover:shadow-md hover:scale-[1.02] transition-all flex flex-col justify-between min-h-[148px]"
+                class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
               >
                 <div class="flex items-start justify-between gap-2">
-                  <div class="flex items-start gap-2">
-                    <div class="w-6 h-6 rounded bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
-                      <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="briefcase" class="w-4 h-4"></i>
                     </div>
-                    <div class="font-bold text-xs text-[#1a64f0] dark:text-blue-400 leading-snug">
-                      Career & Portfolio
+                    <div>
+                      <div class="text-[10px] font-bold tracking-wider uppercase text-slate-400">04_CAREER</div>
+                      <div class="font-bold text-xs text-slate-700 dark:text-zinc-200 leading-snug mt-0.5">
+                        CV & Portfolio
+                      </div>
                     </div>
                   </div>
-                  <div class="w-6 h-6 rounded-full bg-emerald-500 border-2 border-white dark:border-zinc-800 flex items-center justify-center text-[10px] text-white shrink-0">
-                    💼
-                  </div>
+                  <span id="qaCountCareer" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300 shrink-0">0 files</span>
                 </div>
 
-                <div class="mt-4">
-                  <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
-                  <div class="font-bold text-sm text-[#1a64f0] dark:text-blue-400">Career</div>
+                <div class="mt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 dark:text-zinc-400">FOLDER</div>
+                    <div class="font-extrabold text-sm text-[#1a64f0] dark:text-blue-400">Career</div>
+                  </div>
+                  <i data-lucide="folder" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors"></i>
                 </div>
               </div>
 
@@ -562,48 +783,88 @@
           </section>
 
           <!-- ================================================================= -->
-          <!-- SECTION 2: ALL FILES (PHOTO TABLE FORMAT WITH YOUR DATA) -->
+          <!-- SECTION 2: ALL FILES + SUBCATEGORY CHIPS + BULK OPERATIONS -->
           <!-- ================================================================= -->
-          <section class="space-y-4">
+          <section class="space-y-3.5">
             
-            <!-- Section Header + Filter Controls -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-              <div class="flex items-center gap-2">
-                <h2 class="text-xs font-bold tracking-wider uppercase text-slate-500 dark:text-zinc-400">
-                  ALL FILES
-                </h2>
-                <span id="filesCountBadge" class="text-[11px] text-slate-400 font-medium">0 files</span>
+            <!-- Filter Bar: Type Pills + Priority Pills + Year + Reset -->
+            <div class="bg-white dark:bg-zinc-800/80 p-3 sm:p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 shadow-2xs">
+              <div class="flex items-center justify-between sm:justify-start gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold tracking-wider uppercase text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-blue-600"></i>
+                    <span>FILES</span>
+                  </span>
+                  <span id="filesCountBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 font-bold font-mono">0 files</span>
+                </div>
+                
+                <div class="flex items-center gap-1.5">
+                  <!-- Subcategory Dynamic Filter -->
+                  <select id="subcategoryFilterDropdown" class="px-2 sm:px-2.5 py-1 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs text-slate-700 dark:text-zinc-300 outline-none cursor-pointer font-medium max-w-[130px] sm:max-w-none truncate">
+                    <option value="All">Subcategory: All</option>
+                  </select>
+
+                  <select id="yearFilterDropdown" class="px-2 sm:px-2.5 py-1 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs text-slate-700 dark:text-zinc-300 outline-none cursor-pointer font-medium">
+                    <option value="All">Year: All</option>
+                  </select>
+                </div>
               </div>
 
-              <!-- Multi-Criteria Type Pills -->
-              <div class="flex items-center gap-1.5 flex-wrap text-xs">
-                <span class="text-[11px] text-slate-400 font-semibold mr-1">Filter:</span>
-                <div id="typeFilterPills" class="flex items-center gap-1"></div>
-                <div id="priorityFilterPills" class="flex items-center gap-1"></div>
-                <select id="yearFilterDropdown" class="px-2.5 py-1 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs text-slate-700 dark:text-zinc-300 outline-none">
-                  <option value="All">Year: All</option>
-                </select>
+              <!-- Multi-Criteria Type & Priority Pills (Horizontally scrollable on mobile) -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 text-xs">
+                <div id="typeFilterPills" class="flex items-center gap-1 shrink-0"></div>
+                <div class="h-4 w-[1px] bg-slate-200 dark:bg-zinc-700 mx-1 shrink-0"></div>
+                <div id="priorityFilterPills" class="flex items-center gap-1 shrink-0"></div>
+                <button id="resetAllFiltersBtn" class="hidden shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer transition-colors">
+                  Reset
+                </button>
               </div>
             </div>
 
-            <!-- Table Container (Styled identically to the photo) -->
-            <div id="fileTableWrapper" class="w-full bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-zinc-800">
-              <div class="overflow-x-auto">
+            <!-- BULK SELECTION FLOATING TOOLBAR (NEW FUNCTION) -->
+            <div id="bulkActionBar" class="hidden bg-slate-900 dark:bg-blue-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 flex flex-wrap items-center justify-between gap-3 transition-all">
+              <div class="flex items-center gap-3">
+                <span id="bulkSelectedCount" class="px-2.5 py-0.5 rounded-full bg-blue-500 text-white font-mono text-xs font-bold">0 selected</span>
+                <span class="text-xs text-slate-300 hidden sm:inline">Batch operations ready</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button id="bulkPriorityBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Cycle Priority
+                </button>
+                <button id="bulkExportBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="file-json" class="w-3.5 h-3.5 text-sky-400"></i> Export Selected
+                </button>
+                <button id="bulkDeleteBtn" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Selected
+                </button>
+                <button id="bulkClearSelectionBtn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer" title="Clear Selection">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Table Container -->
+            <div id="fileTableWrapper" class="w-full bg-white dark:bg-zinc-900 rounded-2xl overflow-visible border border-slate-200/80 dark:border-zinc-800 shadow-2xs">
+              <div class="overflow-x-auto rounded-2xl">
                 <table class="w-full text-left text-xs text-slate-600 dark:text-zinc-300">
                   
                   <!-- Table Header -->
-                  <thead class="text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-500 border-b border-slate-100 dark:border-zinc-800">
+                  <thead class="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-500 bg-slate-50/70 dark:bg-zinc-800/50 border-b border-slate-100 dark:border-zinc-800">
                     <tr>
-                      <th class="py-3 px-4 sm:px-6 font-semibold">NAME</th>
-                      <th class="py-3 px-4 font-semibold">CATEGORY</th>
-                      <th class="py-3 px-4 font-semibold">LAST MODIFIED</th>
-                      <th class="py-3 px-4 font-semibold">FILE SIZE</th>
-                      <th class="py-3 px-4 text-right font-semibold">ACTIONS</th>
+                      <th class="py-3 pl-3 sm:pl-4 pr-1 sm:pr-2 w-8 sm:w-9">
+                        <input type="checkbox" id="selectAllCheckbox" class="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" title="Select all visible files" />
+                      </th>
+                      <th class="py-3 px-2.5 sm:px-3 font-semibold">NAME & TAGS</th>
+                      <th class="hidden sm:table-cell py-3.5 px-4 font-semibold">CATEGORY / PATH</th>
+                      <th class="hidden md:table-cell py-3.5 px-4 font-semibold">PRIORITY</th>
+                      <th class="hidden lg:table-cell py-3.5 px-4 font-semibold">MODIFIED</th>
+                      <th class="hidden sm:table-cell py-3.5 px-4 font-semibold">SIZE</th>
+                      <th class="py-3 px-3 sm:px-4 text-right font-semibold">ACTIONS</th>
                     </tr>
                   </thead>
 
                   <!-- Table Body (Populated dynamically) -->
-                  <tbody id="fileTableBody" class="divide-y divide-slate-50 dark:divide-zinc-850">
+                  <tbody id="fileTableBody" class="divide-y divide-slate-100 dark:divide-zinc-800/70">
                     <!-- Dynamic Rows Rendered by JS -->
                   </tbody>
                 </table>
@@ -611,22 +872,61 @@
             </div>
 
             <!-- Grid View Outlet (Toggled when grid view selected) -->
-            <div id="fileCardsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2"></div>
+            <div id="fileCardsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4 pt-1"></div>
 
             <!-- Empty Files Fallback -->
-            <div id="emptyFilesState" class="hidden p-12 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl space-y-3">
-              <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center mx-auto text-xl">
+            <div id="emptyFilesState" class="hidden p-12 text-center bg-white dark:bg-zinc-900 border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-500 flex items-center justify-center mx-auto text-2xl shadow-inner">
                 📂
               </div>
-              <h3 class="font-bold text-sm text-slate-700 dark:text-zinc-200">No files found</h3>
+              <h3 class="font-bold text-sm text-slate-800 dark:text-zinc-200">No matching documents found</h3>
               <p class="text-xs text-slate-400 max-w-sm mx-auto">
-                No documents match your filter. Click "Upload New File" to save records to your Database.
+                No documents match your active filter criteria. Drag & drop files anywhere on the screen or click below to upload.
               </p>
+              <div class="pt-1 flex items-center justify-center gap-2">
+                <button id="emptyStateUploadBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-sm">
+                  + Upload New File
+                </button>
+                <button id="emptyStateNoteBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-semibold cursor-pointer">
+                  Create Cloud Note
+                </button>
+              </div>
             </div>
 
           </section>
 
         </main>
+
+        <!-- ================================================================= -->
+        <!-- MOBILE BOTTOM NAVIGATION BAR (FIXED ON MOBILE / TABLET PORTRAIT) -->
+        <!-- ================================================================= -->
+        <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-zinc-800 px-2 py-1.5 flex items-center justify-around shadow-2xl">
+          <button data-mob-tab="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-blue-600 dark:text-blue-400 font-bold text-[10px] gap-0.5 cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Home</span>
+          </button>
+
+          <button data-mob-tab="files" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            <span>Files</span>
+          </button>
+
+          <!-- Floating Center Upload Trigger -->
+          <button id="mobileBottomUploadBtn" class="flex items-center justify-center w-11 h-11 -mt-4 rounded-2xl bg-gradient-to-tr from-[#1a64f0] to-[#3b82f6] text-white shadow-lg shadow-blue-500/35 active:scale-95 transition-transform cursor-pointer" title="Upload New File">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+
+          <button data-mob-tab="important" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
+            <i data-lucide="star" class="w-4 h-4"></i>
+            <span>Important</span>
+          </button>
+
+          <button id="mobileBottomMenuBtn" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
+            <i data-lucide="Menu" class="w-4 h-4"></i>
+            <span>Folders</span>
+          </button>
+        </nav>
+
       </div>
 
     </div>
@@ -635,11 +935,11 @@
   <!-- ========================================================================= -->
   <!-- 3. UPLOAD FILE MODAL (Database Storage Auto URL + SQL Persistence) -->
   <!-- ========================================================================= -->
-  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
-        <h3 id="modalHeaderTitle" class="font-bold text-base text-slate-800 dark:text-white flex items-center gap-2">
+        <h3 id="modalHeaderTitle" class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
           <i data-lucide="cloud-upload" class="w-5 h-5 text-blue-600"></i>
           <span>Upload to Pulak Chakma Hub</span>
         </h3>
@@ -651,22 +951,22 @@
       <form id="uploadDocumentForm" class="space-y-3.5 text-xs">
         
         <!-- Multi-File Drop Area -->
-        <div class="p-6 border-2 border-dashed border-blue-200 dark:border-zinc-700 rounded-2xl text-center cursor-pointer relative hover:border-blue-500 bg-blue-50/40 dark:bg-zinc-800/40 transition-colors">
+        <div class="p-6 border-2 border-dashed border-blue-300 dark:border-zinc-700 rounded-2xl text-center cursor-pointer relative hover:border-blue-500 bg-blue-50/40 dark:bg-zinc-800/40 transition-colors">
           <input type="file" id="modalFileInput" multiple class="absolute inset-0 opacity-0 cursor-pointer" />
-          <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-blue-500 mb-2"></i>
+          <i data-lucide="upload-cloud" class="w-9 h-9 mx-auto text-blue-500 mb-2"></i>
           <span id="modalFileNamePrompt" class="font-bold block text-slate-700 dark:text-zinc-200 text-xs">
-            Choose files or drag here
+            Choose files or drag & drop here
           </span>
-          <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Database &rarr; Generates URL &rarr; SQL Record</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Database Bucket &rarr; Generates Public URL &rarr; SQL Record</span>
         </div>
 
         <!-- Queued Files Preview List -->
         <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
             <span id="modalFileCountBadge">0 files selected</span>
-            <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear</button>
+            <button type="button" id="modalClearFilesBtn" class="text-rose-500 hover:underline cursor-pointer">Clear All</button>
           </div>
-          <div id="modalSelectedFilesList" class="max-h-24 overflow-y-auto divide-y divide-slate-100 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-2 text-[11px] bg-slate-50 dark:bg-zinc-850"></div>
+          <div id="modalSelectedFilesList" class="max-h-28 overflow-y-auto divide-y divide-slate-100 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-xl p-2 text-[11px] bg-slate-50 dark:bg-zinc-800/60"></div>
         </div>
 
         <div id="singleFileNameWrapper">
@@ -675,23 +975,23 @@
             type="text"
             id="modalInputFileName"
             placeholder="e.g. 2026_Certificate_Pulak_Chakma.pdf"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 outline-none focus:border-blue-500 text-xs"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 outline-none focus:border-blue-500 text-xs"
           />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
-            <select id="modalCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+            <select id="modalCategorySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
           </div>
 
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Subcategory</label>
-            <select id="modalSubcategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+            <select id="modalSubcategorySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
           </div>
         </div>
 
-        <div id="modalPathPreview" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-[11px] text-slate-600 dark:text-zinc-400 font-mono">
+        <div id="modalPathPreview" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-[10px] sm:text-[11px] text-slate-600 dark:text-zinc-400 font-mono truncate">
           Path: MY INFORMATION / 02_EDUCATION / Certificates
         </div>
 
@@ -702,12 +1002,12 @@
               type="text"
               id="modalInputYear"
               value="2026"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
             />
           </div>
           <div>
             <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
-            <select id="modalPrioritySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
+            <select id="modalPrioritySelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
               <option value="Critical">Critical (⭐⭐⭐)</option>
               <option value="Important">Important (⭐⭐)</option>
               <option value="Normal" selected>Normal (⭐)</option>
@@ -720,8 +1020,8 @@
           <input
             type="text"
             id="modalInputTags"
-            placeholder="Academic, Certificate, Project"
-            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
+            placeholder="Academic, Certificate, Official, Project"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
           />
         </div>
 
@@ -730,7 +1030,7 @@
           <textarea
             id="modalInputDescription"
             rows="2"
-            placeholder="Add brief details about these documents..."
+            placeholder="Add brief details or notes about these documents..."
             class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"
           ></textarea>
         </div>
@@ -750,14 +1050,14 @@
           <button
             type="button"
             id="modalCancelBtn"
-            class="px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+            class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="modalSubmitBtn"
-            class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
             <span id="modalSubmitText">Upload & Save</span>
@@ -769,57 +1069,99 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 4. RICH PREVIEW MODAL -->
+  <!-- 4. RICH PREVIEW & METADATA INSPECTOR MODAL (ENHANCED WITH COPY URL + EDIT)-->
   <!-- ========================================================================= -->
-  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-    <div class="w-full max-w-3xl bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
+  <div id="previewModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
+    <div class="w-full max-w-4xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-4 sm:p-7 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
       
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
-        <div class="flex items-center gap-2.5 max-w-[80%]">
-          <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800 gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
             <i data-lucide="file-text" class="w-4 h-4"></i>
           </div>
-          <h3 id="prevModalFileName" class="font-bold text-sm sm:text-base text-slate-800 dark:text-white truncate">File Name</h3>
+          <div class="min-w-0">
+            <h3 id="prevModalFileName" class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white truncate">File Name</h3>
+            <div class="text-[11px] text-slate-400 font-mono truncate" id="prevModalIdDisplay">ID: -</div>
+          </div>
         </div>
-        <button id="closePreviewModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="prevModalCopyLinkBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-blue-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Copy Cloud Storage URL">
+            <i data-lucide="link" class="w-3.5 h-3.5 text-blue-500"></i>
+            <span class="hidden sm:inline">Copy Link</span>
+          </button>
+          <button id="prevModalOpenNewTabBtn" class="p-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-600 dark:text-zinc-300 cursor-pointer" title="Open raw file in new tab">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </button>
+          <button id="closePreviewModalBtn" class="text-slate-400 hover:text-slate-600 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- Preview Frame -->
-      <div id="prevModalViewerWrapper" class="w-full bg-slate-50 dark:bg-zinc-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 flex items-center justify-center min-h-[320px] max-h-[480px]">
+      <!-- Multi-Format Preview Frame (Supports PDF, Image, Audio, Video, Code/Text) -->
+      <div id="prevModalViewerWrapper" class="w-full bg-slate-100/70 dark:bg-zinc-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 flex items-center justify-center min-h-[320px] max-h-[480px] relative">
         <iframe id="prevModalIframe" class="preview-frame hidden w-full h-[460px]" src="" allow="autoplay"></iframe>
-        <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2" src="" alt="Document Preview" />
-        <div id="prevModalTextWrapper" class="hidden w-full h-[440px] p-4 overflow-auto text-left font-mono text-xs bg-slate-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 whitespace-pre"></div>
+        <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2 transition-transform duration-200" src="" alt="Document Preview" />
+        <video id="prevModalVideo" controls class="hidden max-h-[440px] max-w-full"></video>
+        <audio id="prevModalAudio" controls class="hidden w-3/4"></audio>
+        <div id="prevModalTextWrapper" class="hidden w-full h-[440px] p-5 overflow-auto text-left font-mono text-xs bg-slate-50 dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 whitespace-pre-wrap leading-relaxed"></div>
         <div id="prevModalFallbackNotice" class="hidden text-center p-8 space-y-3">
           <i data-lucide="file-check" class="w-12 h-12 mx-auto text-blue-500"></i>
           <p class="text-xs text-slate-500 max-w-sm">
-            Stored securely in Database Storage. Download the verified file directly below.
+            Stored securely in Database Storage. Click "Download File" below to save this document to your device.
           </p>
         </div>
       </div>
 
-      <!-- Metadata Ledger -->
+      <!-- Metadata Ledger & Inline Details Editor (NEW FUNCTION) -->
       <div class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-850 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800">
-          <div>Category: <strong id="prevModalCategory" class="text-slate-900 dark:text-zinc-100 block truncate">-</strong></div>
-          <div>Subcategory: <strong id="prevModalSubcategory" class="text-slate-900 dark:text-zinc-100 block truncate">-</strong></div>
-          <div>Year: <strong id="prevModalYear" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
-          <div>Priority: <strong id="prevModalPriority" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
-          <div>Modified: <strong id="prevModalModified" class="text-slate-900 dark:text-zinc-100 block">-</strong></div>
-          <div>Storage Engine: <span class="text-blue-600 dark:text-blue-400 block font-semibold text-[11px]">Database Cloud</span></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/60 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800">
+          <div><span class="text-[10px] uppercase text-slate-400 block">Category</span> <strong id="prevModalCategory" class="text-slate-900 dark:text-zinc-100 block truncate mt-0.5">-</strong></div>
+          <div><span class="text-[10px] uppercase text-slate-400 block">Subcategory</span> <strong id="prevModalSubcategory" class="text-slate-900 dark:text-zinc-100 block truncate mt-0.5">-</strong></div>
+          <div><span class="text-[10px] uppercase text-slate-400 block">Year</span> <strong id="prevModalYear" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
+          <div><span class="text-[10px] uppercase text-slate-400 block">Priority</span> <strong id="prevModalPriority" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
+          <div><span class="text-[10px] uppercase text-slate-400 block">Size</span> <strong id="prevModalSize" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
+          <div><span class="text-[10px] uppercase text-slate-400 block">Modified</span> <strong id="prevModalModified" class="text-slate-900 dark:text-zinc-100 block mt-0.5">-</strong></div>
         </div>
 
-        <div>
-          <span class="font-semibold text-slate-700 dark:text-zinc-300 block mb-1">Description:</span>
-          <p id="prevModalDescription" class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-850 text-slate-700 dark:text-zinc-300 text-xs">
-            No description provided.
-          </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-slate-700 dark:text-zinc-300">Description:</span>
+              <button id="prevModalEditMetaToggleBtn" class="text-[11px] text-blue-600 hover:underline font-semibold cursor-pointer">Edit Notes & Tags</button>
+            </div>
+            <p id="prevModalDescription" class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-300 text-xs min-h-[48px]">
+              No description provided.
+            </p>
+          </div>
+
+          <div>
+            <span class="font-semibold text-slate-700 dark:text-zinc-300 block mb-1">Indexed Tags:</span>
+            <div id="prevModalTagsContainer" class="flex flex-wrap gap-1.5 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/60 min-h-[48px] items-center"></div>
+          </div>
         </div>
 
-        <div>
-          <span class="font-semibold text-slate-700 dark:text-zinc-300 block mb-1.5">Tags:</span>
-          <div id="prevModalTagsContainer" class="flex flex-wrap gap-1.5"></div>
+        <!-- Inline Metadata Editor Drawer (Hidden until clicked) -->
+        <div id="prevModalMetaEditor" class="hidden p-4 rounded-2xl bg-blue-50/60 dark:bg-zinc-800 border border-blue-200 dark:border-zinc-700 space-y-3">
+          <div class="font-bold text-xs text-blue-900 dark:text-blue-300">Update Document Metadata</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Tags (comma separated)</label>
+              <input type="text" id="prevEditTagsInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">Document Year</label>
+              <input type="text" id="prevEditYearInput" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">Description / Notes</label>
+            <textarea id="prevEditDescInput" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" id="cancelMetaEditBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-600 text-xs font-semibold cursor-pointer">Cancel</button>
+            <button type="button" id="saveMetaEditBtn" class="px-4 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer">Save Metadata</button>
+          </div>
         </div>
       </div>
 
@@ -828,25 +1170,25 @@
         <div class="flex items-center gap-1.5 flex-wrap">
           <button
             id="prevModalRenameBtn"
-            class="px-3 py-1.5 rounded-full border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="edit-3" class="w-3.5 h-3.5 text-blue-500"></i> Rename
           </button>
           <button
             id="prevModalMoveBtn"
-            class="px-3 py-1.5 rounded-full border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="folder-input" class="w-3.5 h-3.5 text-emerald-500"></i> Move
           </button>
           <button
             id="prevModalChangePriorityBtn"
-            class="px-3 py-1.5 rounded-full border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Priority
           </button>
           <button
             id="prevModalDeleteBtn"
-            class="px-3 py-1.5 rounded-full border border-rose-200 dark:border-rose-900/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1 cursor-pointer"
+            class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-1.5 cursor-pointer"
           >
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
           </button>
@@ -855,7 +1197,7 @@
         <div class="flex items-center gap-1.5">
           <button
             id="prevModalDownloadBtn"
-            class="px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="download" class="w-3.5 h-3.5 text-white"></i>
             <span>Download File</span>
@@ -867,16 +1209,16 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. BANK SECURITY CHECKPOINT MODAL (GATES BOTH PREVIEW AND DOWNLOAD) -->
+  <!-- 5. BANK SECURITY CHECKPOINT MODAL (WITH 15-MIN SESSION MEMORY OPTION) -->
   <!-- ========================================================================= -->
-  <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+  <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 sm:p-7 space-y-4 shadow-2xl">
       
       <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 flex items-center justify-center mx-auto shadow-inner">
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
-        <h3 id="securityModalTitle" class="font-bold text-base text-slate-800 dark:text-zinc-100">
+        <h3 id="securityModalTitle" class="font-extrabold text-base text-slate-800 dark:text-zinc-100">
           Bank Security Checkpoint
         </h3>
         <p id="securityModalPrompt" class="text-xs text-slate-500 dark:text-zinc-400">
@@ -902,23 +1244,29 @@
               required
               autocomplete="off"
               placeholder="Enter passcode"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-full border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 text-xs tracking-widest outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 text-xs tracking-widest outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
           </div>
         </div>
+
+        <!-- Optional 15-Minute Session Unlock Checkbox (NEW) -->
+        <label class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-zinc-400 cursor-pointer select-none pt-0.5">
+          <input type="checkbox" id="rememberSecuritySessionChk" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+          <span>Keep vault unlocked for 15 minutes in this session</span>
+        </label>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
           <button
             type="button"
             id="cancelSecurityModalBtn"
-            class="px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="submitSecurityModalBtn"
-            class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
             <span id="securitySubmitBtnText">Unlock & Proceed</span>
@@ -931,7 +1279,7 @@
   <!-- ========================================================================= -->
   <!-- 6. RENAME MODAL -->
   <!-- ========================================================================= -->
-  <div id="renameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="renameModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-xl">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
         <h3 class="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
@@ -964,14 +1312,14 @@
           <button
             type="button"
             id="cancelRenameModalBtn"
-            class="px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="submitRenameModalBtn"
-            class="px-5 py-2 rounded-full bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Save
           </button>
@@ -983,7 +1331,7 @@
   <!-- ========================================================================= -->
   <!-- 7. MOVE FOLDER MODAL -->
   <!-- ========================================================================= -->
-  <div id="moveModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="moveModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-xl">
       <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
         <h3 class="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
@@ -1022,14 +1370,14 @@
           <button
             type="button"
             id="cancelMoveModalBtn"
-            class="px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="submitMoveModalBtn"
-            class="px-5 py-2 rounded-full bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
           >
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Move File
           </button>
@@ -1039,19 +1387,112 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 8. CUSTOM CONFIRMATION MODAL -->
+  <!-- 8. CLOUD QUICK NOTE / TEXT GENERATOR MODAL (NEW USEFUL FUNCTION) -->
   <!-- ========================================================================= -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div id="quickNoteModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <h3 class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
+          <i data-lucide="file-plus-2" class="w-5 h-5 text-blue-600"></i>
+          <span>Create Cloud Note / Snippet</span>
+        </h3>
+        <button id="closeQuickNoteModalBtn" class="text-slate-400 hover:text-slate-600 p-1 rounded-full cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="quickNoteForm" class="space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note Title / File Name *</label>
+            <input type="text" id="noteTitleInput" required placeholder="e.g. Semester_Exam_Plan.md" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 outline-none focus:border-blue-500 text-xs" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Category</label>
+            <select id="noteCategorySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Note Content (Markdown / Plain Text / Code) *</label>
+          <textarea id="noteContentInput" required rows="7" placeholder="# Heading&#10;Write your important credentials, notes, or code snippets here. It will be compiled into a file and uploaded to your Database..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Priority</label>
+            <select id="notePrioritySelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs">
+              <option value="Important" selected>Important (⭐⭐)</option>
+              <option value="Critical">Critical (⭐⭐⭐)</option>
+              <option value="Normal">Normal (⭐)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Tags</label>
+            <input type="text" id="noteTagsInput" value="Note, CloudSnippet" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs" />
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
+          <button type="button" id="cancelQuickNoteBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" id="submitQuickNoteBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-md">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i> Save to Cloud
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 9. COMMAND PALETTE MODAL (CTRL+K / ⌘K INSTANT LAUNCHER - NEW FUNCTION) -->
+  <!-- ========================================================================= -->
+  <div id="commandPaletteModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="p-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center gap-3">
+        <i data-lucide="terminal" class="w-4 h-4 text-blue-600 ml-1"></i>
+        <input type="text" id="cmdPaletteInput" placeholder="Type a command or search files (e.g. 'upload', 'note', 'education', 'export')..." class="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-zinc-100 outline-none" />
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-400">ESC</span>
+      </div>
+      <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto p-2 divide-y divide-slate-50 dark:divide-zinc-800/50 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 10. SECURITY & ACTIVITY AUDIT LOG MODAL (NEW FUNCTION) -->
+  <!-- ========================================================================= -->
+  <div id="auditLogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <h3 class="font-extrabold text-sm text-slate-800 dark:text-white flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-blue-600"></i>
+          <span>Session Security & Activity Audit Log</span>
+        </h3>
+        <button id="closeAuditLogModalBtn" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="auditLogList" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs font-mono"></div>
+      <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center text-[11px] text-slate-400">
+        <span>Bank-Grade Audit Trail</span>
+        <button id="clearAuditLogBtn" class="text-rose-500 hover:underline font-sans font-semibold cursor-pointer">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 11. CUSTOM CONFIRMATION MODAL -->
+  <!-- ========================================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-3 shadow-xl">
       <h3 id="confirmModalTitle" class="font-bold text-sm text-slate-800 dark:text-zinc-100">Confirm Action</h3>
       <p id="confirmModalMessage" class="text-xs text-slate-500 dark:text-zinc-400">
         Are you sure you want to proceed?
       </p>
       <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-        <button id="confirmModalCancelBtn" class="px-4 py-2 rounded-full border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">
+        <button id="confirmModalCancelBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold cursor-pointer">
           Cancel
         </button>
-        <button id="confirmModalAcceptBtn" class="px-5 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer shadow-md">
+        <button id="confirmModalAcceptBtn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer shadow-md">
           Confirm
         </button>
       </div>
@@ -1059,13 +1500,13 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 9. TOAST NOTIFICATION CONTAINER -->
+  <!-- 12. TOAST NOTIFICATION CONTAINER -->
   <!-- ========================================================================= -->
-  <div id="toastContainer" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-full bg-slate-900 text-white shadow-2xl border border-slate-800 text-xs transition-all">
-    <div id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
-    <div>
+  <div id="toastContainer" class="hidden fixed bottom-20 lg:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[100] flex items-center justify-between sm:justify-start gap-3 px-4 sm:px-5 py-3.5 rounded-2xl bg-slate-900 text-white shadow-2xl border border-slate-700 text-xs transition-all">
+    <div id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></div>
+    <div class="flex-1">
       <div id="toastTitle" class="font-bold text-xs">Notice</div>
-      <div id="toastMessage" class="text-slate-400 text-[11px]">Action completed.</div>
+      <div id="toastMessage" class="text-slate-300 text-[11px]">Action completed.</div>
     </div>
     <button id="toastCloseBtn" class="ml-2 text-slate-400 hover:text-white cursor-pointer">
       <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -1073,7 +1514,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 10. JAVASCRIPT: AUTH + DATABASE STORAGE + GATED PREVIEW/DOWNLOAD LOGIC -->
+  <!-- 13. FULL-STACK APPLICATION LOGIC (ALL EXISTING + NEW FUNCTIONS) -->
   <!-- ========================================================================= -->
   <script>
     const rawEnv = window.__ENV__ || window.ENV || (typeof process !== 'undefined' && process.env) || {};
@@ -1112,7 +1553,7 @@
       console.error('Database client error:', e);
     }
 
-    // Original categories configuration as requested
+    // Preserved Original Categories Configuration
     const CATEGORIES_CONFIG = Object.freeze({
       Education: {
         icon: '🎓',
@@ -1152,28 +1593,42 @@
     });
 
     const state = {
-      theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+      theme: localStorage.getItem('pims_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
       isAuthenticated: sessionStorage.getItem('pims_session_active') === 'true',
       authToken: sessionStorage.getItem('pims_auth_token') || '',
       userProfile: JSON.parse(sessionStorage.getItem('pims_user_profile') || '{"name":"Pulak Chakma"}'),
       
       files: [],
+      selectedFileIds: new Set(),
       activeTab: 'dashboard',
       searchQuery: '',
       selectedTypeFilter: 'All',
       selectedPriorityFilter: 'All',
       selectedYearFilter: 'All',
-      viewMode: 'table', // Matches the Google Drive clean table style from photo
+      selectedSubcategoryFilter: 'All',
+      sortOrder: 'newest',
+      viewMode: 'table',
 
       isConnecting: false,
       isConnected: false,
-      connectionError: '',
       selectedPreviewFile: null,
       selectedActionFile: null,
       pendingSecurityAction: null,
-      toastTimer: null,
-      mobileMenuOpen: false
+      securityUnlockedUntil: Number(sessionStorage.getItem('pims_sec_unlocked_until') || 0),
+      auditLogs: JSON.parse(sessionStorage.getItem('pims_audit_logs') || '[]'),
+      toastTimer: null
     };
+
+    function logAuditEvent(action, detail) {
+      const entry = {
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        action,
+        detail
+      };
+      state.auditLogs.unshift(entry);
+      if (state.auditLogs.length > 50) state.auditLogs.pop();
+      sessionStorage.setItem('pims_audit_logs', JSON.stringify(state.auditLogs));
+    }
 
     function triggerToast(title, message, type = 'success') {
       const container = document.getElementById('toastContainer');
@@ -1185,11 +1640,11 @@
       msgEl.textContent = message;
 
       if (type === 'error') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0';
       } else if (type === 'info') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0';
       } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
       }
 
       container.classList.remove('hidden');
@@ -1201,6 +1656,7 @@
 
     function applyTheme(theme) {
       state.theme = theme;
+      localStorage.setItem('pims_theme', theme);
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
@@ -1211,6 +1667,24 @@
 
     function toggleTheme() {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function updateSessionUnlockUI() {
+      const badgeBtn = document.getElementById('sessionUnlockBadgeBtn');
+      const textEl = document.getElementById('sessionLockText');
+      const statStatus = document.getElementById('statVaultStatus');
+      const isUnlocked = Date.now() < state.securityUnlockedUntil;
+
+      if (isUnlocked) {
+        const minsLeft = Math.max(1, Math.ceil((state.securityUnlockedUntil - Date.now()) / 60000));
+        badgeBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold cursor-pointer transition-all';
+        textEl.textContent = `Unlocked (${minsLeft}m) · Click to Lock`;
+        if (statStatus) statStatus.textContent = 'Unlocked (15m)';
+      } else {
+        badgeBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold cursor-pointer transition-all';
+        textEl.textContent = 'Passcode Gate: Armed';
+        if (statStatus) statStatus.textContent = 'Protected';
+      }
     }
 
     async function handleLogin(email, password) {
@@ -1268,16 +1742,18 @@
           id: authUser?.id
         };
 
+        logAuditEvent('AUTH_LOGIN', `Authenticated as ${email.trim()}`);
         triggerToast('Access Granted', 'Signed in as Pulak Chakma.');
         renderAppStructure();
         loadFilesFromDatabase();
       } catch (err) {
+        logAuditEvent('AUTH_FAIL', `Failed sign-in attempt (${email.trim()})`);
         errorMsg.textContent = err.message || 'Authentication failed. Please verify credentials.';
         errorBanner.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
-        btnText.textContent = 'Sign In';
-        btnIcon.setAttribute('data-lucide', 'shield');
+        btnText.textContent = 'Sign In to Vault';
+        btnIcon.setAttribute('data-lucide', 'shield-check');
         btnIcon.classList.remove('animate-spin');
         lucide.createIcons();
       }
@@ -1287,12 +1763,15 @@
       if (dbClient) {
         dbClient.auth.signOut().catch(() => {});
       }
+      logAuditEvent('AUTH_LOGOUT', 'Session signed out');
       sessionStorage.removeItem('pims_session_active');
       sessionStorage.removeItem('pims_auth_token');
       sessionStorage.removeItem('pims_user_profile');
+      sessionStorage.removeItem('pims_sec_unlocked_until');
       state.isAuthenticated = false;
       state.authToken = '';
       state.userProfile = {};
+      state.securityUnlockedUntil = 0;
       renderAppStructure();
       triggerToast('Logged Out', 'Signed out successfully.', 'info');
     }
@@ -1324,32 +1803,52 @@
             name: item.file_name,
             category: item.category,
             subcategory: item.subcategory || 'General',
-            fileType: item.file_type || (item.file_name.endsWith('.pdf') ? 'PDF' : item.file_name.match(/\.(png|jpe?g)$/i) ? 'Image' : 'Document'),
+            fileType: item.file_type || detectFileType(item.file_name),
             year: item.year || '2026',
             importance: item.importance || 'Normal',
-            tags: item.tags || [],
+            tags: Array.isArray(item.tags) ? item.tags : [],
             description: item.description || '',
             storagePath: item.storage_path,
             storageUrl: item.storage_url,
             fileSize: item.file_size || 0,
-            modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : 'Recent'
+            createdAt: item.created_at || new Date().toISOString(),
+            modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : (item.created_at ? item.created_at.slice(0, 10) : 'Recent')
           }));
         }
 
         state.isConnected = true;
+        logAuditEvent('DB_SYNC', `Synced ${state.files.length} records from Supabase`);
       } catch (err) {
         console.error('Database query error:', err);
       } finally {
         state.isConnecting = false;
         if (spinner) spinner.classList.remove('animate-spin');
         renderCategoryNav();
+        populateYearAndSubcategoryFilters();
         renderFilteredFiles();
-        populateYearFilter();
+        updateDashboardStats();
       }
+    }
+
+    function detectFileType(fileName = '') {
+      const lower = fileName.toLowerCase();
+      if (lower.endsWith('.pdf')) return 'PDF';
+      if (/\.(png|jpe?g|webp|gif|svg|bmp)$/i.test(lower)) return 'Image';
+      if (/\.(xlsx|xlss|xls|csv)$/i.test(lower)) return 'Spreadsheet';
+      return 'Document';
     }
 
     function promptSecurityGate(file, action = 'preview') {
       if (!file) return;
+
+      // Check if 15-minute session unlock is active
+      if (Date.now() < state.securityUnlockedUntil) {
+        logAuditEvent('SEC_AUTO_PASS', `${action.toUpperCase()} authorized via active session for ${file.fileName || file.name}`);
+        if (action === 'preview') openPreviewModal(file);
+        else executeDirectDownload(file);
+        return;
+      }
+
       state.pendingSecurityAction = { file, action };
       
       const modal = document.getElementById('securityModal');
@@ -1364,8 +1863,8 @@
       }
       if (modalPrompt) {
         modalPrompt.textContent = action === 'preview' 
-          ? 'Previewing this file is secured. Enter an authorized security passcode.' 
-          : 'Download is secured. Enter your passcode to proceed with the download.';
+          ? `Previewing "${file.fileName || file.name}" is secured. Enter an authorized security passcode.` 
+          : `Downloading "${file.fileName || file.name}" requires passcode authorization.`;
       }
       if (submitBtnText) {
         submitBtnText.textContent = action === 'preview' ? 'Unlock & Preview' : 'Unlock & Download';
@@ -1385,6 +1884,7 @@
     function handleSecurityPasscodeSubmit(e) {
       e.preventDefault();
       const codeInput = document.getElementById('inputSecurityCode').value.trim().toLowerCase();
+      const rememberSession = document.getElementById('rememberSecuritySessionChk').checked;
       const errorBanner = document.getElementById('securityErrorBanner');
       const errorMsg = document.getElementById('securityErrorMessage');
 
@@ -1397,16 +1897,25 @@
       const isValid = SECURE_CONFIG.DOWNLOAD_SECURITY_CODES.includes(codeInput);
 
       if (!isValid) {
+        logAuditEvent('SEC_DENIED', 'Invalid security passcode entered');
         errorMsg.textContent = 'Security authorization failed. Access denied.';
         errorBanner.classList.remove('hidden');
         triggerToast('Security Alert', 'Unauthorized access attempt blocked.', 'error');
         return;
       }
 
+      if (rememberSession) {
+        state.securityUnlockedUntil = Date.now() + 15 * 60 * 1000;
+        sessionStorage.setItem('pims_sec_unlocked_until', String(state.securityUnlockedUntil));
+        updateSessionUnlockUI();
+      }
+
       const actionData = state.pendingSecurityAction;
       closeSecurityModal();
 
       if (!actionData || !actionData.file) return;
+
+      logAuditEvent('SEC_GRANTED', `Unlocked ${actionData.action} for ${actionData.file.fileName || actionData.file.name}`);
 
       if (actionData.action === 'preview') {
         triggerToast('Security Verified', 'Passcode accepted. Opening preview...', 'success');
@@ -1419,7 +1928,7 @@
 
     function executeDirectDownload(file) {
       if (!file || !file.storageUrl) {
-        triggerToast('Notice', `Downloaded ${file.fileName || file.name}`);
+        triggerToast('Notice', `Downloaded ${file?.fileName || file?.name || 'file'}`);
         return;
       }
 
@@ -1439,58 +1948,75 @@
       const fName = file.fileName || file.name;
 
       document.getElementById('prevModalFileName').textContent = fName;
+      document.getElementById('prevModalIdDisplay').textContent = `ID: ${file.id} · ${file.fileType || 'File'}`;
       document.getElementById('prevModalCategory').textContent = file.category || '-';
       document.getElementById('prevModalSubcategory').textContent = file.subcategory || '-';
       document.getElementById('prevModalYear').textContent = file.year || '-';
       document.getElementById('prevModalPriority').textContent = file.importance || 'Normal';
+      document.getElementById('prevModalSize').textContent = formatBytes(file.fileSize);
       document.getElementById('prevModalModified').textContent = file.modifiedDate || '-';
       document.getElementById('prevModalDescription').textContent = file.description || 'No description provided.';
+      document.getElementById('prevModalMetaEditor').classList.add('hidden');
 
       const tagsWrap = document.getElementById('prevModalTagsContainer');
       tagsWrap.innerHTML = '';
       if (file.tags && file.tags.length > 0) {
         file.tags.forEach(t => {
           const sp = document.createElement('span');
-          sp.className = 'px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-zinc-800 text-[11px] text-blue-600 dark:text-blue-400 font-medium';
+          sp.className = 'px-2.5 py-0.5 rounded-full bg-blue-100/80 dark:bg-blue-950 text-[11px] text-blue-700 dark:text-blue-300 font-semibold';
           sp.textContent = `#${t}`;
           tagsWrap.appendChild(sp);
         });
+      } else {
+        tagsWrap.innerHTML = '<span class="text-slate-400 text-[11px]">No tags attached</span>';
       }
 
       const iframe = document.getElementById('prevModalIframe');
       const img = document.getElementById('prevModalImage');
+      const video = document.getElementById('prevModalVideo');
+      const audio = document.getElementById('prevModalAudio');
       const textWrap = document.getElementById('prevModalTextWrapper');
       const fallback = document.getElementById('prevModalFallbackNotice');
 
-      iframe.classList.add('hidden');
+      [iframe, img, video, audio, textWrap, fallback].forEach(el => el.classList.add('hidden'));
       iframe.src = '';
-      img.classList.add('hidden');
       img.src = '';
-      textWrap.classList.add('hidden');
+      video.src = '';
+      audio.src = '';
       textWrap.textContent = '';
-      fallback.classList.add('hidden');
 
       const fileUrl = file.storageUrl || '';
       const lowerName = fName.toLowerCase();
-      const isImg = file.fileType === 'Image' || /\.(png|jpe?g|webp|gif|svg)$/i.test(lowerName);
+      const isImg = file.fileType === 'Image' || /\.(png|jpe?g|webp|gif|svg|bmp)$/i.test(lowerName);
       const isPdf = file.fileType === 'PDF' || lowerName.endsWith('.pdf');
-      const isTxt = /\.(txt|md|json|js|html|css|py|csv|log)$/i.test(lowerName);
+      const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(lowerName);
+      const isAudio = /\.(mp3|wav|ogg|m4a)$/i.test(lowerName);
+      const isTxt = /\.(txt|md|json|js|ts|html|css|py|csv|log|xml|yml|sh)$/i.test(lowerName);
 
-      if (isImg && fileUrl) {
+      if (file.inlineContent && isTxt) {
+        textWrap.textContent = file.inlineContent;
+        textWrap.classList.remove('hidden');
+      } else if (isImg && fileUrl) {
         img.src = fileUrl;
         img.classList.remove('hidden');
       } else if (isPdf && fileUrl) {
         iframe.src = `${fileUrl}#toolbar=1&navpanes=0`;
         iframe.classList.remove('hidden');
+      } else if (isVideo && fileUrl) {
+        video.src = fileUrl;
+        video.classList.remove('hidden');
+      } else if (isAudio && fileUrl) {
+        audio.src = fileUrl;
+        audio.classList.remove('hidden');
       } else if (isTxt && fileUrl) {
         textWrap.classList.remove('hidden');
-        textWrap.textContent = 'Loading contents...';
+        textWrap.textContent = 'Loading cloud document contents...';
         try {
           const res = await fetch(fileUrl);
           if (res.ok) {
             textWrap.textContent = await res.text();
           } else {
-            textWrap.textContent = 'Could not preview text content.';
+            textWrap.textContent = 'Could not preview text content directly.';
           }
         } catch (e) {
           textWrap.textContent = `Error reading file: ${e.message}`;
@@ -1506,6 +2032,8 @@
     function closePreviewModal() {
       document.getElementById('previewModal').classList.add('hidden');
       document.getElementById('prevModalIframe').src = '';
+      document.getElementById('prevModalVideo').pause?.();
+      document.getElementById('prevModalAudio').pause?.();
       state.selectedPreviewFile = null;
     }
 
@@ -1529,12 +2057,18 @@
       if (!newName || !state.selectedActionFile) return;
 
       const file = state.selectedActionFile;
+      const oldName = file.fileName || file.name;
       file.fileName = newName;
       file.name = newName;
 
       closeRenameModal();
+      logAuditEvent('FILE_RENAME', `Renamed "${oldName}" to "${newName}"`);
       triggerToast('Renamed', `File renamed to ${newName}`);
       renderFilteredFiles();
+
+      if (state.selectedPreviewFile && state.selectedPreviewFile.id === file.id) {
+        document.getElementById('prevModalFileName').textContent = newName;
+      }
 
       if (dbClient) {
         await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id);
@@ -1600,8 +2134,11 @@
       file.subcategory = targetSubcategory;
 
       closeMoveModal();
+      logAuditEvent('FILE_MOVE', `Moved "${file.fileName}" to ${targetCategory}/${targetSubcategory}`);
       triggerToast('Moved', `Moved to ${targetCategory} / ${targetSubcategory}`);
+      renderCategoryNav();
       renderFilteredFiles();
+      updateDashboardStats();
 
       if (dbClient) {
         await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
@@ -1635,10 +2172,14 @@
 
     async function handleDeleteFile(fileId) {
       const file = state.files.find(f => f.id === fileId);
-      showConfirmModal('Delete File', 'Are you sure you want to remove this file permanently?', async () => {
+      showConfirmModal('Delete File', `Are you sure you want to permanently delete "${file?.fileName || 'this file'}"?`, async () => {
         state.files = state.files.filter(f => f.id !== fileId);
+        state.selectedFileIds.delete(fileId);
+        logAuditEvent('FILE_DELETE', `Deleted "${file?.fileName || fileId}"`);
         triggerToast('Removed', 'File deleted.', 'info');
+        renderCategoryNav();
         renderFilteredFiles();
+        updateDashboardStats();
         if (state.selectedPreviewFile && state.selectedPreviewFile.id === fileId) {
           closePreviewModal();
         }
@@ -1665,7 +2206,13 @@
       file.importance = nextLevel;
 
       triggerToast('Priority Updated', `Marked as ${nextLevel}`);
+      renderCategoryNav();
       renderFilteredFiles();
+      updateDashboardStats();
+
+      if (state.selectedPreviewFile && state.selectedPreviewFile.id === fileId) {
+        document.getElementById('prevModalPriority').textContent = nextLevel;
+      }
 
       if (dbClient) {
         await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId);
@@ -1682,10 +2229,37 @@
       } else {
         loginSec.classList.add('hidden');
         appSec.classList.remove('hidden');
+        updateSessionUnlockUI();
         renderCategoryNav();
         renderFilteredFiles();
+        updateDashboardStats();
       }
       lucide.createIcons();
+    }
+
+    function updateDashboardStats() {
+      const total = state.files.length;
+      const highPrio = state.files.filter(f => ['Critical', 'Important'].includes(f.importance)).length;
+      const totalBytes = state.files.reduce((acc, f) => acc + (Number(f.fileSize) || 0), 0);
+      const pdfCount = state.files.filter(f => f.fileType === 'PDF').length;
+      const imgCount = state.files.filter(f => f.fileType === 'Image').length;
+
+      document.getElementById('statTotalFiles').textContent = total;
+      document.getElementById('statHighPriority').textContent = highPrio;
+      document.getElementById('statTotalSize').textContent = formatBytes(totalBytes, true);
+      document.getElementById('statMediaCount').textContent = `${pdfCount} PDFs · ${imgCount} Images`;
+      document.getElementById('sidebarStorageBytes').textContent = formatBytes(totalBytes, true);
+
+      // Update Quick Access Folder Counts
+      const countCat = (catName) => state.files.filter(f => f.category?.toLowerCase() === catName.toLowerCase()).length;
+      const setQa = (id, count) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `${count} file${count === 1 ? '' : 's'}`;
+      };
+      setQa('qaCountProjects', countCat('Projects'));
+      setQa('qaCountEducation', countCat('Education'));
+      setQa('qaCountPersonal', countCat('Personal'));
+      setQa('qaCountCareer', countCat('Career'));
     }
 
     function renderCategoryNav() {
@@ -1694,17 +2268,23 @@
 
       Object.entries(CATEGORIES_CONFIG).forEach(([key, conf]) => {
         const count = state.files.filter(f => f.category === key).length;
+        const isActive = state.activeTab === key.toLowerCase();
         const btn = document.createElement('button');
         btn.setAttribute('data-tab', key.toLowerCase());
-        btn.className = `w-full flex items-center justify-between px-3.5 py-1.5 rounded-full font-medium transition-all text-white/80 hover:bg-white/15 cursor-pointer text-[11px]`;
+        btn.className = `w-full flex items-center justify-between px-3.5 py-2 rounded-xl font-medium transition-all cursor-pointer text-xs ${
+          isActive ? 'bg-white/25 text-white font-bold shadow-2xs' : 'text-white/80 hover:bg-white/15'
+        }`;
         btn.innerHTML = `
           <div class="flex items-center gap-2.5 truncate">
             <span>${conf.icon}</span>
             <span class="truncate">${key}</span>
           </div>
-          <span class="text-[10px] text-white/60 bg-white/10 px-2 py-0.5 rounded-full">${count}</span>
+          <span class="text-[10px] font-mono text-white/80 bg-black/20 px-2 py-0.5 rounded-full">${count}</span>
         `;
-        btn.addEventListener('click', () => switchTab(key.toLowerCase()));
+        btn.addEventListener('click', () => {
+          switchTab(key.toLowerCase());
+          closeMobileSidebar();
+        });
         container.appendChild(btn);
       });
 
@@ -1714,38 +2294,48 @@
       document.getElementById('sidebarImportantCount').textContent = importantCount;
     }
 
-    function formatBytes(bytes) {
-      if (!bytes || bytes === 0) return '20 MB';
+    function formatBytes(bytes, allowZero = false) {
+      if (!bytes || bytes === 0) return allowZero ? '0 KB' : '24 KB';
       const k = 1024;
       const sizes = ['B', 'KB', 'MB', 'GB'];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return (bytes / Math.pow(k, i)).toFixed(i === 3 ? 1 : 0) + ' ' + sizes[i];
+      return (bytes / Math.pow(k, i)).toFixed(i >= 2 ? 1 : 0) + ' ' + sizes[i];
     }
 
     function getFileIconBadge(file) {
       const name = (file.fileName || file.name || '').toLowerCase();
       if (name.endsWith('.pdf')) {
-        return `<div class="w-7 h-7 rounded-lg bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+        return `<div class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-500 flex items-center justify-center shrink-0">
           <i data-lucide="file-text" class="w-4 h-4"></i>
         </div>`;
       }
       if (name.endsWith('.xlss') || name.endsWith('.xlsx') || name.endsWith('.csv')) {
-        return `<div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+        return `<div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center shrink-0">
           <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
         </div>`;
       }
       if (name.match(/\.(jpg|jpeg|png|webp|gif|svg)$/i)) {
-        return `<div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center shrink-0">
+        return `<div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center shrink-0">
           <i data-lucide="image" class="w-4 h-4"></i>
         </div>`;
       }
-      return `<div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-        <i data-lucide="file-text" class="w-4 h-4"></i>
+      return `<div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+        <i data-lucide="file-code" class="w-4 h-4"></i>
       </div>`;
     }
 
+    function getPriorityBadgeHTML(importance) {
+      if (importance === 'Critical') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/60">⭐⭐⭐ Critical</span>`;
+      }
+      if (importance === 'Important') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/60">⭐⭐ Important</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">Normal</span>`;
+    }
+
     function getFilteredFiles() {
-      return state.files.filter(file => {
+      const filtered = state.files.filter(file => {
         if (state.activeTab === 'important' && !['Critical', 'Important'].includes(file.importance)) {
           return false;
         }
@@ -1763,9 +2353,10 @@
           const matchesCat = file.category?.toLowerCase().includes(q);
           const matchesSubcat = file.subcategory?.toLowerCase().includes(q);
           const matchesDesc = file.description?.toLowerCase().includes(q);
-          const matchesTags = file.tags?.some(t => t.toLowerCase().includes(q));
+          const matchesYear = String(file.year).toLowerCase().includes(q);
+          const matchesTags = file.tags?.some(t => t.toLowerCase().includes(q.replace(/^#/, '')));
 
-          if (!matchesName && !matchesCat && !matchesSubcat && !matchesDesc && !matchesTags) {
+          if (!matchesName && !matchesCat && !matchesSubcat && !matchesDesc && !matchesTags && !matchesYear) {
             return false;
           }
         }
@@ -1773,9 +2364,37 @@
         if (state.selectedTypeFilter !== 'All' && file.fileType !== state.selectedTypeFilter) return false;
         if (state.selectedPriorityFilter !== 'All' && file.importance !== state.selectedPriorityFilter) return false;
         if (state.selectedYearFilter !== 'All' && String(file.year) !== String(state.selectedYearFilter)) return false;
+        if (state.selectedSubcategoryFilter !== 'All' && file.subcategory !== state.selectedSubcategoryFilter) return false;
 
         return true;
       });
+
+      // Apply Multi-Criteria Sorting
+      const prioRank = { Critical: 3, Important: 2, Normal: 1 };
+      filtered.sort((a, b) => {
+        const nameA = (a.fileName || a.name || '').toLowerCase();
+        const nameB = (b.fileName || b.name || '').toLowerCase();
+        if (state.sortOrder === 'name_asc') return nameA.localeCompare(nameB);
+        if (state.sortOrder === 'name_desc') return nameB.localeCompare(nameA);
+        if (state.sortOrder === 'size_desc') return (Number(b.fileSize) || 0) - (Number(a.fileSize) || 0);
+        if (state.sortOrder === 'priority') return (prioRank[b.importance] || 1) - (prioRank[a.importance] || 1);
+        if (state.sortOrder === 'oldest') return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+        return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+      });
+
+      return filtered;
+    }
+
+    function updateBulkBarUI() {
+      const bar = document.getElementById('bulkActionBar');
+      const countEl = document.getElementById('bulkSelectedCount');
+      const count = state.selectedFileIds.size;
+      if (count > 0) {
+        bar.classList.remove('hidden');
+        countEl.textContent = `${count} selected`;
+      } else {
+        bar.classList.add('hidden');
+      }
     }
 
     function renderFilteredFiles() {
@@ -1784,11 +2403,17 @@
       const gridOutlet = document.getElementById('fileCardsGrid');
       const emptyState = document.getElementById('emptyFilesState');
       const countBadge = document.getElementById('filesCountBadge');
+      const resetBtn = document.getElementById('resetAllFiltersBtn');
+
+      const hasFilters = state.searchQuery || state.selectedTypeFilter !== 'All' || state.selectedPriorityFilter !== 'All' || state.selectedYearFilter !== 'All' || state.selectedSubcategoryFilter !== 'All';
+      if (hasFilters) resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
 
       countBadge.textContent = `${filtered.length} file${filtered.length === 1 ? '' : 's'}`;
 
       tableBody.innerHTML = '';
       gridOutlet.innerHTML = '';
+      updateBulkBarUI();
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
@@ -1799,41 +2424,69 @@
       filtered.forEach((file) => {
         const fName = file.fileName || file.name;
         const iconBadge = getFileIconBadge(file);
+        const isChecked = state.selectedFileIds.has(file.id);
+        const tagsHtml = (file.tags || []).slice(0, 3).map(t => `<span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">#${t}</span>`).join(' ');
 
         // TABLE ROW
         const tr = document.createElement('tr');
-        tr.className = 'group hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer relative';
+        tr.className = `group hover:bg-blue-50/40 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer relative ${isChecked ? 'bg-blue-50/70 dark:bg-blue-950/30' : ''}`;
 
         tr.innerHTML = `
-          <td class="py-3.5 px-4 sm:px-6">
-            <div class="flex items-center gap-3">
+          <td class="py-3 pl-3 sm:pl-4 pr-1 sm:pr-2 w-8 sm:w-9" onclick="event.stopPropagation()">
+            <input type="checkbox" class="row-select-chk w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" ${isChecked ? 'checked' : ''} />
+          </td>
+
+          <td class="py-3 px-2.5 sm:px-3">
+            <div class="flex items-center gap-2.5 sm:gap-3">
               ${iconBadge}
-              <span class="font-medium text-xs sm:text-sm text-slate-800 dark:text-zinc-100 truncate max-w-[220px] sm:max-w-xs" title="${fName}">
-                ${fName}
-              </span>
+              <div class="min-w-0">
+                <div class="font-semibold text-xs sm:text-sm text-slate-800 dark:text-zinc-100 truncate max-w-[155px] xs:max-w-[200px] sm:max-w-xs group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title="${fName}">
+                  ${fName}
+                </div>
+                <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                  <span class="sm:hidden text-[10px] font-semibold text-blue-600 dark:text-blue-400">${file.category || 'General'}</span>
+                  <span class="sm:hidden text-[10px] text-slate-300">•</span>
+                  <span class="sm:hidden text-[10px] text-slate-400 font-mono">${formatBytes(file.fileSize)}</span>
+                  <span class="hidden sm:inline text-[10px] text-slate-400 font-mono">${file.year || '2026'}</span>
+                  ${tagsHtml}
+                </div>
+              </div>
             </div>
           </td>
 
-          <td class="py-3.5 px-4">
+          <td class="hidden sm:table-cell py-3.5 px-4">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400">
               ${file.category || 'General'}
             </span>
+            <div class="text-[10px] text-slate-400 mt-0.5 truncate max-w-[140px]">${file.subcategory || 'General'}</div>
           </td>
 
-          <td class="py-3.5 px-4 text-slate-500 dark:text-zinc-400 text-xs whitespace-nowrap">
-            ${file.modifiedDate || 'Recently'}
+          <td class="hidden md:table-cell py-3.5 px-4 whitespace-nowrap">
+            ${getPriorityBadgeHTML(file.importance)}
           </td>
 
-          <td class="py-3.5 px-4 text-slate-500 dark:text-zinc-400 text-xs whitespace-nowrap">
+          <td class="hidden lg:table-cell py-3.5 px-4 text-slate-500 dark:text-zinc-400 text-xs whitespace-nowrap font-mono">
+            ${file.modifiedDate || 'Recent'}
+          </td>
+
+          <td class="hidden sm:table-cell py-3.5 px-4 text-slate-500 dark:text-zinc-400 text-xs whitespace-nowrap font-mono">
             ${formatBytes(file.fileSize)}
           </td>
 
-          <td class="py-3.5 px-4 text-right">
-            <div class="relative flex items-center justify-end gap-1.5 text-slate-400">
+          <td class="py-3 px-2.5 sm:px-4 text-right">
+            <div class="relative flex items-center justify-end gap-0.5 sm:gap-1 text-slate-400">
               
+              <!-- Copy Link Quick Action (NEW) -->
+              <button
+                class="tbl-copylink-btn hidden xs:inline-flex p-1.5 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                title="Copy Cloud Link"
+              >
+                <i data-lucide="link" class="w-4 h-4"></i>
+              </button>
+
               <!-- Download Button (Protected with Passcode Checkpoint) -->
               <button
-                class="tbl-download-btn p-1.5 hover:text-blue-600 dark:hover:text-blue-400 rounded-full hover:bg-blue-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                class="tbl-download-btn p-1.5 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="Download with Passcode"
               >
                 <i data-lucide="download" class="w-4 h-4 text-slate-500 dark:text-zinc-400"></i>
@@ -1842,7 +2495,7 @@
               <!-- 3-Dot More Actions Dropdown Trigger -->
               <div class="relative action-menu-wrapper">
                 <button
-                  class="tbl-menu-btn p-1.5 hover:text-slate-800 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                  class="tbl-menu-btn p-1.5 hover:text-slate-800 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                   title="More actions"
                 >
                   <i data-lucide="more-horizontal" class="w-4 h-4"></i>
@@ -1861,11 +2514,11 @@
                     </button>
                     <button class="tbl-act-move w-full flex items-center gap-2.5 px-3.5 py-2 text-slate-700 dark:text-zinc-200 hover:bg-emerald-50 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer font-medium">
                       <i data-lucide="folder-input" class="w-3.5 h-3.5 text-emerald-500"></i>
-                      <span>Move</span>
+                      <span>Move Folder</span>
                     </button>
                     <button class="tbl-act-star w-full flex items-center gap-2.5 px-3.5 py-2 text-slate-700 dark:text-zinc-200 hover:bg-amber-50 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer font-medium">
                       <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
-                      <span>${file.importance === 'Critical' ? 'Critical ⭐' : file.importance === 'Important' ? 'Important ⭐' : 'Set Priority'}</span>
+                      <span>Cycle Priority</span>
                     </button>
                   </div>
                   <div class="py-1">
@@ -1881,15 +2534,29 @@
           </td>
         `;
 
+        // Checkbox listener
+        tr.querySelector('.row-select-chk').addEventListener('change', (e) => {
+          if (e.target.checked) state.selectedFileIds.add(file.id);
+          else state.selectedFileIds.delete(file.id);
+          renderFilteredFiles();
+        });
+
         // Row click -> opens preview via passcode
         tr.addEventListener('click', (e) => {
-          if (e.target.closest('.tbl-download-btn') || e.target.closest('.action-menu-wrapper')) return;
+          if (e.target.closest('.tbl-download-btn') || e.target.closest('.tbl-copylink-btn') || e.target.closest('.action-menu-wrapper')) return;
           promptSecurityGate(file, 'preview');
         });
 
+        // Copy Link Button
+        tr.querySelector('.tbl-copylink-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const url = file.storageUrl || window.location.href;
+          navigator.clipboard.writeText(url);
+          triggerToast('Link Copied', 'Cloud URL copied to clipboard.');
+        });
+
         // Direct Download Button click -> passcode checkpoint
-        const dlBtn = tr.querySelector('.tbl-download-btn');
-        dlBtn.addEventListener('click', (e) => {
+        tr.querySelector('.tbl-download-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           promptSecurityGate(file, 'download');
         });
@@ -1906,7 +2573,6 @@
           dropdown.classList.toggle('hidden');
         });
 
-        // Dropdown internal actions
         tr.querySelector('.tbl-act-preview').addEventListener('click', (e) => {
           e.stopPropagation();
           dropdown.classList.add('hidden');
@@ -1941,14 +2607,17 @@
 
         // GRID CARD
         const card = document.createElement('div');
-        card.className = 'p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between';
+        card.className = 'p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all cursor-pointer flex flex-col justify-between';
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between mb-3">
               ${iconBadge}
-              <button class="card-star-btn text-amber-500 cursor-pointer" title="Toggle priority">
-                <i data-lucide="star" class="w-4 h-4 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
-              </button>
+              <div class="flex items-center gap-1.5">
+                ${getPriorityBadgeHTML(file.importance)}
+                <button class="card-star-btn text-amber-500 cursor-pointer p-1" title="Toggle priority">
+                  <i data-lucide="star" class="w-4 h-4 ${file.importance !== 'Normal' ? 'fill-amber-400' : ''}"></i>
+                </button>
+              </div>
             </div>
             <div class="font-bold text-sm text-slate-800 dark:text-white truncate" title="${fName}">
               ${fName}
@@ -1956,14 +2625,15 @@
             <p class="text-xs text-slate-400 mt-1 line-clamp-1">
               ${file.category} · ${file.subcategory}
             </p>
+            <div class="flex flex-wrap gap-1 mt-2">${tagsHtml}</div>
           </div>
           <div class="pt-3 mt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs text-slate-400">
-            <span>${formatBytes(file.fileSize)}</span>
-            <div class="flex items-center gap-1.5">
-              <button class="card-prev-btn p-1.5 hover:text-blue-600 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Preview with Passcode">
+            <span class="font-mono">${formatBytes(file.fileSize)}</span>
+            <div class="flex items-center gap-1">
+              <button class="card-prev-btn p-1.5 hover:text-blue-600 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Preview with Passcode">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
               </button>
-              <button class="card-down-btn p-1.5 hover:text-blue-600 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Download with Passcode">
+              <button class="card-down-btn p-1.5 hover:text-blue-600 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer" title="Download with Passcode">
                 <i data-lucide="download" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
               </button>
             </div>
@@ -1987,34 +2657,52 @@
         gridOutlet.appendChild(card);
       });
 
-      // Close dropdowns when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.action-menu-wrapper')) {
-          document.querySelectorAll('.tbl-action-dropdown').forEach(d => d.classList.add('hidden'));
-        }
-      });
-
       lucide.createIcons();
     }
 
     function switchTab(tabKey) {
       state.activeTab = tabKey;
+      state.selectedSubcategoryFilter = 'All';
       
       const heading = document.getElementById('mainSectionHeading');
-      if (tabKey === 'dashboard') heading.textContent = 'Welcome back, Pulak 👋';
-      else if (tabKey === 'files') heading.textContent = 'All Indexed Documents';
-      else if (tabKey === 'important') heading.textContent = '⭐ Important Documents';
-      else if (tabKey === 'recent') heading.textContent = 'Recently Modified Documents';
-      else heading.textContent = tabKey.charAt(0).toUpperCase() + tabKey.slice(1);
+      const bread = document.getElementById('breadcrumbCurrent');
+      if (tabKey === 'dashboard') {
+        heading.textContent = 'Welcome back, Pulak 👋';
+        bread.textContent = 'Dashboard Overview';
+      } else if (tabKey === 'files') {
+        heading.textContent = 'All Indexed Documents';
+        bread.textContent = 'All Files';
+      } else if (tabKey === 'important') {
+        heading.textContent = '⭐ Important & Critical Vault';
+        bread.textContent = 'Priority Vault';
+      } else if (tabKey === 'recent') {
+        heading.textContent = 'Recently Modified Documents';
+        bread.textContent = 'Recent Activity';
+      } else {
+        const cap = tabKey.charAt(0).toUpperCase() + tabKey.slice(1);
+        const folderCode = CATEGORIES_CONFIG[cap]?.folderName || cap;
+        heading.textContent = `${CATEGORIES_CONFIG[cap]?.icon || '📁'} ${cap} Directory`;
+        bread.textContent = `${folderCode} / ${cap}`;
+      }
 
       document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         if (btn.getAttribute('data-tab') === tabKey) {
-          btn.classList.add('bg-white/20');
+          btn.classList.add('bg-white/20', 'shadow-xs');
         } else {
-          btn.classList.remove('bg-white/20');
+          btn.classList.remove('bg-white/20', 'shadow-xs');
         }
       });
 
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-mob-tab') === tabKey) {
+          btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-blue-600 dark:text-blue-400 font-bold text-[10px] gap-0.5 cursor-pointer';
+        } else {
+          btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer';
+        }
+      });
+
+      renderCategoryNav();
+      populateYearAndSubcategoryFilters();
       renderFilteredFiles();
     }
 
@@ -2024,9 +2712,9 @@
       ['All', 'Document', 'Spreadsheet', 'PDF', 'Image'].forEach(t => {
         const b = document.createElement('button');
         b.textContent = t;
-        b.className = `px-3 py-1 rounded-full text-xs transition-colors cursor-pointer ${
+        b.className = `px-3 py-1 rounded-xl text-xs transition-colors cursor-pointer ${
           state.selectedTypeFilter === t
-            ? 'bg-blue-600 text-white font-semibold'
+            ? 'bg-blue-600 text-white font-bold shadow-2xs'
             : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200'
         }`;
         b.addEventListener('click', () => {
@@ -2042,9 +2730,9 @@
       ['All', 'Critical', 'Important'].forEach(p => {
         const b = document.createElement('button');
         b.textContent = p;
-        b.className = `px-3 py-1 rounded-full text-xs transition-colors cursor-pointer ${
+        b.className = `px-3 py-1 rounded-xl text-xs transition-colors cursor-pointer ${
           state.selectedPriorityFilter === p
-            ? 'bg-amber-500 text-white font-semibold'
+            ? 'bg-amber-500 text-white font-bold shadow-2xs'
             : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-slate-200'
         }`;
         b.addEventListener('click', () => {
@@ -2056,22 +2744,34 @@
       });
     }
 
-    function populateYearFilter() {
-      const sel = document.getElementById('yearFilterDropdown');
-      sel.innerHTML = '<option value="All">Year: All</option>';
+    function populateYearAndSubcategoryFilters() {
+      const yrSel = document.getElementById('yearFilterDropdown');
+      yrSel.innerHTML = '<option value="All">Year: All</option>';
       const years = Array.from(new Set(state.files.map(f => f.year).filter(Boolean))).sort().reverse();
       years.forEach(yr => {
         const opt = document.createElement('option');
         opt.value = yr;
         opt.textContent = `Year: ${yr}`;
-        sel.appendChild(opt);
+        if (String(state.selectedYearFilter) === String(yr)) opt.selected = true;
+        yrSel.appendChild(opt);
+      });
+
+      const subSel = document.getElementById('subcategoryFilterDropdown');
+      subSel.innerHTML = '<option value="All">Subcategory: All</option>';
+      const subs = Array.from(new Set(state.files.map(f => f.subcategory).filter(Boolean))).sort();
+      subs.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = `Sub: ${s}`;
+        if (state.selectedSubcategoryFilter === s) opt.selected = true;
+        subSel.appendChild(opt);
       });
     }
 
     let selectedFilesQueue = [];
 
-    function openUploadModal() {
-      selectedFilesQueue = [];
+    function openUploadModal(preQueuedFiles = []) {
+      selectedFilesQueue = Array.isArray(preQueuedFiles) ? [...preQueuedFiles] : [];
       updateSelectedFilesListUI();
 
       const catSelect = document.getElementById('modalCategorySelect');
@@ -2091,7 +2791,7 @@
     function closeUploadModal() {
       document.getElementById('uploadModal').classList.add('hidden');
       document.getElementById('uploadDocumentForm').reset();
-      document.getElementById('modalFileNamePrompt').textContent = 'Choose files or drag here';
+      document.getElementById('modalFileNamePrompt').textContent = 'Choose files or drag & drop here';
       document.getElementById('modalUploadProgressContainer').classList.add('hidden');
       selectedFilesQueue = [];
       updateSelectedFilesListUI();
@@ -2106,11 +2806,12 @@
       if (selectedFilesQueue.length === 0) {
         container.classList.add('hidden');
         singleInputWrap.classList.remove('hidden');
+        document.getElementById('modalSubmitText').textContent = 'Upload & Save';
         return;
       }
 
       container.classList.remove('hidden');
-      countBadge.textContent = `${selectedFilesQueue.length} file${selectedFilesQueue.length > 1 ? 's' : ''} selected`;
+      countBadge.textContent = `${selectedFilesQueue.length} file${selectedFilesQueue.length > 1 ? 's' : ''} queued`;
 
       if (selectedFilesQueue.length > 1) {
         singleInputWrap.classList.add('hidden');
@@ -2127,8 +2828,8 @@
         row.className = 'flex items-center justify-between py-1.5 px-2';
         const sizeKb = (file.size / 1024).toFixed(1);
         row.innerHTML = `
-          <span class="truncate pr-2">${file.name} (${sizeKb} KB)</span>
-          <button type="button" class="text-rose-500 hover:text-rose-700 font-bold cursor-pointer" data-index="${index}">×</button>
+          <span class="truncate pr-2 font-medium">${file.name} <span class="text-slate-400 font-mono">(${sizeKb} KB)</span></span>
+          <button type="button" class="text-rose-500 hover:text-rose-700 font-bold cursor-pointer px-1" data-index="${index}">×</button>
         `;
         row.querySelector('button').addEventListener('click', () => {
           selectedFilesQueue.splice(index, 1);
@@ -2161,6 +2862,104 @@
       document.getElementById('modalPathPreview').textContent = `Path: MY INFORMATION / ${folderName} / ${sub}`;
     }
 
+    // Export Backup Catalog Function (JSON)
+    function exportCatalogBackup(onlySelected = false) {
+      const list = onlySelected
+        ? state.files.filter(f => state.selectedFileIds.has(f.id))
+        : state.files;
+
+      const payload = {
+        hubOwner: 'Pulak Chakma',
+        exportedAt: new Date().toISOString(),
+        totalRecords: list.length,
+        records: list
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Pulak_Chakma_Hub_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      logAuditEvent('BACKUP_EXPORT', `Exported ${list.length} metadata records to JSON`);
+      triggerToast('Backup Exported', `Saved ${list.length} records to JSON.`);
+    }
+
+    // Mobile Sidebar Helpers
+    function openMobileSidebar() {
+      document.getElementById('appSidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobileSidebarBackdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('appSidebar').classList.add('-translate-x-full');
+      document.getElementById('mobileSidebarBackdrop').classList.add('hidden');
+    }
+
+    // Command Palette (Ctrl+K) Engine
+    function openCommandPalette() {
+      const modal = document.getElementById('commandPaletteModal');
+      const input = document.getElementById('cmdPaletteInput');
+      modal.classList.remove('hidden');
+      input.value = '';
+      renderCommandPaletteResults('');
+      input.focus();
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('commandPaletteModal').classList.add('hidden');
+    }
+
+    function renderCommandPaletteResults(query) {
+      const container = document.getElementById('cmdPaletteResults');
+      container.innerHTML = '';
+      const q = query.toLowerCase().trim();
+
+      const quickActions = [
+        { label: 'Upload New File to Cloud', icon: 'upload-cloud', run: () => openUploadModal() },
+        { label: 'Create Cloud Note / Snippet', icon: 'file-plus-2', run: () => document.getElementById('openQuickNoteModalBtn').click() },
+        { label: 'Sync Database Now', icon: 'refresh-cw', run: () => loadFilesFromDatabase() },
+        { label: 'Export Full JSON Catalog Backup', icon: 'download-cloud', run: () => exportCatalogBackup(false) },
+        { label: 'Toggle Dark / Light Mode', icon: 'moon', run: () => toggleTheme() },
+        { label: 'View Security Audit Log', icon: 'shield-alert', run: () => document.getElementById('openAuditLogBtn').click() }
+      ];
+
+      quickActions
+        .filter(a => !q || a.label.toLowerCase().includes(q))
+        .forEach(act => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 font-semibold cursor-pointer transition-colors';
+          btn.innerHTML = `
+            <span class="flex items-center gap-2.5"><i data-lucide="${act.icon}" class="w-4 h-4 text-blue-600"></i> ${act.label}</span>
+            <span class="text-[10px] font-mono text-slate-400">Action</span>
+          `;
+          btn.addEventListener('click', () => {
+            closeCommandPalette();
+            act.run();
+          });
+          container.appendChild(btn);
+        });
+
+      const matchingFiles = state.files
+        .filter(f => !q || (f.fileName || f.name || '').toLowerCase().includes(q) || (f.category || '').toLowerCase().includes(q))
+        .slice(0, 6);
+
+      matchingFiles.forEach(file => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 cursor-pointer transition-colors';
+        btn.innerHTML = `
+          <span class="flex items-center gap-2.5 truncate"><i data-lucide="file-text" class="w-4 h-4 text-slate-400 shrink-0"></i> <span class="truncate">${file.fileName || file.name}</span></span>
+          <span class="text-[10px] font-mono text-blue-600 dark:text-blue-400 shrink-0">${file.category}</span>
+        `;
+        btn.addEventListener('click', () => {
+          closeCommandPalette();
+          promptSecurityGate(file, 'preview');
+        });
+        container.appendChild(btn);
+      });
+
+      lucide.createIcons();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
       renderAppStructure();
@@ -2175,6 +2974,12 @@
       document.getElementById('loginThemeToggle').addEventListener('click', toggleTheme);
       document.getElementById('appThemeToggle').addEventListener('click', toggleTheme);
 
+      // Login Password Visibility Toggle
+      document.getElementById('toggleLoginPassVis').addEventListener('click', () => {
+        const inp = document.getElementById('inputLoginPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
       // Auth form
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2186,6 +2991,33 @@
       document.getElementById('logoutBtn').addEventListener('click', handleLogout);
       document.getElementById('userAvatarBtn').addEventListener('click', handleLogout);
 
+      // Mobile Navigation Drawer
+      document.getElementById('mobileMenuToggleBtn').addEventListener('click', openMobileSidebar);
+      document.getElementById('closeMobileNavBtn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('mobileSidebarBackdrop').addEventListener('click', closeMobileSidebar);
+
+      // Mobile Bottom Navigation Bar Listeners
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-mob-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+      document.getElementById('mobileBottomUploadBtn').addEventListener('click', () => openUploadModal());
+      document.getElementById('mobileBottomMenuBtn').addEventListener('click', openMobileSidebar);
+
+      // Session Lock Badge Click
+      document.getElementById('sessionUnlockBadgeBtn').addEventListener('click', () => {
+        if (Date.now() < state.securityUnlockedUntil) {
+          state.securityUnlockedUntil = 0;
+          sessionStorage.removeItem('pims_sec_unlocked_until');
+          updateSessionUnlockUI();
+          triggerToast('Vault Locked', 'Passcode checkpoint re-armed immediately.', 'info');
+        } else {
+          triggerToast('Passcode Shield Active', 'Unlock any file and check "Keep unlocked for 15m" to enable session pass.', 'info');
+        }
+      });
+
       // Quick Access Cards interaction
       document.querySelectorAll('.quick-folder-card').forEach(card => {
         card.addEventListener('click', () => {
@@ -2194,26 +3026,42 @@
         });
       });
 
+      document.getElementById('quickAccessArrowBtn').addEventListener('click', () => switchTab('files'));
+      document.getElementById('breadcrumbRootBtn').addEventListener('click', () => switchTab('dashboard'));
+      document.getElementById('brandHeaderBtn').addEventListener('click', () => switchTab('dashboard'));
+
       // Navigation links
       document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           switchTab(btn.getAttribute('data-tab'));
+          closeMobileSidebar();
         });
+      });
+
+      // Analytics Ribbon Toggle
+      document.getElementById('quickInfoBtn').addEventListener('click', () => {
+        document.getElementById('analyticsRibbonSection').classList.toggle('hidden');
+      });
+
+      // Sort Order Select
+      document.getElementById('sortOrderSelect').addEventListener('change', (e) => {
+        state.sortOrder = e.target.value;
+        renderFilteredFiles();
       });
 
       // View switcher
       document.getElementById('viewGridBtn').addEventListener('click', () => {
         document.getElementById('fileCardsGrid').classList.remove('hidden');
         document.getElementById('fileTableWrapper').classList.add('hidden');
-        document.getElementById('viewGridBtn').classList.add('bg-slate-100', 'dark:bg-zinc-800');
-        document.getElementById('viewTableBtn').classList.remove('bg-slate-100', 'dark:bg-zinc-800');
+        document.getElementById('viewGridBtn').className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
+        document.getElementById('viewTableBtn').className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
       });
 
       document.getElementById('viewTableBtn').addEventListener('click', () => {
         document.getElementById('fileCardsGrid').classList.add('hidden');
         document.getElementById('fileTableWrapper').classList.remove('hidden');
-        document.getElementById('viewTableBtn').classList.add('bg-slate-100', 'dark:bg-zinc-800');
-        document.getElementById('viewGridBtn').classList.remove('bg-slate-100', 'dark:bg-zinc-800');
+        document.getElementById('viewTableBtn').className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
+        document.getElementById('viewGridBtn').className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
       });
 
       // Search input handler
@@ -2222,11 +3070,8 @@
 
       searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
-        if (state.searchQuery) {
-          clearSearchBtn.classList.remove('hidden');
-        } else {
-          clearSearchBtn.classList.add('hidden');
-        }
+        if (state.searchQuery) clearSearchBtn.classList.remove('hidden');
+        else clearSearchBtn.classList.add('hidden');
         renderFilteredFiles();
       });
 
@@ -2237,16 +3082,83 @@
         renderFilteredFiles();
       });
 
-      // Year dropdown
+      // Year & Subcategory dropdowns
       document.getElementById('yearFilterDropdown').addEventListener('change', (e) => {
         state.selectedYearFilter = e.target.value;
         renderFilteredFiles();
       });
 
+      document.getElementById('subcategoryFilterDropdown').addEventListener('change', (e) => {
+        state.selectedSubcategoryFilter = e.target.value;
+        renderFilteredFiles();
+      });
+
+      document.getElementById('resetAllFiltersBtn').addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        state.selectedTypeFilter = 'All';
+        state.selectedPriorityFilter = 'All';
+        state.selectedYearFilter = 'All';
+        state.selectedSubcategoryFilter = 'All';
+        setupFilterPills();
+        populateYearAndSubcategoryFilters();
+        renderFilteredFiles();
+      });
+
+      // Select All & Bulk Operations
+      document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
+        const visible = getFilteredFiles();
+        if (e.target.checked) {
+          visible.forEach(f => state.selectedFileIds.add(f.id));
+        } else {
+          state.selectedFileIds.clear();
+        }
+        renderFilteredFiles();
+      });
+
+      document.getElementById('bulkClearSelectionBtn').addEventListener('click', () => {
+        state.selectedFileIds.clear();
+        document.getElementById('selectAllCheckbox').checked = false;
+        renderFilteredFiles();
+      });
+
+      document.getElementById('bulkExportBtn').addEventListener('click', () => exportCatalogBackup(true));
+
+      document.getElementById('bulkPriorityBtn').addEventListener('click', async () => {
+        for (const id of state.selectedFileIds) {
+          await handleToggleImportance(id);
+        }
+      });
+
+      document.getElementById('bulkDeleteBtn').addEventListener('click', () => {
+        const count = state.selectedFileIds.size;
+        if (!count) return;
+        showConfirmModal('Batch Delete Files', `Are you sure you want to delete ${count} selected document(s)?`, async () => {
+          const ids = Array.from(state.selectedFileIds);
+          state.files = state.files.filter(f => !state.selectedFileIds.has(f.id));
+          state.selectedFileIds.clear();
+          document.getElementById('selectAllCheckbox').checked = false;
+          renderCategoryNav();
+          renderFilteredFiles();
+          updateDashboardStats();
+          triggerToast('Batch Deleted', `Removed ${count} files.`, 'info');
+
+          if (dbClient) {
+            await dbClient.from(SECURE_CONFIG.TABLE_NAME).delete().in('id', ids);
+          }
+        });
+      });
+
       // Upload Modal controls
-      document.getElementById('openUploadModalBtn').addEventListener('click', openUploadModal);
+      document.getElementById('openUploadModalBtn').addEventListener('click', () => openUploadModal());
+      document.getElementById('emptyStateUploadBtn').addEventListener('click', () => openUploadModal());
       document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
       document.getElementById('modalCancelBtn').addEventListener('click', closeUploadModal);
+      document.getElementById('modalClearFilesBtn').addEventListener('click', () => {
+        selectedFilesQueue = [];
+        updateSelectedFilesListUI();
+      });
 
       document.getElementById('modalCategorySelect').addEventListener('change', updateModalSubcategories);
       document.getElementById('modalSubcategorySelect').addEventListener('change', updateModalPathPreview);
@@ -2259,8 +3171,39 @@
         }
       });
 
-      // Database sync button
+      // Global Drag-and-Drop Anywhere Support
+      let dragDepth = 0;
+      window.addEventListener('dragenter', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+        dragDepth++;
+        document.getElementById('globalDropzoneOverlay').classList.remove('hidden');
+      });
+      window.addEventListener('dragleave', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+        dragDepth--;
+        if (dragDepth <= 0) {
+          dragDepth = 0;
+          document.getElementById('globalDropzoneOverlay').classList.add('hidden');
+        }
+      });
+      window.addEventListener('dragover', (e) => e.preventDefault());
+      window.addEventListener('drop', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+        dragDepth = 0;
+        document.getElementById('globalDropzoneOverlay').classList.add('hidden');
+        const droppedFiles = Array.from(e.dataTransfer?.files || []);
+        if (droppedFiles.length > 0) {
+          openUploadModal(droppedFiles);
+        }
+      });
+
+      // Database sync & backup buttons
       document.getElementById('qaSyncDriveBtn').addEventListener('click', loadFilesFromDatabase);
+      document.getElementById('driveFolderIconBtn').addEventListener('click', loadFilesFromDatabase);
+      document.getElementById('exportMetadataBtn').addEventListener('click', () => exportCatalogBackup(false));
 
       // Upload submit handler
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
@@ -2272,6 +3215,7 @@
         const importance = document.getElementById('modalPrioritySelect').value;
         const tagsInput = document.getElementById('modalInputTags').value;
         const description = document.getElementById('modalInputDescription').value.trim();
+        const customSingleName = document.getElementById('modalInputFileName').value.trim();
 
         const submitBtn = document.getElementById('modalSubmitBtn');
         const progressWrap = document.getElementById('modalUploadProgressContainer');
@@ -2294,16 +3238,13 @@
 
         for (let i = 0; i < total; i++) {
           const currentFile = filesToUpload[i];
-          const fileName = currentFile.name;
+          const fileName = (total === 1 && customSingleName) ? customSingleName : currentFile.name;
           const pct = Math.round(((i + 1) / total) * 100);
           progressBar.style.width = `${pct}%`;
           progressPercent.textContent = `${pct}%`;
           progressStatus.textContent = `Uploading ${i + 1} of ${total}: ${fileName}`;
 
-          const fileType = fileName.endsWith('.pdf') ? 'PDF' :
-                           fileName.match(/\.(png|jpe?g|webp|gif|svg)$/i) ? 'Image' :
-                           fileName.match(/\.(xlsx|xlss|csv)$/i) ? 'Spreadsheet' : 'Document';
-
+          const fileType = detectFileType(fileName);
           let publicUrl = '';
           const recordId = `DOC-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -2346,18 +3287,153 @@
             importance,
             storageUrl: publicUrl,
             fileSize: currentFile.size || 0,
-            modifiedDate: 'Just now'
+            createdAt: new Date().toISOString(),
+            modifiedDate: new Date().toISOString().slice(0, 10)
           });
+          logAuditEvent('FILE_UPLOAD', `Uploaded "${fileName}" to ${category}/${subcategory}`);
         }
 
         submitBtn.disabled = false;
         closeUploadModal();
         triggerToast('Upload Complete', `Uploaded ${total} file(s) to Hub.`);
+        renderCategoryNav();
+        populateYearAndSubcategoryFilters();
         renderFilteredFiles();
+        updateDashboardStats();
       });
 
-      // Preview Modal controls
+      // Cloud Quick Note Modal Handlers
+      const openQuickNote = () => {
+        const sel = document.getElementById('noteCategorySelect');
+        sel.innerHTML = '';
+        Object.keys(CATEGORIES_CONFIG).forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          sel.appendChild(opt);
+        });
+        document.getElementById('quickNoteModal').classList.remove('hidden');
+      };
+      document.getElementById('openQuickNoteModalBtn').addEventListener('click', openQuickNote);
+      document.getElementById('emptyStateNoteBtn').addEventListener('click', openQuickNote);
+      document.getElementById('closeQuickNoteModalBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
+      document.getElementById('cancelQuickNoteBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
+
+      document.getElementById('quickNoteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let title = document.getElementById('noteTitleInput').value.trim();
+        if (!/\.(md|txt|json|js|html)$/i.test(title)) title += '.md';
+        const category = document.getElementById('noteCategorySelect').value;
+        const subcategory = CATEGORIES_CONFIG[category]?.subcategories?.[0] || 'Notes';
+        const content = document.getElementById('noteContentInput').value;
+        const importance = document.getElementById('notePrioritySelect').value;
+        const tags = document.getElementById('noteTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+
+        const blob = new Blob([content], { type: 'text/markdown' });
+        const fileObj = new File([blob], title, { type: 'text/markdown' });
+        const recordId = `NOTE-${Date.now()}`;
+        let publicUrl = '';
+
+        if (dbClient) {
+          try {
+            const storagePath = `${category}/${subcategory}/${Date.now()}_${title}`;
+            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { upsert: true });
+            const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+            publicUrl = urlData?.publicUrl || '';
+            await dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([{
+              id: recordId,
+              file_name: title,
+              category,
+              subcategory,
+              file_type: 'Document',
+              year: '2026',
+              importance,
+              tags,
+              description: content.slice(0, 140),
+              storage_path: storagePath,
+              storage_url: publicUrl,
+              file_size: blob.size
+            }]);
+          } catch (err) {
+            console.error(err);
+          }
+        }
+
+        state.files.unshift({
+          id: recordId,
+          fileName: title,
+          name: title,
+          category,
+          subcategory,
+          fileType: 'Document',
+          year: '2026',
+          importance,
+          tags,
+          description: content.slice(0, 140),
+          inlineContent: content,
+          storageUrl: publicUrl,
+          fileSize: blob.size,
+          createdAt: new Date().toISOString(),
+          modifiedDate: new Date().toISOString().slice(0, 10)
+        });
+
+        logAuditEvent('NOTE_CREATED', `Created cloud note "${title}"`);
+        document.getElementById('quickNoteModal').classList.add('hidden');
+        document.getElementById('quickNoteForm').reset();
+        renderCategoryNav();
+        renderFilteredFiles();
+        updateDashboardStats();
+        triggerToast('Cloud Note Saved', `"${title}" created and indexed.`);
+      });
+
+      // Preview Modal controls + Metadata Editing
       document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
+      document.getElementById('prevModalCopyLinkBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile) {
+          navigator.clipboard.writeText(state.selectedPreviewFile.storageUrl || window.location.href);
+          triggerToast('Copied', 'Storage URL copied to clipboard.');
+        }
+      });
+      document.getElementById('prevModalOpenNewTabBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile?.storageUrl) {
+          window.open(state.selectedPreviewFile.storageUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      document.getElementById('prevModalEditMetaToggleBtn').addEventListener('click', () => {
+        const f = state.selectedPreviewFile;
+        if (!f) return;
+        document.getElementById('prevEditTagsInput').value = (f.tags || []).join(', ');
+        document.getElementById('prevEditYearInput').value = f.year || '2026';
+        document.getElementById('prevEditDescInput').value = f.description || '';
+        document.getElementById('prevModalMetaEditor').classList.toggle('hidden');
+      });
+
+      document.getElementById('cancelMetaEditBtn').addEventListener('click', () => {
+        document.getElementById('prevModalMetaEditor').classList.add('hidden');
+      });
+
+      document.getElementById('saveMetaEditBtn').addEventListener('click', async () => {
+        const f = state.selectedPreviewFile;
+        if (!f) return;
+        f.tags = document.getElementById('prevEditTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+        f.year = document.getElementById('prevEditYearInput').value.trim() || '2026';
+        f.description = document.getElementById('prevEditDescInput').value.trim();
+
+        document.getElementById('prevModalMetaEditor').classList.add('hidden');
+        openPreviewModal(f);
+        renderFilteredFiles();
+        triggerToast('Metadata Saved', 'Updated tags and description.');
+
+        if (dbClient) {
+          await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
+            tags: f.tags,
+            year: f.year,
+            description: f.description
+          }).eq('id', f.id);
+        }
+      });
+
       document.getElementById('prevModalRenameBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) openRenameModal(state.selectedPreviewFile);
       });
@@ -2388,6 +3464,67 @@
       document.getElementById('moveModalCategorySelect').addEventListener('change', updateMoveSubcategories);
       document.getElementById('moveModalSubcategorySelect').addEventListener('change', updateMovePathPreview);
       document.getElementById('moveFileForm').addEventListener('submit', submitMove);
+
+      // Command Palette Listeners
+      document.getElementById('openCommandPaletteBtn').addEventListener('click', openCommandPalette);
+      document.getElementById('mobileCmdBtn').addEventListener('click', openCommandPalette);
+      document.getElementById('cmdPaletteInput').addEventListener('input', (e) => renderCommandPaletteResults(e.target.value));
+      document.getElementById('commandPaletteModal').addEventListener('click', (e) => {
+        if (e.target.id === 'commandPaletteModal') closeCommandPalette();
+      });
+
+      // Audit Log Modal Listeners
+      document.getElementById('openAuditLogBtn').addEventListener('click', () => {
+        const list = document.getElementById('auditLogList');
+        list.innerHTML = '';
+        if (state.auditLogs.length === 0) {
+          list.innerHTML = '<div class="text-slate-400 p-4 text-center">No security events logged yet.</div>';
+        } else {
+          state.auditLogs.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-100 dark:border-zinc-700/60 flex items-start justify-between gap-2';
+            div.innerHTML = `
+              <div>
+                <span class="font-bold text-blue-600 dark:text-blue-400">[${item.action}]</span>
+                <span class="text-slate-700 dark:text-zinc-200 ml-1">${item.detail}</span>
+              </div>
+              <span class="text-[10px] text-slate-400 shrink-0">${item.time}</span>
+            `;
+            list.appendChild(div);
+          });
+        }
+        document.getElementById('auditLogModal').classList.remove('hidden');
+      });
+      document.getElementById('closeAuditLogModalBtn').addEventListener('click', () => document.getElementById('auditLogModal').classList.add('hidden'));
+      document.getElementById('clearAuditLogBtn').addEventListener('click', () => {
+        state.auditLogs = [];
+        sessionStorage.removeItem('pims_audit_logs');
+        document.getElementById('auditLogList').innerHTML = '<div class="text-slate-400 p-4 text-center">Audit history cleared.</div>';
+      });
+
+      // Global Keyboard Shortcuts (Ctrl+K / Escape)
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (state.isAuthenticated) openCommandPalette();
+        } else if (e.key === 'Escape') {
+          closeCommandPalette();
+          closeSecurityModal();
+          closePreviewModal();
+          closeUploadModal();
+          closeRenameModal();
+          closeMoveModal();
+          document.getElementById('quickNoteModal').classList.add('hidden');
+          document.getElementById('auditLogModal').classList.add('hidden');
+        }
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.action-menu-wrapper')) {
+          document.querySelectorAll('.tbl-action-dropdown').forEach(d => d.classList.add('hidden'));
+        }
+      });
 
       // Toast dismiss
       document.getElementById('toastCloseBtn').addEventListener('click', () => {
