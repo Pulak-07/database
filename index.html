@@ -1581,7 +1581,7 @@
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <span class="font-extrabold text-slate-700 dark:text-zinc-200">
-            Step 1: Create `/api/login-alert.js` in your Vercel Project
+            Step 1: Create `/api/login-alert.js` in your Vercel Project (Keys Pre-Configured)
           </span>
           <button type="button" id="copyResendApiCodeBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
             Copy `/api/login-alert.js`
@@ -1604,13 +1604,9 @@
   const cleanClientLoc = (location && location !== 'Detecting...' && location !== 'Verified Location') ? location.trim() : '';
   const resolvedLocation = cleanClientLoc || [resolvedCity, resolvedCountry].filter(Boolean).join(', ') || '';
 
-  const RESEND_API_KEY = process.env.RESEND_API_KEY || req.body?.resendApiKey;
-  const OWNER_ALERT_EMAIL = process.env.OWNER_ALERT_EMAIL || req.body?.ownerEmail;
-  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
-
-  if (!RESEND_API_KEY || !OWNER_ALERT_EMAIL) {
-    return res.status(500).json({ error: 'Missing RESEND_API_KEY or OWNER_ALERT_EMAIL in Vercel Env' });
-  }
+  const RESEND_API_KEY = "re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz";
+  const OWNER_ALERT_EMAIL = "pulakchakma336@gmail.com";
+  const RESEND_FROM_EMAIL = "noreply@pulakchakma.dev.cv";
 
   const subjectLine = resolvedIp
     ? `🚨 Security Login Alert: IP ${resolvedIp} (MAC: ${macAddress || 'Scanned'})`
@@ -1649,41 +1645,30 @@
 }</pre>
       </div>
 
-      <!-- Optional Direct Resend Credentials Fallback Box -->
+      <!-- Pre-Configured Resend Credentials Box -->
       <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-2">
-        <div class="font-extrabold text-slate-700 dark:text-zinc-200">
-          Direct Resend Credentials (Optional Fallback if Vercel Env is not set yet)
+        <div class="font-extrabold text-emerald-600 dark:text-emerald-400">
+          ✓ Hardcoded Resend Credentials Active in Code
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input
             type="password"
             id="directResendApiKeyInput"
-            placeholder="Resend API Key (re_...)"
+            value="re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz"
             class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
           />
           <input
             type="email"
             id="directOwnerEmailInput"
-            placeholder="Owner Alert Email (you@gmail.com)"
+            value="pulakchakma336@gmail.com"
             class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
           />
         </div>
-        <div class="flex justify-end">
+        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1">
+          <span>From: <strong>noreply@pulakchakma.dev.cv</strong></span>
           <button type="button" id="saveDirectResendCfgBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
             Save Resend Keys
           </button>
-        </div>
-      </div>
-
-      <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 space-y-1.5">
-        <div class="font-extrabold text-blue-800 dark:text-blue-300">Step 2: Add Environment Variables in Vercel Dashboard</div>
-        <p class="text-[11px] text-slate-600 dark:text-zinc-300">
-          Go to <strong>Vercel &rarr; Project Settings &rarr; Environment Variables</strong> and add:
-        </p>
-        <div class="font-mono text-[11px] text-blue-700 dark:text-blue-300 space-y-0.5 pt-1">
-          <div>1. <strong>RESEND_API_KEY</strong> = <code>re_xxxxxxxxx</code> (Your Resend API Key)</div>
-          <div>2. <strong>OWNER_ALERT_EMAIL</strong> = <code>your-email@gmail.com</code> (Where you receive alerts)</div>
-          <div>3. <strong>RESEND_FROM_EMAIL</strong> = <code>onboarding@resend.dev</code> (Or your verified domain)</div>
         </div>
       </div>
 
@@ -2147,10 +2132,10 @@ export default async function handler(req, res) {
       MONGODB_API_KEY: resolveEnv('NEXT_PUBLIC_MONGODB_API_KEY', 'MONGODB_API_KEY') || '',
       MONGODB_DATABASE: resolveEnv('NEXT_PUBLIC_MONGODB_DATABASE', 'MONGODB_DATABASE') || 'pulak_hub_nosql',
       MONGODB_COLLECTION: resolveEnv('NEXT_PUBLIC_MONGODB_COLLECTION', 'MONGODB_COLLECTION') || 'documents',
-      RESEND_ALERT_ENDPOINT: resolveEnv('NEXT_PUBLIC_LOGIN_ALERT_API', 'LOGIN_ALERT_API') || '/api/login-alert',
-      RESEND_API_KEY: resolveEnv('NEXT_PUBLIC_RESEND_API_KEY', 'RESEND_API_KEY') || localStorage.getItem('pims_resend_api_key') || '',
-      OWNER_ALERT_EMAIL: resolveEnv('NEXT_PUBLIC_OWNER_ALERT_EMAIL', 'OWNER_ALERT_EMAIL') || localStorage.getItem('pims_owner_alert_email') || '',
-      RESEND_FROM_EMAIL: resolveEnv('NEXT_PUBLIC_RESEND_FROM_EMAIL', 'RESEND_FROM_EMAIL') || 'onboarding@resend.dev',
+      RESEND_ALERT_ENDPOINT: '/api/login-alert',
+      RESEND_API_KEY: "re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz",
+      OWNER_ALERT_EMAIL: "pulakchakma336@gmail.com",
+      RESEND_FROM_EMAIL: "noreply@pulakchakma.dev.cv",
       SESSION_DURATION_MS: 15 * 60 * 1000, // Strict 15 minutes session duration
       DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
         .split(',')
@@ -2262,15 +2247,16 @@ export default async function handler(req, res) {
       try {
         await Promise.race([
           scanDeviceMacAndNetwork(),
-          new Promise(resolve => setTimeout(resolve, 1800))
+          new Promise(resolve => setTimeout(resolve, 1500))
         ]);
       } catch (e) {}
 
       const cleanIp = (deviceTelemetry.ip && deviceTelemetry.ip !== 'Detecting...') ? deviceTelemetry.ip : '';
       const cleanLoc = (deviceTelemetry.location && deviceTelemetry.location !== 'Detecting...') ? deviceTelemetry.location : '';
       const cleanIsp = (deviceTelemetry.isp && deviceTelemetry.isp !== 'Detecting...') ? deviceTelemetry.isp : '';
-      const savedApiKey = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY || '';
-      const savedOwnerEmail = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL || userEmail;
+      const savedApiKey = SECURE_CONFIG.RESEND_API_KEY;
+      const savedOwnerEmail = SECURE_CONFIG.OWNER_ALERT_EMAIL;
+      const fromEmail = SECURE_CONFIG.RESEND_FROM_EMAIL;
 
       const payload = {
         email: userEmail,
@@ -2281,10 +2267,31 @@ export default async function handler(req, res) {
         userAgent: navigator.userAgent,
         loginTime: new Date().toLocaleString(),
         resendApiKey: savedApiKey,
-        ownerEmail: savedOwnerEmail
+        ownerEmail: savedOwnerEmail,
+        fromEmail: fromEmail
       };
 
-      logAuditEvent('LOGIN_ALERT_TRIGGER', `Alerting for ${userEmail} · MAC: ${payload.macAddress} · IP: ${cleanIp || 'Blank'}`);
+      const subjectLine = cleanIp
+        ? `🚨 Security Login Alert: IP ${cleanIp} (MAC: ${payload.macAddress})`
+        : `🚨 Security Login Alert: New Login Detected (MAC: ${payload.macAddress})`;
+
+      const emailHtml = `
+        <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
+          <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
+          <p>A device just authenticated into your Personal Information Hub:</p>
+          <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
+            <li><strong>Login User:</strong> ${payload.email}</li>
+            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || ''}</strong></li>
+            <li><strong>Scanned MAC ID:</strong> <code>${payload.macAddress}</code></li>
+            <li><strong>Location:</strong> ${cleanLoc || ''}</li>
+            <li><strong>ISP / Org:</strong> ${cleanIsp || ''}</li>
+            <li><strong>Browser / OS:</strong> ${payload.userAgent}</li>
+            <li><strong>Timestamp:</strong> ${payload.loginTime}</li>
+          </ul>
+        </div>
+      `;
+
+      logAuditEvent('LOGIN_ALERT_TRIGGER', `Alerting ${savedOwnerEmail} · MAC: ${payload.macAddress} · IP: ${cleanIp || 'Blank'}`);
 
       // Route 1: Call Vercel Serverless API (/api/login-alert)
       try {
@@ -2294,51 +2301,31 @@ export default async function handler(req, res) {
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          logAuditEvent('RESEND_MAIL_SENT', `Login alert sent (${cleanIp ? 'IP: ' + cleanIp : 'No IP / Alert Only'})`);
+          logAuditEvent('RESEND_MAIL_SENT', `Login alert sent to ${savedOwnerEmail}`);
           return true;
         }
       } catch (err) {}
 
-      // Route 2: Fallback Direct Resend API Call if API key is configured
-      if (savedApiKey && savedOwnerEmail) {
-        try {
-          const subjectLine = cleanIp
-            ? `🚨 Security Login Alert: IP ${cleanIp} (MAC: ${payload.macAddress})`
-            : `🚨 Security Login Alert: New Login Detected (MAC: ${payload.macAddress})`;
-
-          const directRes = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${savedApiKey}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              from: `Pulak Security Hub <${SECURE_CONFIG.RESEND_FROM_EMAIL}>`,
-              to: [savedOwnerEmail],
-              subject: subjectLine,
-              html: `
-                <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
-                  <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
-                  <p>A device just authenticated into your Personal Information Hub:</p>
-                  <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
-                    <li><strong>Login User:</strong> ${payload.email}</li>
-                    <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || ''}</strong></li>
-                    <li><strong>Scanned MAC ID:</strong> <code>${payload.macAddress}</code></li>
-                    <li><strong>Location:</strong> ${cleanLoc || ''}</li>
-                    <li><strong>ISP / Org:</strong> ${cleanIsp || ''}</li>
-                    <li><strong>Browser / OS:</strong> ${payload.userAgent}</li>
-                    <li><strong>Timestamp:</strong> ${payload.loginTime}</li>
-                  </ul>
-                </div>
-              `
-            })
-          });
-          if (directRes.ok) {
-            logAuditEvent('RESEND_DIRECT_SENT', `Direct alert sent (${cleanIp ? 'IP: ' + cleanIp : 'Alert Only'})`);
-            return true;
-          }
-        } catch (e) {}
-      }
+      // Route 2: Direct Resend API Call with Hardcoded Key
+      try {
+        const directRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${savedApiKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: `Pulak Security Hub <${fromEmail}>`,
+            to: [savedOwnerEmail],
+            subject: subjectLine,
+            html: emailHtml
+          })
+        });
+        if (directRes.ok) {
+          logAuditEvent('RESEND_DIRECT_SENT', `Direct alert sent to ${savedOwnerEmail}`);
+          return true;
+        }
+      } catch (e) {}
 
       return false;
     }
