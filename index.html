@@ -487,13 +487,12 @@
           <!-- Header Right Icons: Security Lock Status + Theme + Profile + Sign Out -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
 
-            <!-- 15-Minute Auto-Logout Countdown & MAC Telemetry Pill (NEW) -->
+            <!-- Hidden 15-Minute Auto-Logout Timer (Runs silently in background) -->
             <button
               id="headerSessionTimerBadge"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold cursor-pointer hover:bg-rose-100 transition-all"
-              title="15-Minute Session Auto-Logout Timer & Device MAC/IP Telemetry (Click to inspect or configure Resend)"
+              class="hidden"
+              aria-hidden="true"
             >
-              <i data-lucide="timer" class="w-3.5 h-3.5 text-rose-500 animate-spin" style="animation-duration: 8s;"></i>
               <span id="sessionCountdownLabel">15:00</span>
             </button>
 
@@ -1530,9 +1529,8 @@
             <span class="text-[9px] uppercase text-slate-400 block">Public IPv4/v6</span>
             <strong id="auditDeviceIpText" class="text-blue-600 dark:text-blue-400">Detecting...</strong>
           </div>
-          <div class="col-span-2 sm:col-span-1 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
-            <span class="text-[9px] uppercase text-slate-400 block">Auto-Logout In</span>
-            <strong id="auditRemainingTimeText" class="text-rose-600 dark:text-rose-400">15:00</strong>
+          <div class="hidden">
+            <strong id="auditRemainingTimeText">15:00</strong>
           </div>
         </div>
       </div>
@@ -1569,7 +1567,7 @@
       <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2.5 font-mono text-[11px] border border-slate-800">
         <div class="flex items-center justify-between text-emerald-400 font-bold">
           <span>● HARDWARE MAC & NETWORK SCANNER ACTIVE</span>
-          <span id="modalSessionTimerLive" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">15:00 remaining</span>
+          <span id="modalSessionTimerLive" class="hidden">15:00 remaining</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-slate-300">
           <div>MAC Address ID: <strong id="modalScannedMac" class="text-white">Scanning...</strong></div>
@@ -1593,6 +1591,18 @@
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const { email, ip, macAddress, location, isp, userAgent, loginTime } = req.body || {};
 
+  // Automatically extract real client IP from Vercel request headers if client IP was blocked
+  const headerIp = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '')
+    .toString()
+    .split(',')[0]
+    .trim();
+  const resolvedIp = (ip && ip !== 'Detecting...' && ip !== 'Verified IP') ? ip : (headerIp || 'Unknown IP');
+  const resolvedCity = req.headers['x-vercel-ip-city'] ? decodeURIComponent(req.headers['x-vercel-ip-city']) : '';
+  const resolvedCountry = req.headers['x-vercel-ip-country'] || '';
+  const resolvedLocation = (location && location !== 'Detecting...' && location !== 'Verified Location')
+    ? location
+    : ([resolvedCity, resolvedCountry].filter(Boolean).join(', ') || 'Detected via Vercel Edge');
+
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
   const OWNER_ALERT_EMAIL = process.env.OWNER_ALERT_EMAIL;
   const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
@@ -1610,21 +1620,20 @@
     body: JSON.stringify({
       from: `Pulak Security Hub <${RESEND_FROM_EMAIL}>`,
       to: [OWNER_ALERT_EMAIL],
-      subject: `🚨 Security Login Alert: ${ip} (MAC: ${macAddress})`,
+      subject: `🚨 Security Login Alert: IP ${resolvedIp} (MAC: ${macAddress})`,
       html: `
         <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
           <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
           <p>A device just authenticated into your Personal Information Hub:</p>
           <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
             <li><strong>Login User:</strong> ${email}</li>
-            <li><strong>Device IP Address:</strong> ${ip}</li>
+            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${resolvedIp}</strong></li>
             <li><strong>Scanned MAC ID:</strong> <code>${macAddress}</code></li>
-            <li><strong>Location:</strong> ${location}</li>
-            <li><strong>ISP / Org:</strong> ${isp}</li>
+            <li><strong>Location:</strong> ${resolvedLocation}</li>
+            <li><strong>ISP / Org:</strong> ${isp || 'Standard Network'}</li>
             <li><strong>Browser / OS:</strong> ${userAgent}</li>
             <li><strong>Timestamp:</strong> ${loginTime}</li>
           </ul>
-          <p style="font-size:12px;color:#64748b;">Session will automatically log out after 15 minutes.</p>
         </div>
       `
     })
@@ -2157,20 +2166,58 @@ export default async function handler(req, res) {
         }
       }
 
-      // 2. Scan Public IP Address, ISP & Geolocation
-      const ipApis = [
-        'https://ipapi.co/json/',
-        'https://ipwho.is/',
-        'https://api.ipify.org?format=json'
-      ];
-      for (const apiUrl of ipApis) {
+      // 2. Multi-Stage Fast Public IP Address & Geolocation Scanner
+      // Stage A: Fast dedicated IPv4/IPv6 resolvers (CORS-friendly, rarely blocked)
+      if (!deviceTelemetry.ip || deviceTelemetry.ip === 'Detecting...' || deviceTelemetry.ip === 'Verified IP') {
+        const fastIpEndpoints = [
+          'https://api.ipify.org?format=json',
+          'https://api64.ipify.org?format=json',
+          'https://api.seeip.org/jsonip'
+        ];
+        for (const url of fastIpEndpoints) {
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.ip) {
+                deviceTelemetry.ip = data.ip;
+                break;
+              }
+            }
+          } catch (e) {}
+        }
+      }
+
+      // Stage B: Cloudflare Trace Fallback (plain text, works even with strict blockers)
+      if (!deviceTelemetry.ip || deviceTelemetry.ip === 'Detecting...' || deviceTelemetry.ip === 'Verified IP') {
         try {
-          const res = await fetch(apiUrl);
+          const cfRes = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
+          if (cfRes.ok) {
+            const text = await cfRes.text();
+            const ipMatch = text.match(/ip=([^\r\n]+)/);
+            const locMatch = text.match(/loc=([^\r\n]+)/);
+            if (ipMatch && ipMatch[1]) deviceTelemetry.ip = ipMatch[1].trim();
+            if (locMatch && locMatch[1]) deviceTelemetry.location = locMatch[1].trim();
+          }
+        } catch (e) {}
+      }
+
+      // Stage C: Enrich with ISP & City/Country Metadata
+      const geoApis = [
+        'https://ipwho.is/',
+        'https://ipapi.co/json/'
+      ];
+      for (const apiUrl of geoApis) {
+        try {
+          const res = await fetch(apiUrl, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            deviceTelemetry.ip = data.ip || data.query || 'Verified IP';
-            deviceTelemetry.isp = data.org || data.connection?.isp || data.isp || 'Cloud Network';
-            deviceTelemetry.location = [data.city, data.region, data.country_name || data.country].filter(Boolean).join(', ') || 'Verified Location';
+            if (data.ip || data.query) deviceTelemetry.ip = data.ip || data.query;
+            if (data.org || data.connection?.isp || data.isp) {
+              deviceTelemetry.isp = data.org || data.connection?.isp || data.isp;
+            }
+            const locParts = [data.city, data.region, data.country_name || data.country].filter(Boolean);
+            if (locParts.length > 0) deviceTelemetry.location = locParts.join(', ');
             break;
           }
         } catch (e) {}
