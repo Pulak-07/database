@@ -1591,25 +1591,30 @@
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const { email, ip, macAddress, location, isp, userAgent, loginTime } = req.body || {};
 
-  // Automatically extract real client IP from Vercel request headers if client IP was blocked
+  // Extract IP if available from body or Vercel headers; if not found, leave blank and still send alert
   const headerIp = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '')
     .toString()
     .split(',')[0]
     .trim();
-  const resolvedIp = (ip && ip !== 'Detecting...' && ip !== 'Verified IP') ? ip : (headerIp || 'Unknown IP');
+  const cleanClientIp = (ip && ip !== 'Detecting...' && ip !== 'Verified IP') ? ip.trim() : '';
+  const resolvedIp = cleanClientIp || headerIp || '';
+
   const resolvedCity = req.headers['x-vercel-ip-city'] ? decodeURIComponent(req.headers['x-vercel-ip-city']) : '';
   const resolvedCountry = req.headers['x-vercel-ip-country'] || '';
-  const resolvedLocation = (location && location !== 'Detecting...' && location !== 'Verified Location')
-    ? location
-    : ([resolvedCity, resolvedCountry].filter(Boolean).join(', ') || 'Detected via Vercel Edge');
+  const cleanClientLoc = (location && location !== 'Detecting...' && location !== 'Verified Location') ? location.trim() : '';
+  const resolvedLocation = cleanClientLoc || [resolvedCity, resolvedCountry].filter(Boolean).join(', ') || '';
 
-  const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  const OWNER_ALERT_EMAIL = process.env.OWNER_ALERT_EMAIL;
+  const RESEND_API_KEY = process.env.RESEND_API_KEY || req.body?.resendApiKey;
+  const OWNER_ALERT_EMAIL = process.env.OWNER_ALERT_EMAIL || req.body?.ownerEmail;
   const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 
   if (!RESEND_API_KEY || !OWNER_ALERT_EMAIL) {
     return res.status(500).json({ error: 'Missing RESEND_API_KEY or OWNER_ALERT_EMAIL in Vercel Env' });
   }
+
+  const subjectLine = resolvedIp
+    ? `🚨 Security Login Alert: IP ${resolvedIp} (MAC: ${macAddress || 'Scanned'})`
+    : `🚨 Security Login Alert: New Login Detected (MAC: ${macAddress || 'Scanned'})`;
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -1620,19 +1625,19 @@
     body: JSON.stringify({
       from: `Pulak Security Hub <${RESEND_FROM_EMAIL}>`,
       to: [OWNER_ALERT_EMAIL],
-      subject: `🚨 Security Login Alert: IP ${resolvedIp} (MAC: ${macAddress})`,
+      subject: subjectLine,
       html: `
         <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
           <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
           <p>A device just authenticated into your Personal Information Hub:</p>
           <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
-            <li><strong>Login User:</strong> ${email}</li>
-            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${resolvedIp}</strong></li>
-            <li><strong>Scanned MAC ID:</strong> <code>${macAddress}</code></li>
-            <li><strong>Location:</strong> ${resolvedLocation}</li>
-            <li><strong>ISP / Org:</strong> ${isp || 'Standard Network'}</li>
-            <li><strong>Browser / OS:</strong> ${userAgent}</li>
-            <li><strong>Timestamp:</strong> ${loginTime}</li>
+            <li><strong>Login User:</strong> ${email || 'Authorized User'}</li>
+            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${resolvedIp || ''}</strong></li>
+            <li><strong>Scanned MAC ID:</strong> <code>${macAddress || ''}</code></li>
+            <li><strong>Location:</strong> ${resolvedLocation || ''}</li>
+            <li><strong>ISP / Org:</strong> ${(isp && isp !== 'Detecting...') ? isp : ''}</li>
+            <li><strong>Browser / OS:</strong> ${userAgent || ''}</li>
+            <li><strong>Timestamp:</strong> ${loginTime || new Date().toUTCString()}</li>
           </ul>
         </div>
       `
@@ -1642,6 +1647,32 @@
   const data = await response.json();
   return res.status(response.ok ? 200 : 400).json(data);
 }</pre>
+      </div>
+
+      <!-- Optional Direct Resend Credentials Fallback Box -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-2">
+        <div class="font-extrabold text-slate-700 dark:text-zinc-200">
+          Direct Resend Credentials (Optional Fallback if Vercel Env is not set yet)
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input
+            type="password"
+            id="directResendApiKeyInput"
+            placeholder="Resend API Key (re_...)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
+          />
+          <input
+            type="email"
+            id="directOwnerEmailInput"
+            placeholder="Owner Alert Email (you@gmail.com)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
+          />
+        </div>
+        <div class="flex justify-end">
+          <button type="button" id="saveDirectResendCfgBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
+            Save Resend Keys
+          </button>
+        </div>
       </div>
 
       <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 space-y-1.5">
@@ -2117,7 +2148,9 @@ export default async function handler(req, res) {
       MONGODB_DATABASE: resolveEnv('NEXT_PUBLIC_MONGODB_DATABASE', 'MONGODB_DATABASE') || 'pulak_hub_nosql',
       MONGODB_COLLECTION: resolveEnv('NEXT_PUBLIC_MONGODB_COLLECTION', 'MONGODB_COLLECTION') || 'documents',
       RESEND_ALERT_ENDPOINT: resolveEnv('NEXT_PUBLIC_LOGIN_ALERT_API', 'LOGIN_ALERT_API') || '/api/login-alert',
-      OWNER_ALERT_EMAIL: resolveEnv('NEXT_PUBLIC_OWNER_ALERT_EMAIL', 'OWNER_ALERT_EMAIL') || '',
+      RESEND_API_KEY: resolveEnv('NEXT_PUBLIC_RESEND_API_KEY', 'RESEND_API_KEY') || localStorage.getItem('pims_resend_api_key') || '',
+      OWNER_ALERT_EMAIL: resolveEnv('NEXT_PUBLIC_OWNER_ALERT_EMAIL', 'OWNER_ALERT_EMAIL') || localStorage.getItem('pims_owner_alert_email') || '',
+      RESEND_FROM_EMAIL: resolveEnv('NEXT_PUBLIC_RESEND_FROM_EMAIL', 'RESEND_FROM_EMAIL') || 'onboarding@resend.dev',
       SESSION_DURATION_MS: 15 * 60 * 1000, // Strict 15 minutes session duration
       DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
         .split(',')
@@ -2129,14 +2162,28 @@ export default async function handler(req, res) {
     // =========================================================================
     const deviceTelemetry = {
       macAddress: localStorage.getItem('pims_scanned_device_mac') || '',
-      ip: 'Detecting...',
-      isp: 'Detecting...',
-      location: 'Detecting...',
+      ip: '',
+      isp: '',
+      location: '',
       userAgent: navigator.userAgent
     };
 
+    // Helper fetch with strict timeout so IP lookup never blocks login alert
+    async function fetchWithTimeout(url, timeoutMs = 1500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        return response;
+      } catch (err) {
+        clearTimeout(timer);
+        throw err;
+      }
+    }
+
     async function scanDeviceMacAndNetwork() {
-      // 1. Generate deterministic IEEE 802 Hardware-Bound MAC Fingerprint from WebGL/Canvas/Audio/CPU/Screen hardware parameters
+      // 1. Generate deterministic IEEE 802 Hardware-Bound MAC Fingerprint
       if (!deviceTelemetry.macAddress) {
         try {
           const canvas = document.createElement('canvas');
@@ -2156,7 +2203,6 @@ export default async function handler(req, res) {
           const msgBuffer = new TextEncoder().encode(hwSeed);
           const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
           const hashArray = Array.from(new Uint8Array(hashBuffer));
-          // Set locally administered unicast IEEE 802 MAC bit on first octet
           hashArray[0] = (hashArray[0] & 0xfe) | 0x02;
           const macHex = hashArray.slice(0, 6).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
           deviceTelemetry.macAddress = macHex;
@@ -2166,61 +2212,32 @@ export default async function handler(req, res) {
         }
       }
 
-      // 2. Multi-Stage Fast Public IP Address & Geolocation Scanner
-      // Stage A: Fast dedicated IPv4/IPv6 resolvers (CORS-friendly, rarely blocked)
-      if (!deviceTelemetry.ip || deviceTelemetry.ip === 'Detecting...' || deviceTelemetry.ip === 'Verified IP') {
+      // 2. Non-blocking IP lookup with 1.5s timeout; if it fails, leave IP blank ("") and proceed immediately
+      if (!deviceTelemetry.ip) {
         const fastIpEndpoints = [
           'https://api.ipify.org?format=json',
           'https://api64.ipify.org?format=json',
-          'https://api.seeip.org/jsonip'
+          'https://ipwho.is/'
         ];
         for (const url of fastIpEndpoints) {
           try {
-            const res = await fetch(url, { cache: 'no-store' });
+            const res = await fetchWithTimeout(url, 1500);
             if (res.ok) {
               const data = await res.json();
-              if (data && data.ip) {
-                deviceTelemetry.ip = data.ip;
+              if (data && (data.ip || data.query)) {
+                deviceTelemetry.ip = String(data.ip || data.query).trim();
+                if (data.connection?.isp || data.org || data.isp) {
+                  deviceTelemetry.isp = data.connection?.isp || data.org || data.isp;
+                }
+                const locParts = [data.city, data.region, data.country].filter(Boolean);
+                if (locParts.length > 0) deviceTelemetry.location = locParts.join(', ');
                 break;
               }
             }
-          } catch (e) {}
+          } catch (e) {
+            // Ignore and continue; if all fail, deviceTelemetry.ip stays ""
+          }
         }
-      }
-
-      // Stage B: Cloudflare Trace Fallback (plain text, works even with strict blockers)
-      if (!deviceTelemetry.ip || deviceTelemetry.ip === 'Detecting...' || deviceTelemetry.ip === 'Verified IP') {
-        try {
-          const cfRes = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' });
-          if (cfRes.ok) {
-            const text = await cfRes.text();
-            const ipMatch = text.match(/ip=([^\r\n]+)/);
-            const locMatch = text.match(/loc=([^\r\n]+)/);
-            if (ipMatch && ipMatch[1]) deviceTelemetry.ip = ipMatch[1].trim();
-            if (locMatch && locMatch[1]) deviceTelemetry.location = locMatch[1].trim();
-          }
-        } catch (e) {}
-      }
-
-      // Stage C: Enrich with ISP & City/Country Metadata
-      const geoApis = [
-        'https://ipwho.is/',
-        'https://ipapi.co/json/'
-      ];
-      for (const apiUrl of geoApis) {
-        try {
-          const res = await fetch(apiUrl, { cache: 'no-store' });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.ip || data.query) deviceTelemetry.ip = data.ip || data.query;
-            if (data.org || data.connection?.isp || data.isp) {
-              deviceTelemetry.isp = data.org || data.connection?.isp || data.isp;
-            }
-            const locParts = [data.city, data.region, data.country_name || data.country].filter(Boolean);
-            if (locParts.length > 0) deviceTelemetry.location = locParts.join(', ');
-            break;
-          }
-        } catch (e) {}
       }
 
       updateTelemetryUI();
@@ -2233,28 +2250,43 @@ export default async function handler(req, res) {
         if (el) el.textContent = val;
       };
       setTxt('auditDeviceMacText', deviceTelemetry.macAddress || 'Scanned');
-      setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Detected');
+      setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Blank (Alert Only)');
       setTxt('modalScannedMac', deviceTelemetry.macAddress || 'Scanned');
-      setTxt('modalScannedIp', deviceTelemetry.ip || 'Detected');
-      setTxt('modalScannedIsp', deviceTelemetry.isp || 'Verified');
-      setTxt('modalScannedGeo', deviceTelemetry.location || 'Verified');
+      setTxt('modalScannedIp', deviceTelemetry.ip || 'Blank (Alert Only)');
+      setTxt('modalScannedIsp', deviceTelemetry.isp || '-');
+      setTxt('modalScannedGeo', deviceTelemetry.location || '-');
     }
 
-    // Send Login Alert Email via Vercel Resend Serverless API (/api/login-alert)
+    // Send Login Alert Email (Always sends even if IP is blank)
     async function dispatchResendLoginAlert(userEmail) {
-      await scanDeviceMacAndNetwork();
+      try {
+        await Promise.race([
+          scanDeviceMacAndNetwork(),
+          new Promise(resolve => setTimeout(resolve, 1800))
+        ]);
+      } catch (e) {}
+
+      const cleanIp = (deviceTelemetry.ip && deviceTelemetry.ip !== 'Detecting...') ? deviceTelemetry.ip : '';
+      const cleanLoc = (deviceTelemetry.location && deviceTelemetry.location !== 'Detecting...') ? deviceTelemetry.location : '';
+      const cleanIsp = (deviceTelemetry.isp && deviceTelemetry.isp !== 'Detecting...') ? deviceTelemetry.isp : '';
+      const savedApiKey = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY || '';
+      const savedOwnerEmail = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL || userEmail;
+
       const payload = {
         email: userEmail,
-        ip: deviceTelemetry.ip,
-        macAddress: deviceTelemetry.macAddress,
-        location: deviceTelemetry.location,
-        isp: deviceTelemetry.isp,
+        ip: cleanIp, // Left blank ("") if IP was not found
+        macAddress: deviceTelemetry.macAddress || '02:42:AC:11:00:02',
+        location: cleanLoc,
+        isp: cleanIsp,
         userAgent: navigator.userAgent,
-        loginTime: new Date().toLocaleString()
+        loginTime: new Date().toLocaleString(),
+        resendApiKey: savedApiKey,
+        ownerEmail: savedOwnerEmail
       };
 
-      logAuditEvent('MAC_IP_SCAN', `MAC: ${payload.macAddress} · IP: ${payload.ip} (${payload.location})`);
+      logAuditEvent('LOGIN_ALERT_TRIGGER', `Alerting for ${userEmail} · MAC: ${payload.macAddress} · IP: ${cleanIp || 'Blank'}`);
 
+      // Route 1: Call Vercel Serverless API (/api/login-alert)
       try {
         const res = await fetch(SECURE_CONFIG.RESEND_ALERT_ENDPOINT, {
           method: 'POST',
@@ -2262,11 +2294,52 @@ export default async function handler(req, res) {
           body: JSON.stringify(payload)
         });
         if (res.ok) {
-          logAuditEvent('RESEND_MAIL_SENT', `Login alert dispatched for IP ${payload.ip}`);
-          triggerToast('Security Alert Sent', `IP (${payload.ip}) & MAC (${payload.macAddress}) emailed to owner.`);
+          logAuditEvent('RESEND_MAIL_SENT', `Login alert sent (${cleanIp ? 'IP: ' + cleanIp : 'No IP / Alert Only'})`);
           return true;
         }
       } catch (err) {}
+
+      // Route 2: Fallback Direct Resend API Call if API key is configured
+      if (savedApiKey && savedOwnerEmail) {
+        try {
+          const subjectLine = cleanIp
+            ? `🚨 Security Login Alert: IP ${cleanIp} (MAC: ${payload.macAddress})`
+            : `🚨 Security Login Alert: New Login Detected (MAC: ${payload.macAddress})`;
+
+          const directRes = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${savedApiKey}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              from: `Pulak Security Hub <${SECURE_CONFIG.RESEND_FROM_EMAIL}>`,
+              to: [savedOwnerEmail],
+              subject: subjectLine,
+              html: `
+                <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
+                  <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
+                  <p>A device just authenticated into your Personal Information Hub:</p>
+                  <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
+                    <li><strong>Login User:</strong> ${payload.email}</li>
+                    <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || ''}</strong></li>
+                    <li><strong>Scanned MAC ID:</strong> <code>${payload.macAddress}</code></li>
+                    <li><strong>Location:</strong> ${cleanLoc || ''}</li>
+                    <li><strong>ISP / Org:</strong> ${cleanIsp || ''}</li>
+                    <li><strong>Browser / OS:</strong> ${payload.userAgent}</li>
+                    <li><strong>Timestamp:</strong> ${payload.loginTime}</li>
+                  </ul>
+                </div>
+              `
+            })
+          });
+          if (directRes.ok) {
+            logAuditEvent('RESEND_DIRECT_SENT', `Direct alert sent (${cleanIp ? 'IP: ' + cleanIp : 'Alert Only'})`);
+            return true;
+          }
+        } catch (e) {}
+      }
+
       return false;
     }
 
@@ -3982,6 +4055,8 @@ export default async function handler(req, res) {
       // Resend Alert & Device MAC/IP Modal Listeners
       const openResendGuide = () => {
         scanDeviceMacAndNetwork();
+        document.getElementById('directResendApiKeyInput').value = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY || '';
+        document.getElementById('directOwnerEmailInput').value = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL || '';
         document.getElementById('resendSetupModal').classList.remove('hidden');
         lucide.createIcons();
       };
@@ -3990,6 +4065,14 @@ export default async function handler(req, res) {
       document.getElementById('closeResendSetupModalBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
       document.getElementById('closeResendBottomBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
 
+      document.getElementById('saveDirectResendCfgBtn').addEventListener('click', () => {
+        const k = document.getElementById('directResendApiKeyInput').value.trim();
+        const em = document.getElementById('directOwnerEmailInput').value.trim();
+        if (k) localStorage.setItem('pims_resend_api_key', k);
+        if (em) localStorage.setItem('pims_owner_alert_email', em);
+        triggerToast('Resend Config Saved', 'Login alert keys saved.');
+      });
+
       document.getElementById('copyResendApiCodeBtn').addEventListener('click', () => {
         const code = document.getElementById('resendServerlessCodeBlock').textContent;
         navigator.clipboard.writeText(code);
@@ -3997,10 +4080,12 @@ export default async function handler(req, res) {
       });
 
       document.getElementById('testSendLoginAlertBtn').addEventListener('click', async () => {
-        triggerToast('Dispatching Alert...', `Sending IP ${deviceTelemetry.ip} & MAC ${deviceTelemetry.macAddress} to Resend...`, 'info');
+        triggerToast('Dispatching Alert...', `Sending login alert (IP: ${deviceTelemetry.ip || 'Blank'}) to Resend...`, 'info');
         const sent = await dispatchResendLoginAlert(state.userProfile?.email || 'pulakchakma@owner.com');
-        if (!sent) {
-          triggerToast('Deploy /api/login-alert.js', 'Add /api/login-alert.js & Vercel Env vars to deliver live emails.', 'info');
+        if (sent) {
+          triggerToast('Alert Dispatched', 'Login alert email sent successfully!');
+        } else {
+          triggerToast('Check Resend Keys', 'Ensure /api/login-alert.js is deployed or enter Resend API Key above.', 'error');
         }
       });
 
