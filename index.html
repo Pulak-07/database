@@ -1681,6 +1681,9 @@
           Close
         </button>
       </div>
+
+      <!-- Live Email Delivery Diagnostic Output -->
+      <div id="resendDeliveryDiagBox" class="hidden p-3 rounded-xl font-mono text-[11px] bg-slate-900 text-emerald-300 border border-slate-800 break-all"></div>
     </div>
   </div>
 
@@ -2254,21 +2257,27 @@ export default async function handler(req, res) {
       const cleanIp = (deviceTelemetry.ip && deviceTelemetry.ip !== 'Detecting...') ? deviceTelemetry.ip : '';
       const cleanLoc = (deviceTelemetry.location && deviceTelemetry.location !== 'Detecting...') ? deviceTelemetry.location : '';
       const cleanIsp = (deviceTelemetry.isp && deviceTelemetry.isp !== 'Detecting...') ? deviceTelemetry.isp : '';
-      const savedApiKey = SECURE_CONFIG.RESEND_API_KEY;
-      const savedOwnerEmail = SECURE_CONFIG.OWNER_ALERT_EMAIL;
-      const fromEmail = SECURE_CONFIG.RESEND_FROM_EMAIL;
+      const savedApiKey = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY;
+      const savedOwnerEmail = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL;
+      const fromEmail = SECURE_CONFIG.RESEND_FROM_EMAIL || 'noreply@pulakchakma.dev.cv';
+      const diagBox = document.getElementById('resendDeliveryDiagBox');
+      const setDiag = (msg, isErr = false) => {
+        if (!diagBox) return;
+        diagBox.classList.remove('hidden');
+        diagBox.className = `p-3 rounded-xl font-mono text-[11px] border break-all ${
+          isErr ? 'bg-rose-950/90 text-rose-200 border-rose-800' : 'bg-slate-900 text-emerald-300 border-slate-800'
+        }`;
+        diagBox.textContent = msg;
+      };
 
       const payload = {
-        email: userEmail,
-        ip: cleanIp, // Left blank ("") if IP was not found
+        email: userEmail || 'Pulak Chakma',
+        ip: cleanIp,
         macAddress: deviceTelemetry.macAddress || '02:42:AC:11:00:02',
         location: cleanLoc,
         isp: cleanIsp,
-        userAgent: navigator.userAgent,
-        loginTime: new Date().toLocaleString(),
-        resendApiKey: savedApiKey,
-        ownerEmail: savedOwnerEmail,
-        fromEmail: fromEmail
+        userAgent: deviceTelemetry.userAgent || navigator.userAgent,
+        loginTime: new Date().toLocaleString()
       };
 
       const subjectLine = cleanIp
@@ -2281,19 +2290,17 @@ export default async function handler(req, res) {
           <p>A device just authenticated into your Personal Information Hub:</p>
           <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
             <li><strong>Login User:</strong> ${payload.email}</li>
-            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || ''}</strong></li>
+            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || 'Blank (Not Detected)'}</strong></li>
             <li><strong>Scanned MAC ID:</strong> <code>${payload.macAddress}</code></li>
-            <li><strong>Location:</strong> ${cleanLoc || ''}</li>
-            <li><strong>ISP / Org:</strong> ${cleanIsp || ''}</li>
+            <li><strong>Location:</strong> ${cleanLoc || '-'}</li>
+            <li><strong>ISP / Org:</strong> ${cleanIsp || '-'}</li>
             <li><strong>Browser / OS:</strong> ${payload.userAgent}</li>
             <li><strong>Timestamp:</strong> ${payload.loginTime}</li>
           </ul>
         </div>
       `;
 
-      logAuditEvent('LOGIN_ALERT_TRIGGER', `Alerting ${savedOwnerEmail} · MAC: ${payload.macAddress} · IP: ${cleanIp || 'Blank'}`);
-
-      // Route 1: Call Vercel Serverless API (/api/login-alert)
+      // Route 1: Call Vercel Serverless API (/api/login-alert) if deployed
       try {
         const res = await fetch(SECURE_CONFIG.RESEND_ALERT_ENDPOINT, {
           method: 'POST',
@@ -2301,32 +2308,63 @@ export default async function handler(req, res) {
           body: JSON.stringify(payload)
         });
         if (res.ok) {
+          const json = await res.json().catch(() => ({}));
+          setDiag(`✓ Delivered via /api/login-alert · Resend ID: ${json.id || 'OK'} → ${savedOwnerEmail}`);
           logAuditEvent('RESEND_MAIL_SENT', `Login alert sent to ${savedOwnerEmail}`);
           return true;
         }
       } catch (err) {}
 
-      // Route 2: Direct Resend API Call with Hardcoded Key
-      try {
-        const directRes = await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${savedApiKey}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            from: `Pulak Security Hub <${fromEmail}>`,
-            to: [savedOwnerEmail],
-            subject: subjectLine,
-            html: emailHtml
-          })
-        });
-        if (directRes.ok) {
-          logAuditEvent('RESEND_DIRECT_SENT', `Direct alert sent to ${savedOwnerEmail}`);
-          return true;
-        }
-      } catch (e) {}
+      // Route 2: Direct Resend Delivery via CORS Relay — tries custom domain first, then Resend's pre-verified onboarding@resend.dev
+      const senderCandidates = [
+        `Pulak Security Hub <${fromEmail}>`,
+        `Pulak Security Hub <onboarding@resend.dev>`
+      ];
 
+      const corsRelays = [
+        'https://corsproxy.io/?url=' + encodeURIComponent('https://api.resend.com/emails'),
+        'https://corsproxy.io/?' + encodeURIComponent('https://api.resend.com/emails'),
+        'https://api.resend.com/emails'
+      ];
+
+      let lastErrorText = '';
+
+      for (const sender of senderCandidates) {
+        const resendBody = JSON.stringify({
+          from: sender,
+          to: [savedOwnerEmail],
+          subject: subjectLine,
+          html: emailHtml
+        });
+
+        for (const relayUrl of corsRelays) {
+          try {
+            const relayRes = await fetch(relayUrl, {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${savedApiKey}`,
+                'Content-Type': 'application/json'
+              },
+              body: resendBody
+            });
+
+            const resData = await relayRes.json().catch(() => ({}));
+            if (relayRes.ok && resData && resData.id) {
+              setDiag(`✓ DELIVERED TO INBOX! Resend Email ID: ${resData.id} | From: ${sender} | To: ${savedOwnerEmail}`);
+              logAuditEvent('RESEND_DELIVERED', `Resend ID ${resData.id} to ${savedOwnerEmail}`);
+              return true;
+            } else if (resData && (resData.message || resData.error)) {
+              lastErrorText = `${sender}: ${resData.message || JSON.stringify(resData.error)}`;
+            }
+          } catch (e) {
+            lastErrorText = e.message || 'Network/CORS block';
+          }
+        }
+      }
+
+      if (lastErrorText) {
+        setDiag(`⚠️ Resend API Response: ${lastErrorText}`, true);
+      }
       return false;
     }
 
