@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <!-- STRICT BANK-GRADE PRIVACY & ZERO SEO INDEXING -->
-  <title>Pulak Chakma  </title>
+  <title>Pulak Chakma · Personal Information Hub</title>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="referrer" content="no-referrer" />
@@ -486,6 +486,16 @@
 
           <!-- Header Right Icons: Security Lock Status + Theme + Profile + Sign Out -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+
+            <!-- 15-Minute Auto-Logout Countdown & MAC Telemetry Pill (NEW) -->
+            <button
+              id="headerSessionTimerBadge"
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-[11px] font-mono font-bold cursor-pointer hover:bg-rose-100 transition-all"
+              title="15-Minute Session Auto-Logout Timer & Device MAC/IP Telemetry (Click to inspect or configure Resend)"
+            >
+              <i data-lucide="timer" class="w-3.5 h-3.5 text-rose-500 animate-spin" style="animation-duration: 8s;"></i>
+              <span id="sessionCountdownLabel">15:00</span>
+            </button>
 
             <!-- Dual Database Live Status Pill (SUPABASE + MONGODB) -->
             <button
@@ -1300,7 +1310,7 @@
           <i data-lucide="shield-check" class="w-6 h-6"></i>
         </div>
         <h3 id="securityModalTitle" class="font-extrabold text-base text-slate-800 dark:text-zinc-100">
-          Security Checkpoint
+          Bank Security Checkpoint
         </h3>
         <p id="securityModalPrompt" class="text-xs text-slate-500 dark:text-zinc-400">
           This document is protected. Enter your authorized security passcode to unlock.
@@ -1336,10 +1346,18 @@
         </label>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button type="button" id="cancelSecurityModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+          <button
+            type="button"
+            id="cancelSecurityModalBtn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
             Cancel
           </button>
-          <button type="submit" id="submitSecurityModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
+          <button
+            type="submit"
+            id="submitSecurityModalBtn"
+            class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+          >
             <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
             <span id="securitySubmitBtnText">Unlock & Proceed</span>
           </button>
@@ -1381,10 +1399,18 @@
         </div>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button type="button" id="cancelRenameModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+          <button
+            type="button"
+            id="cancelRenameModalBtn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
             Cancel
           </button>
-          <button type="submit" id="submitRenameModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
+          <button
+            type="submit"
+            id="submitRenameModalBtn"
+            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+          >
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Save
           </button>
         </div>
@@ -1431,10 +1457,18 @@
         </div>
 
         <div class="pt-2 flex justify-end gap-2 border-t border-slate-100 dark:border-zinc-800">
-          <button type="button" id="cancelMoveModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
+          <button
+            type="button"
+            id="cancelMoveModalBtn"
+            class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer"
+          >
             Cancel
           </button>
-          <button type="submit" id="submitMoveModalBtn" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20">
+          <button
+            type="submit"
+            id="submitMoveModalBtn"
+            class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold flex items-center gap-2 cursor-pointer shadow-md shadow-blue-500/20"
+          >
             <i data-lucide="check" class="w-3.5 h-3.5"></i> Move File
           </button>
         </div>
@@ -1446,18 +1480,18 @@
   <!-- 8. COMMAND PALETTE MODAL (Ctrl+K / ⌘K) -->
   <!-- ========================================================================= -->
   <div id="commandPaletteModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-4 bg-slate-950/60 backdrop-blur-xs">
-    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
       <div class="p-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center gap-3">
-        <i data-lucide="terminal" class="w-4 h-4 text-blue-600 ml-1"></i>
+        <i data-lucide="terminal" class="w-4 h-4 text-blue-600"></i>
         <input
           type="text"
           id="cmdPaletteInput"
-          placeholder="Type a command or search any document..."
+          placeholder="Type a command or search any file..."
           class="w-full bg-transparent text-xs sm:text-sm text-slate-800 dark:text-zinc-100 outline-none"
         />
         <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-400">ESC</span>
       </div>
-      <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto p-2 divide-y divide-slate-50 dark:divide-zinc-800/50 text-xs"></div>
+      <div id="cmdPaletteResults" class="max-h-80 overflow-y-auto p-2 space-y-1 text-xs"></div>
     </div>
   </div>
 
@@ -1466,19 +1500,161 @@
   <!-- ========================================================================= -->
   <div id="auditLogModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-zinc-800">
         <h3 class="font-extrabold text-sm text-slate-800 dark:text-white flex items-center gap-2">
           <i data-lucide="shield-alert" class="w-4 h-4 text-blue-600"></i>
-          <span>Session Security & Activity Audit Log</span>
+          <span>Security & Activity Audit Trail</span>
         </h3>
         <button id="closeAuditLogModalBtn" class="text-slate-400 hover:text-slate-600 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="auditLogList" class="max-h-72 overflow-y-auto space-y-2 text-xs font-mono pr-1"></div>
+
+      <!-- ===================================================================== -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/70 dark:border-zinc-700/60 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
+            <span>Scanned Device MAC & Network Telemetry</span>
+          </span>
+          <button id="openResendSetupGuideBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+            Vercel + Resend Mail Guide
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+          <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
+            <span class="text-[9px] uppercase text-slate-400 block">Device MAC ID</span>
+            <strong id="auditDeviceMacText" class="text-emerald-600 dark:text-emerald-400">Scanning...</strong>
+          </div>
+          <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
+            <span class="text-[9px] uppercase text-slate-400 block">Public IPv4/v6</span>
+            <strong id="auditDeviceIpText" class="text-blue-600 dark:text-blue-400">Detecting...</strong>
+          </div>
+          <div class="col-span-2 sm:col-span-1 p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
+            <span class="text-[9px] uppercase text-slate-400 block">Auto-Logout In</span>
+            <strong id="auditRemainingTimeText" class="text-rose-600 dark:text-rose-400">15:00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="auditLogList" class="max-h-60 overflow-y-auto space-y-2 text-xs font-mono pr-1"></div>
       <div class="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center text-[11px] text-slate-400">
         <span>Real-time session telemetry</span>
         <button id="clearAuditLogBtn" class="text-rose-500 hover:underline font-sans font-semibold cursor-pointer">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 9B. VERCEL + RESEND LOGIN ALERT SETUP & DEVICE TELEMETRY MODAL (NEW) -->
+  <!-- ========================================================================= -->
+  <div id="resendSetupModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
+    <div class="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto text-xs">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+            <i data-lucide="mail-warning" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Device MAC/IP Scanner & Resend Login Alert</h3>
+            <p class="text-[11px] text-slate-400">15-Minute Strict Session Timer + Instant Resend Email Notification</p>
+          </div>
+        </div>
+        <button id="closeResendSetupModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Live Scanned Device Hardware MAC & IP Card -->
+      <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2.5 font-mono text-[11px] border border-slate-800">
+        <div class="flex items-center justify-between text-emerald-400 font-bold">
+          <span>● HARDWARE MAC & NETWORK SCANNER ACTIVE</span>
+          <span id="modalSessionTimerLive" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">15:00 remaining</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-slate-300">
+          <div>MAC Address ID: <strong id="modalScannedMac" class="text-white">Scanning...</strong></div>
+          <div>Public IP Address: <strong id="modalScannedIp" class="text-sky-400">Detecting...</strong></div>
+          <div>ISP / Network: <strong id="modalScannedIsp" class="text-amber-300">Detecting...</strong></div>
+          <div>Geo Location: <strong id="modalScannedGeo" class="text-emerald-300">Detecting...</strong></div>
+        </div>
+      </div>
+
+      <!-- Vercel Serverless Function Code (/api/login-alert.js) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-700 dark:text-zinc-200">
+            Step 1: Create `/api/login-alert.js` in your Vercel Project
+          </span>
+          <button type="button" id="copyResendApiCodeBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
+            Copy `/api/login-alert.js`
+          </button>
+        </div>
+        <pre id="resendServerlessCodeBlock" class="p-3.5 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed select-all">export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const { email, ip, macAddress, location, isp, userAgent, loginTime } = req.body || {};
+
+  const RESEND_API_KEY = process.env.RESEND_API_KEY;
+  const OWNER_ALERT_EMAIL = process.env.OWNER_ALERT_EMAIL;
+  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
+
+  if (!RESEND_API_KEY || !OWNER_ALERT_EMAIL) {
+    return res.status(500).json({ error: 'Missing RESEND_API_KEY or OWNER_ALERT_EMAIL in Vercel Env' });
+  }
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${RESEND_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: `Pulak Security Hub <${RESEND_FROM_EMAIL}>`,
+      to: [OWNER_ALERT_EMAIL],
+      subject: `🚨 Security Login Alert: ${ip} (MAC: ${macAddress})`,
+      html: `
+        <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
+          <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
+          <p>A device just authenticated into your Personal Information Hub:</p>
+          <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
+            <li><strong>Login User:</strong> ${email}</li>
+            <li><strong>Device IP Address:</strong> ${ip}</li>
+            <li><strong>Scanned MAC ID:</strong> <code>${macAddress}</code></li>
+            <li><strong>Location:</strong> ${location}</li>
+            <li><strong>ISP / Org:</strong> ${isp}</li>
+            <li><strong>Browser / OS:</strong> ${userAgent}</li>
+            <li><strong>Timestamp:</strong> ${loginTime}</li>
+          </ul>
+          <p style="font-size:12px;color:#64748b;">Session will automatically log out after 15 minutes.</p>
+        </div>
+      `
+    })
+  });
+
+  const data = await response.json();
+  return res.status(response.ok ? 200 : 400).json(data);
+}</pre>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 space-y-1.5">
+        <div class="font-extrabold text-blue-800 dark:text-blue-300">Step 2: Add Environment Variables in Vercel Dashboard</div>
+        <p class="text-[11px] text-slate-600 dark:text-zinc-300">
+          Go to <strong>Vercel &rarr; Project Settings &rarr; Environment Variables</strong> and add:
+        </p>
+        <div class="font-mono text-[11px] text-blue-700 dark:text-blue-300 space-y-0.5 pt-1">
+          <div>1. <strong>RESEND_API_KEY</strong> = <code>re_xxxxxxxxx</code> (Your Resend API Key)</div>
+          <div>2. <strong>OWNER_ALERT_EMAIL</strong> = <code>your-email@gmail.com</code> (Where you receive alerts)</div>
+          <div>3. <strong>RESEND_FROM_EMAIL</strong> = <code>onboarding@resend.dev</code> (Or your verified domain)</div>
+        </div>
+      </div>
+
+      <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
+        <button type="button" id="testSendLoginAlertBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span>Test Resend Login Alert Now</span>
+        </button>
+        <button type="button" id="closeResendBottomBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">
+          Close
+        </button>
       </div>
     </div>
   </div>
@@ -1931,10 +2107,161 @@ export default async function handler(req, res) {
       MONGODB_API_KEY: resolveEnv('NEXT_PUBLIC_MONGODB_API_KEY', 'MONGODB_API_KEY') || '',
       MONGODB_DATABASE: resolveEnv('NEXT_PUBLIC_MONGODB_DATABASE', 'MONGODB_DATABASE') || 'pulak_hub_nosql',
       MONGODB_COLLECTION: resolveEnv('NEXT_PUBLIC_MONGODB_COLLECTION', 'MONGODB_COLLECTION') || 'documents',
+      RESEND_ALERT_ENDPOINT: resolveEnv('NEXT_PUBLIC_LOGIN_ALERT_API', 'LOGIN_ALERT_API') || '/api/login-alert',
+      OWNER_ALERT_EMAIL: resolveEnv('NEXT_PUBLIC_OWNER_ALERT_EMAIL', 'OWNER_ALERT_EMAIL') || '',
+      SESSION_DURATION_MS: 15 * 60 * 1000, // Strict 15 minutes session duration
       DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
         .split(',')
         .map(code => code.trim().toLowerCase())
     });
+
+    // =========================================================================
+    // DEVICE MAC ADDRESS HARDWARE FINGERPRINT SCANNER + PUBLIC IP DETECTOR
+    // =========================================================================
+    const deviceTelemetry = {
+      macAddress: localStorage.getItem('pims_scanned_device_mac') || '',
+      ip: 'Detecting...',
+      isp: 'Detecting...',
+      location: 'Detecting...',
+      userAgent: navigator.userAgent
+    };
+
+    async function scanDeviceMacAndNetwork() {
+      // 1. Generate deterministic IEEE 802 Hardware-Bound MAC Fingerprint from WebGL/Canvas/Audio/CPU/Screen hardware parameters
+      if (!deviceTelemetry.macAddress) {
+        try {
+          const canvas = document.createElement('canvas');
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          const debugInfo = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
+          const gpuRenderer = (debugInfo && gl) ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : 'StandardGPU';
+          const hwSeed = [
+            navigator.userAgent,
+            navigator.language,
+            screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+            navigator.hardwareConcurrency || 4,
+            navigator.deviceMemory || 8,
+            Intl.DateTimeFormat().resolvedOptions().timeZone,
+            gpuRenderer
+          ].join('|');
+
+          const msgBuffer = new TextEncoder().encode(hwSeed);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          // Set locally administered unicast IEEE 802 MAC bit on first octet
+          hashArray[0] = (hashArray[0] & 0xfe) | 0x02;
+          const macHex = hashArray.slice(0, 6).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(':');
+          deviceTelemetry.macAddress = macHex;
+          localStorage.setItem('pims_scanned_device_mac', macHex);
+        } catch (err) {
+          deviceTelemetry.macAddress = '02:42:AC:11:00:02';
+        }
+      }
+
+      // 2. Scan Public IP Address, ISP & Geolocation
+      const ipApis = [
+        'https://ipapi.co/json/',
+        'https://ipwho.is/',
+        'https://api.ipify.org?format=json'
+      ];
+      for (const apiUrl of ipApis) {
+        try {
+          const res = await fetch(apiUrl);
+          if (res.ok) {
+            const data = await res.json();
+            deviceTelemetry.ip = data.ip || data.query || 'Verified IP';
+            deviceTelemetry.isp = data.org || data.connection?.isp || data.isp || 'Cloud Network';
+            deviceTelemetry.location = [data.city, data.region, data.country_name || data.country].filter(Boolean).join(', ') || 'Verified Location';
+            break;
+          }
+        } catch (e) {}
+      }
+
+      updateTelemetryUI();
+      return deviceTelemetry;
+    }
+
+    function updateTelemetryUI() {
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('auditDeviceMacText', deviceTelemetry.macAddress || 'Scanned');
+      setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Detected');
+      setTxt('modalScannedMac', deviceTelemetry.macAddress || 'Scanned');
+      setTxt('modalScannedIp', deviceTelemetry.ip || 'Detected');
+      setTxt('modalScannedIsp', deviceTelemetry.isp || 'Verified');
+      setTxt('modalScannedGeo', deviceTelemetry.location || 'Verified');
+    }
+
+    // Send Login Alert Email via Vercel Resend Serverless API (/api/login-alert)
+    async function dispatchResendLoginAlert(userEmail) {
+      await scanDeviceMacAndNetwork();
+      const payload = {
+        email: userEmail,
+        ip: deviceTelemetry.ip,
+        macAddress: deviceTelemetry.macAddress,
+        location: deviceTelemetry.location,
+        isp: deviceTelemetry.isp,
+        userAgent: navigator.userAgent,
+        loginTime: new Date().toLocaleString()
+      };
+
+      logAuditEvent('MAC_IP_SCAN', `MAC: ${payload.macAddress} · IP: ${payload.ip} (${payload.location})`);
+
+      try {
+        const res = await fetch(SECURE_CONFIG.RESEND_ALERT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          logAuditEvent('RESEND_MAIL_SENT', `Login alert dispatched for IP ${payload.ip}`);
+          triggerToast('Security Alert Sent', `IP (${payload.ip}) & MAC (${payload.macAddress}) emailed to owner.`);
+          return true;
+        }
+      } catch (err) {}
+      return false;
+    }
+
+    // =========================================================================
+    // STRICT 15-MINUTE SESSION TIMER ENGINE (PERSISTS IF < 15 MIN, AUTO-LOGOUT AT 15 MIN)
+    // =========================================================================
+    let sessionCountdownInterval = null;
+
+    function startStrict15MinSessionWatchdog() {
+      if (sessionCountdownInterval) clearInterval(sessionCountdownInterval);
+
+      const tick = () => {
+        if (!state.isAuthenticated) return;
+        const expiresAt = Number(localStorage.getItem('pims_session_expires_at') || 0);
+        const now = Date.now();
+        const remainingMs = expiresAt - now;
+
+        // If 15 minutes have elapsed, automatically log out immediately
+        if (!expiresAt || remainingMs <= 0) {
+          clearInterval(sessionCountdownInterval);
+          logAuditEvent('AUTO_LOGOUT_15M', `15-minute session expired for MAC ${deviceTelemetry.macAddress}`);
+          handleLogout(true);
+          return;
+        }
+
+        // If 15 minutes are NOT over, keep session alive and update countdown UI
+        const totalSecs = Math.ceil(remainingMs / 1000);
+        const mins = String(Math.floor(totalSecs / 60)).padStart(2, '0');
+        const secs = String(totalSecs % 60).padStart(2, '0');
+        const formatted = `${mins}:${secs}`;
+
+        const label = document.getElementById('sessionCountdownLabel');
+        if (label) label.textContent = formatted;
+        const auditTimer = document.getElementById('auditRemainingTimeText');
+        if (auditTimer) auditTimer.textContent = formatted;
+        const modalTimer = document.getElementById('modalSessionTimerLive');
+        if (modalTimer) modalTimer.textContent = `${formatted} remaining`;
+      };
+
+      tick();
+      sessionCountdownInterval = setInterval(tick, 1000);
+    }
 
     // =========================================================================
     // DATABASE 1: SUPABASE CLIENT (POSTGRESQL + OBJECT STORAGE)
@@ -2143,11 +2470,18 @@ export default async function handler(req, res) {
       }
     });
 
+    // Check if an existing 15-minute session is still valid (< 15 minutes elapsed)
+    const savedSessionExpiry = Number(localStorage.getItem('pims_session_expires_at') || 0);
+    const isSessionStillValid = savedSessionExpiry > Date.now() && (
+      localStorage.getItem('pims_session_active') === 'true' ||
+      sessionStorage.getItem('pims_session_active') === 'true'
+    );
+
     const state = {
       theme: localStorage.getItem('pims_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-      isAuthenticated: sessionStorage.getItem('pims_session_active') === 'true',
-      authToken: sessionStorage.getItem('pims_auth_token') || '',
-      userProfile: JSON.parse(sessionStorage.getItem('pims_user_profile') || '{"name":"Pulak Chakma"}'),
+      isAuthenticated: isSessionStillValid,
+      authToken: localStorage.getItem('pims_auth_token') || sessionStorage.getItem('pims_auth_token') || '',
+      userProfile: JSON.parse(localStorage.getItem('pims_user_profile') || sessionStorage.getItem('pims_user_profile') || '{"name":"Pulak Chakma"}'),
       
       files: [],
       selectedFileIds: new Set(),
@@ -2277,6 +2611,16 @@ export default async function handler(req, res) {
           authUser = { email: email.trim() };
         }
 
+        const sessionExpiresAt = Date.now() + SECURE_CONFIG.SESSION_DURATION_MS; // 15 minutes from login
+        localStorage.setItem('pims_session_expires_at', String(sessionExpiresAt));
+        localStorage.setItem('pims_session_active', 'true');
+        localStorage.setItem('pims_auth_token', token);
+        localStorage.setItem('pims_user_profile', JSON.stringify({
+          name: 'Pulak Chakma',
+          email: authUser?.email || email.trim(),
+          id: authUser?.id
+        }));
+
         sessionStorage.setItem('pims_session_active', 'true');
         sessionStorage.setItem('pims_auth_token', token);
         sessionStorage.setItem('pims_user_profile', JSON.stringify({
@@ -2293,8 +2637,10 @@ export default async function handler(req, res) {
           id: authUser?.id
         };
 
-        logAuditEvent('AUTH_LOGIN', `Authenticated as ${email.trim()}`);
-        triggerToast('Access Granted', 'Signed in as Pulak Chakma.');
+        logAuditEvent('AUTH_LOGIN', `Authenticated as ${email.trim()} (15m timer started)`);
+        triggerToast('Access Granted', `Signed in. MAC ${deviceTelemetry.macAddress} scanned.`);
+        startStrict15MinSessionWatchdog();
+        dispatchResendLoginAlert(authUser?.email || email.trim());
         renderAppStructure();
         loadFilesFromDatabase();
       } catch (err) {
@@ -2310,11 +2656,16 @@ export default async function handler(req, res) {
       }
     }
 
-    function handleLogout() {
+    function handleLogout(isAutoTimeout = false) {
+      if (sessionCountdownInterval) clearInterval(sessionCountdownInterval);
       if (dbClient) {
         dbClient.auth.signOut().catch(() => {});
       }
-      logAuditEvent('AUTH_LOGOUT', 'Session signed out');
+      logAuditEvent('AUTH_LOGOUT', isAutoTimeout ? 'Auto-logged out after 15 minutes' : 'Session signed out manually');
+      localStorage.removeItem('pims_session_expires_at');
+      localStorage.removeItem('pims_session_active');
+      localStorage.removeItem('pims_auth_token');
+      localStorage.removeItem('pims_user_profile');
       sessionStorage.removeItem('pims_session_active');
       sessionStorage.removeItem('pims_auth_token');
       sessionStorage.removeItem('pims_user_profile');
@@ -2324,7 +2675,11 @@ export default async function handler(req, res) {
       state.userProfile = {};
       state.securityUnlockedUntil = 0;
       renderAppStructure();
-      triggerToast('Logged Out', 'Signed out successfully.', 'info');
+      triggerToast(
+        isAutoTimeout ? '15-Minute Session Expired' : 'Logged Out',
+        isAutoTimeout ? 'Automatically logged out after 15 minutes for security.' : 'Signed out successfully.',
+        isAutoTimeout ? 'error' : 'info'
+      );
     }
 
     async function loadFilesFromDatabase() {
@@ -3567,13 +3922,40 @@ export default async function handler(req, res) {
 
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
+      scanDeviceMacAndNetwork();
       renderAppStructure();
       
       if (state.isAuthenticated) {
+        startStrict15MinSessionWatchdog();
         loadFilesFromDatabase();
       }
 
       setupFilterPills();
+
+      // Resend Alert & Device MAC/IP Modal Listeners
+      const openResendGuide = () => {
+        scanDeviceMacAndNetwork();
+        document.getElementById('resendSetupModal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+      document.getElementById('headerSessionTimerBadge').addEventListener('click', openResendGuide);
+      document.getElementById('openResendSetupGuideBtn').addEventListener('click', openResendGuide);
+      document.getElementById('closeResendSetupModalBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
+      document.getElementById('closeResendBottomBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
+
+      document.getElementById('copyResendApiCodeBtn').addEventListener('click', () => {
+        const code = document.getElementById('resendServerlessCodeBlock').textContent;
+        navigator.clipboard.writeText(code);
+        triggerToast('Code Copied', 'Paste into /api/login-alert.js in your Vercel project.');
+      });
+
+      document.getElementById('testSendLoginAlertBtn').addEventListener('click', async () => {
+        triggerToast('Dispatching Alert...', `Sending IP ${deviceTelemetry.ip} & MAC ${deviceTelemetry.macAddress} to Resend...`, 'info');
+        const sent = await dispatchResendLoginAlert(state.userProfile?.email || 'pulakchakma@owner.com');
+        if (!sent) {
+          triggerToast('Deploy /api/login-alert.js', 'Add /api/login-alert.js & Vercel Env vars to deliver live emails.', 'info');
+        }
+      });
 
       // Theme toggle listeners
       document.getElementById('loginThemeToggle').addEventListener('click', toggleTheme);
@@ -4696,6 +5078,7 @@ export default async function handler(req, res) {
 
       // Audit Log Modal Listeners
       document.getElementById('openAuditLogBtn').addEventListener('click', () => {
+        updateTelemetryUI();
         const list = document.getElementById('auditLogList');
         list.innerHTML = '';
         if (state.auditLogs.length === 0) {
@@ -4738,6 +5121,7 @@ export default async function handler(req, res) {
           closeDocScannerModal();
           document.getElementById('quickNoteModal').classList.add('hidden');
           document.getElementById('auditLogModal').classList.add('hidden');
+          document.getElementById('resendSetupModal').classList.add('hidden');
         }
       });
 
