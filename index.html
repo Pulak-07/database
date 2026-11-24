@@ -54,9 +54,6 @@
   <!-- jsPDF Library for Multi-Page Document Scanning to PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-  <!-- Vercel Environment Variables Loader -->
-  <script src="env.js" onerror="this.remove()"></script>
-
   <style>
     *, html, body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -78,7 +75,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(100, 116, 139, 0.6);
     }
-    /* Hide scrollbar for clean mobile horizontal carousels */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -97,14 +93,12 @@
         height: 480px;
       }
     }
-    /* Modern atmospheric gradient stage */
     .drive-stage-bg {
       background: radial-gradient(circle at 12% 18%, #2563eb 0%, #1d4ed8 42%, #0f172a 100%);
     }
     .dark .drive-stage-bg {
       background: radial-gradient(circle at 12% 18%, #0f172a 0%, #090d16 55%, #020617 100%);
     }
-    /* Subtle glass effect */
     .glass-panel {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(12px);
@@ -122,7 +116,7 @@
 
 <body class="drive-stage-bg text-slate-800 dark:text-zinc-100 min-h-screen flex flex-col p-0 sm:p-3 md:p-5 lg:p-6 antialiased selection:bg-blue-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
 
-  <!-- GLOBAL FULL-SCREEN DRAG & DROP OVERLAY (NEW FUNCTION) -->
+  <!-- GLOBAL FULL-SCREEN DRAG & DROP OVERLAY -->
   <div id="globalDropzoneOverlay" class="hidden fixed inset-0 z-[90] bg-blue-600/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-white pointer-events-none transition-all">
     <div class="w-full max-w-xl border-4 border-dashed border-white/70 rounded-[36px] p-12 text-center flex flex-col items-center space-y-4 bg-white/10 shadow-2xl">
       <div class="w-20 h-20 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-xl animate-bounce">
@@ -130,13 +124,13 @@
       </div>
       <h2 class="text-2xl font-extrabold tracking-tight">Drop Files Anywhere to Upload</h2>
       <p class="text-sm text-blue-100 max-w-md">
-        Release your files to immediately open thePulak Chakma Cloud Uploader with your documents queued.
+        Release your files to immediately open the Pulak Chakma Cloud Uploader with your documents queued.
       </p>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 1. LOGIN SCREEN CONTAINER (ENHANCED ENTERPRISE GLASS DESIGN) -->
+  <!-- 1. LOGIN SCREEN CONTAINER -->
   <!-- ========================================================================= -->
   <div id="loginSection" class="min-h-[92vh] flex flex-col justify-center items-center px-4 relative my-auto">
     
@@ -144,7 +138,7 @@
     <div class="absolute top-3 right-3 flex items-center gap-2.5">
       <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Encrypted Cloud Vault v2.5</span>
+        <span>Vercel Env Secured Vault v3.0</span>
       </div>
       <button
         id="loginThemeToggle"
@@ -160,10 +154,8 @@
     <!-- Login Card -->
     <div class="w-full max-w-md bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-[26px] sm:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-2xl border border-white/50 dark:border-zinc-800 space-y-5 sm:space-y-6 relative overflow-hidden">
       
-      <!-- Top decorative accent bar -->
       <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400"></div>
 
-      <!-- User Previous Logo & Identity Branding -->
       <div class="text-center space-y-3 pt-1">
         <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-2xl border-2 border-blue-100 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-blue-50 dark:bg-zinc-800 shadow-lg ring-4 ring-blue-500/10">
           <img
@@ -185,15 +177,13 @@
             Pulak Chakma
           </h1>
           <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5" id="loginSubtitle">
-            Personal Information Hub · Database Secured Storage
+            Personal Information Hub · Vercel Environment Secured
           </p>
         </div>
       </div>
 
       <!-- Auth Form -->
       <form id="loginForm" class="space-y-4 text-sm">
-        
-        <!-- Error Banner -->
         <div id="loginErrorBanner" class="hidden p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2.5">
           <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-rose-500"></i>
           <span id="loginErrorMessage">Invalid credentials.</span>
@@ -245,34 +235,29 @@
       </form>
 
       <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-        <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3 text-blue-500"></i> Supabase Cloud Sync</span>
-        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> Passcode Shield Active</span>
+        <span class="flex items-center gap-1"><i data-lucide="cloud" class="w-3 h-3 text-blue-500"></i> Vercel Env Runtime</span>
+        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> Server-Verified Shield</span>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 2. MAIN APPLICATION WORKSPACE (REDESIGNED FULL-STACK INTERFACE) -->
+  <!-- 2. MAIN APPLICATION WORKSPACE -->
   <!-- ========================================================================= -->
   <div id="appSection" class="hidden w-full max-w-[1620px] mx-auto bg-white dark:bg-zinc-900 rounded-none sm:rounded-[24px] md:rounded-[32px] shadow-2xl overflow-hidden flex flex-col my-0 sm:my-auto min-h-screen sm:min-h-0 border-0 sm:border border-white/20 dark:border-zinc-800/90">
     
-    <!-- Outer Application Body: Left Blue Sidebar + Right Content Area -->
     <div class="flex-1 flex flex-col lg:flex-row min-h-screen sm:min-h-[880px] relative">
       
-      <!-- Mobile Backdrop Overlay -->
       <div id="mobileSidebarBackdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-30 lg:hidden"></div>
 
       <!-- ===================================================================== -->
-      <!-- LEFT BLUE SIDEBAR (SLEEK BRAND GRADIENT + ANALYTICS METERS) -->
+      <!-- LEFT BLUE SIDEBAR -->
       <!-- ===================================================================== -->
       <aside
         id="appSidebar"
         class="fixed lg:static inset-y-0 left-0 z-40 w-[84vw] max-w-[300px] lg:w-[272px] bg-gradient-to-b from-[#1a64f0] via-[#1553c7] to-[#0e3a94] text-white flex flex-col justify-between shrink-0 select-none transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none overflow-y-auto lg:overflow-visible"
       >
-        <!-- Top Logo & Navigation Section -->
         <div class="p-5 pb-2 flex-1 flex flex-col overflow-hidden">
-          
-          <!-- Pulak Chakma Custom Logo + Name in Header -->
           <div class="flex items-center justify-between pb-1">
             <div id="brandHeaderBtn" class="flex items-center gap-3 cursor-pointer group">
               <div class="w-10 h-10 rounded-xl overflow-hidden border-2 border-white/60 bg-white/10 flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
@@ -296,13 +281,12 @@
               </div>
             </div>
 
-            <!-- Mobile Close Button -->
             <button id="closeMobileNavBtn" class="lg:hidden p-1.5 rounded-xl hover:bg-white/20 text-white cursor-pointer">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
           </div>
 
-          <!-- Primary Action Buttons: Upload File + Quick Note Generator (NEW) -->
+          <!-- Primary Action Buttons -->
           <div class="mt-5 mb-5 space-y-2">
             <button
               id="openUploadModalBtn"
@@ -315,7 +299,6 @@
             <button
               id="openDocScannerBtn"
               class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-400/25 to-teal-400/25 hover:from-emerald-400/35 hover:to-teal-400/35 text-white border border-emerald-300/30 font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-              title="Scan physical documents with Camera or Photos and compile to PDF"
             >
               <i data-lucide="scan-line" class="w-4 h-4 text-emerald-300"></i>
               <span>Google Doc Scanner &rarr; PDF</span>
@@ -324,7 +307,6 @@
             <button
               id="openQuickNoteModalBtn"
               class="w-full py-2.5 px-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
-              title="Create a text/markdown document directly in the cloud"
             >
               <i data-lucide="file-plus-2" class="w-3.5 h-3.5 text-sky-200"></i>
               <span>Create Cloud Note / Snippet</span>
@@ -381,7 +363,7 @@
             </button>
           </div>
 
-          <!-- Categories Sub-list (Original 7 Categories Preserved) -->
+          <!-- Categories Sub-list -->
           <div class="mt-4 pt-3 border-t border-white/15 flex-1 flex flex-col min-h-0">
             <div class="flex items-center justify-between px-3.5 mb-1.5">
               <span class="text-[10px] font-bold uppercase tracking-wider text-blue-200/70">
@@ -400,11 +382,10 @@
               STORAGE TELEMETRY
             </span>
             <span id="sidebarDbStatus" class="text-[10px] bg-emerald-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> Live
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> Vercel Env
             </span>
           </div>
 
-          <!-- Dynamic Storage Meter -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-[11px]">
               <span class="flex items-center gap-1.5 font-medium"><i data-lucide="hard-drive" class="w-3.5 h-3.5 text-sky-300"></i> Cloud Volume</span>
@@ -414,22 +395,21 @@
               <div id="storageProgressBar" class="bg-gradient-to-r from-sky-300 to-emerald-300 h-full rounded-full transition-all duration-500" style="width: 35%"></div>
             </div>
             <div class="text-[10px] text-white/65 flex justify-between" id="storageSummaryLabel">
-              <span>Database Cloud · Auto URL</span>
+              <span>Zero Hardcoded Secrets</span>
               <span>Passcode Shield</span>
             </div>
           </div>
 
-          <!-- Quick Tools Row: Sync + JSON Backup + Audit Log + Dual DB Config -->
           <div class="pt-1 grid grid-cols-2 gap-1.5">
             <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync Both Databases Now">
               <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3 h-3"></i>
               <span>Dual Sync</span>
             </button>
-            <button id="openDualDbModalBtn" class="py-1.5 px-2 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-[10px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Configure Supabase + MongoDB Dual Engine">
+            <button id="openDualDbModalBtn" class="py-1.5 px-2 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-[10px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Dual Database Status">
               <i data-lucide="layers" class="w-3 h-3 text-emerald-300"></i>
               <span>2-DB Engine</span>
             </button>
-            <button id="exportMetadataBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export Backup Catalog (JSON/CSV)">
+            <button id="exportMetadataBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export Backup Catalog (JSON)">
               <i data-lucide="download-cloud" class="w-3 h-3"></i>
               <span>Backup</span>
             </button>
@@ -446,10 +426,8 @@
       <!-- ===================================================================== -->
       <div class="flex-1 flex flex-col overflow-hidden bg-slate-50/50 dark:bg-zinc-900 pb-20 lg:pb-0">
         
-        <!-- TOP APP HEADER (COMMAND BAR + TOOLS + PULAK CHAKMA PROFILE) -->
         <header class="px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-slate-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
           
-          <!-- Mobile Hamburger Toggle -->
           <button
             id="mobileMenuToggleBtn"
             class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 hover:bg-slate-200 cursor-pointer shrink-0 active:scale-95 transition-transform"
@@ -458,7 +436,6 @@
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
 
-          <!-- Search & Command Palette Bar (Supports Ctrl+K / ⌘K) -->
           <div class="flex-1 max-w-2xl flex items-center gap-2 min-w-0">
             <div class="relative flex-1 flex items-center min-w-0">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
@@ -484,30 +461,21 @@
             </div>
           </div>
 
-          <!-- Header Right Icons: Security Lock Status + Theme + Profile + Sign Out -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-
-            <!-- Hidden 15-Minute Auto-Logout Timer (Runs silently in background) -->
-            <button
-              id="headerSessionTimerBadge"
-              class="hidden"
-              aria-hidden="true"
-            >
+            <button id="headerSessionTimerBadge" class="hidden" aria-hidden="true">
               <span id="sessionCountdownLabel">15:00</span>
             </button>
 
-            <!-- Dual Database Live Status Pill (SUPABASE + MONGODB) -->
             <button
               id="headerDualDbBadgeBtn"
               class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer hover:bg-emerald-100 transition-all"
-              title="Dual Database Engine Active (Supabase + MongoDB) - Click to configure"
+              title="Dual Database Engine Active (Supabase + MongoDB via Vercel Env)"
             >
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
               <span id="headerDualDbText" class="hidden xl:inline">DB1: Supabase + DB2: MongoDB</span>
               <span class="xl:hidden font-mono text-[10px]">2-DB</span>
             </button>
 
-            <!-- Session Security Unlock Status Badge (NEW FUNCTION) -->
             <button
               id="sessionUnlockBadgeBtn"
               class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold cursor-pointer hover:bg-amber-100 transition-all"
@@ -517,7 +485,6 @@
               <span id="sessionLockText" class="hidden md:inline">Passcode Gate: Armed</span>
             </button>
 
-            <!-- Command Palette Trigger (Mobile/Tablet) -->
             <button
               id="mobileCmdBtn"
               class="sm:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-all cursor-pointer"
@@ -526,7 +493,6 @@
               <i data-lucide="terminal" class="w-4 h-4"></i>
             </button>
 
-            <!-- Settings Theme Toggle -->
             <button
               id="appThemeToggle"
               class="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 transition-all cursor-pointer"
@@ -536,7 +502,6 @@
               <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
             </button>
 
-            <!-- Pulak Chakma Profile Avatar Pill -->
             <div class="flex items-center gap-2 pl-1 border-l border-slate-200 dark:border-zinc-800">
               <div class="hidden xl:block text-right">
                 <div class="text-xs font-bold text-slate-800 dark:text-zinc-100 leading-none" id="userDisplayName">
@@ -561,7 +526,6 @@
               </div>
             </div>
 
-            <!-- Sign Out Icon -->
             <button id="logoutBtn" class="hidden sm:inline-flex p-2.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer" title="Sign out">
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
@@ -571,10 +535,8 @@
         <!-- MAIN SCROLLABLE CONTENT BODY -->
         <main class="flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
           
-          <!-- Breadcrumb + Heading Bar + View & Sort Controls -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-1">
             <div>
-              <!-- Dynamic Breadcrumb Trail (NEW) -->
               <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium text-slate-400 dark:text-zinc-500 mb-0.5 sm:mb-1">
                 <span class="hover:text-blue-600 cursor-pointer" id="breadcrumbRootBtn">MY INFORMATION</span>
                 <i data-lucide="chevron-right" class="w-3 h-3"></i>
@@ -590,10 +552,7 @@
               </div>
             </div>
 
-            <!-- Right Controls: Sort Dropdown + View Switchers + Analytics Toggle -->
             <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
-              
-              <!-- Multi-Attribute Sort Engine (NEW FUNCTION) -->
               <div class="flex-1 sm:flex-initial flex items-center bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700/80 rounded-xl px-2.5 py-1.5 text-xs shadow-2xs min-w-0">
                 <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-400 mr-1.5 shrink-0"></i>
                 <select id="sortOrderSelect" class="w-full bg-transparent text-slate-700 dark:text-zinc-200 font-semibold outline-none cursor-pointer text-xs truncate">
@@ -606,7 +565,6 @@
                 </select>
               </div>
 
-              <!-- View Mode Group: Table / Grid / Compact -->
               <div class="flex items-center bg-slate-100 dark:bg-zinc-800 p-1 rounded-xl border border-slate-200/60 dark:border-zinc-700/60 shrink-0">
                 <button id="viewTableBtn" class="p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer" title="Table View">
                   <i data-lucide="list" class="w-4 h-4"></i>
@@ -622,9 +580,7 @@
             </div>
           </div>
 
-          <!-- ================================================================= -->
-          <!-- LIVE ANALYTICS & TELEMETRY RIBBON (RESPONSIVE 2x2 ON MOBILE) -->
-          <!-- ================================================================= -->
+          <!-- LIVE ANALYTICS & TELEMETRY RIBBON -->
           <section id="analyticsRibbonSection" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
             <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
               <div class="min-w-0">
@@ -670,7 +626,7 @@
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Vault Security</div>
                 <div class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate" id="statVaultStatus">Protected</div>
                 <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate">
-                  Passcode Gate
+                  Server Passcode Gate
                 </div>
               </div>
               <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -679,9 +635,7 @@
             </div>
           </section>
 
-          <!-- ================================================================= -->
-          <!-- SECTION 1: QUICK ACCESS (SWIPEABLE ON MOBILE, GRID ON DESKTOP) -->
-          <!-- ================================================================= -->
+          <!-- QUICK ACCESS FOLDERS -->
           <section id="quickAccessSection" class="space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -696,10 +650,7 @@
               </button>
             </div>
 
-            <!-- Horizontal snap scroll on mobile, 4-column grid on desktop -->
             <div class="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-1 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
-              
-              <!-- Card 1: Active Blue Folder (03_PROJECTS / Projects) -->
               <div
                 data-category="projects"
                 class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-gradient-to-br from-[#1a64f0] to-[#1246b5] text-white p-4 sm:p-5 rounded-[22px] shadow-lg shadow-blue-500/15 cursor-pointer hover:shadow-xl hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
@@ -730,7 +681,6 @@
                 </div>
               </div>
 
-              <!-- Card 2: Soft Folder (02_EDUCATION / Education) -->
               <div
                 data-category="education"
                 class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
@@ -758,7 +708,6 @@
                 </div>
               </div>
 
-              <!-- Card 3: Soft Folder (01_PERSONAL / Personal) -->
               <div
                 data-category="personal"
                 class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 text-slate-800 dark:text-zinc-100 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
@@ -786,7 +735,6 @@
                 </div>
               </div>
 
-              <!-- Card 4: Soft Folder (04_CAREER / Career) -->
               <div
                 data-category="career"
                 class="quick-folder-card snap-start shrink-0 w-[230px] sm:w-auto group relative bg-white dark:bg-zinc-800/90 p-4 sm:p-5 rounded-[22px] border border-slate-200/80 dark:border-zinc-700/60 shadow-2xs cursor-pointer hover:shadow-md hover:border-blue-300 dark:hover:border-blue-700 hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[136px] sm:min-h-[144px]"
@@ -814,16 +762,11 @@
                   <i data-lucide="folder" class="w-4 h-4 text-slate-300 group-hover:text-blue-500 transition-colors"></i>
                 </div>
               </div>
-
             </div>
           </section>
 
-          <!-- ================================================================= -->
-          <!-- SECTION 2: ALL FILES + SUBCATEGORY CHIPS + BULK OPERATIONS -->
-          <!-- ================================================================= -->
+          <!-- ALL FILES + FILTERS + BULK OPERATIONS -->
           <section class="space-y-3.5">
-            
-            <!-- Filter Bar: Type Pills + Priority Pills + Year + Reset -->
             <div class="bg-white dark:bg-zinc-800/80 p-3 sm:p-3.5 rounded-2xl border border-slate-200/70 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 shadow-2xs">
               <div class="flex items-center justify-between sm:justify-start gap-2 flex-wrap">
                 <div class="flex items-center gap-1.5">
@@ -835,7 +778,6 @@
                 </div>
                 
                 <div class="flex items-center gap-1.5">
-                  <!-- Subcategory Dynamic Filter -->
                   <select id="subcategoryFilterDropdown" class="px-2 sm:px-2.5 py-1 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs text-slate-700 dark:text-zinc-300 outline-none cursor-pointer font-medium max-w-[130px] sm:max-w-none truncate">
                     <option value="All">Subcategory: All</option>
                   </select>
@@ -846,7 +788,6 @@
                 </div>
               </div>
 
-              <!-- Multi-Criteria Type & Priority Pills (Horizontally scrollable on mobile) -->
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 text-xs">
                 <div id="typeFilterPills" class="flex items-center gap-1 shrink-0"></div>
                 <div class="h-4 w-[1px] bg-slate-200 dark:bg-zinc-700 mx-1 shrink-0"></div>
@@ -857,7 +798,7 @@
               </div>
             </div>
 
-            <!-- BULK SELECTION FLOATING TOOLBAR (NEW FUNCTION) -->
+            <!-- BULK SELECTION FLOATING TOOLBAR -->
             <div id="bulkActionBar" class="hidden bg-slate-900 dark:bg-blue-950 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 flex flex-wrap items-center justify-between gap-3 transition-all">
               <div class="flex items-center gap-3">
                 <span id="bulkSelectedCount" class="px-2.5 py-0.5 rounded-full bg-blue-500 text-white font-mono text-xs font-bold">0 selected</span>
@@ -883,8 +824,6 @@
             <div id="fileTableWrapper" class="w-full bg-white dark:bg-zinc-900 rounded-2xl overflow-visible border border-slate-200/80 dark:border-zinc-800 shadow-2xs">
               <div class="overflow-x-auto rounded-2xl">
                 <table class="w-full text-left text-xs text-slate-600 dark:text-zinc-300">
-                  
-                  <!-- Table Header -->
                   <thead class="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-zinc-500 bg-slate-50/70 dark:bg-zinc-800/50 border-b border-slate-100 dark:border-zinc-800">
                     <tr>
                       <th class="py-3 pl-3 sm:pl-4 pr-1 sm:pr-2 w-8 sm:w-9">
@@ -898,16 +837,12 @@
                       <th class="py-3 px-3 sm:px-4 text-right font-semibold">ACTIONS</th>
                     </tr>
                   </thead>
-
-                  <!-- Table Body (Populated dynamically) -->
-                  <tbody id="fileTableBody" class="divide-y divide-slate-100 dark:divide-zinc-800/70">
-                    <!-- Dynamic Rows Rendered by JS -->
-                  </tbody>
+                  <tbody id="fileTableBody" class="divide-y divide-slate-100 dark:divide-zinc-800/70"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- Grid View Outlet (Toggled when grid view selected) -->
+            <!-- Grid View Outlet -->
             <div id="fileCardsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4 pt-1"></div>
 
             <!-- Empty Files Fallback -->
@@ -928,14 +863,10 @@
                 </button>
               </div>
             </div>
-
           </section>
-
         </main>
 
-        <!-- ================================================================= -->
-        <!-- MOBILE BOTTOM NAVIGATION BAR (FIXED ON MOBILE / TABLET PORTRAIT) -->
-        <!-- ================================================================= -->
+        <!-- MOBILE BOTTOM NAVIGATION BAR -->
         <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-slate-200/80 dark:border-zinc-800 px-2 py-1.5 flex items-center justify-around shadow-2xl">
           <button data-mob-tab="dashboard" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-blue-600 dark:text-blue-400 font-bold text-[10px] gap-0.5 cursor-pointer">
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
@@ -947,30 +878,27 @@
             <span>Files</span>
           </button>
 
-          <!-- Floating Center Upload Trigger -->
           <button id="mobileBottomUploadBtn" class="flex items-center justify-center w-11 h-11 -mt-4 rounded-2xl bg-gradient-to-tr from-[#1a64f0] to-[#3b82f6] text-white shadow-lg shadow-blue-500/35 active:scale-95 transition-transform cursor-pointer" title="Upload New File">
             <i data-lucide="plus" class="w-5 h-5"></i>
           </button>
 
-          <!-- Mobile Quick Scanner Trigger -->
           <button id="mobileBottomScanBtn" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-emerald-600 dark:text-emerald-400 font-bold text-[10px] gap-0.5 cursor-pointer" title="Scan Document to PDF">
             <i data-lucide="scan-line" class="w-4 h-4"></i>
             <span>Scan PDF</span>
           </button>
 
           <button id="mobileBottomMenuBtn" class="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 dark:text-zinc-400 font-semibold text-[10px] gap-0.5 cursor-pointer">
-            <i data-lucide="Menu" class="w-4 h-4"></i>
+            <i data-lucide="menu" class="w-4 h-4"></i>
             <span>Folders</span>
           </button>
         </nav>
 
       </div>
-
     </div>
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL (Database Storage Auto URL + Dual-DB Persistence) -->
+  <!-- 3. UPLOAD FILE MODAL -->
   <!-- ========================================================================= -->
   <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -986,8 +914,6 @@
       </div>
 
       <form id="uploadDocumentForm" class="space-y-3.5 text-xs">
-        
-        <!-- Multi-File Drop Area -->
         <div class="p-6 border-2 border-dashed border-blue-200 dark:border-zinc-700 rounded-2xl text-center cursor-pointer relative hover:border-blue-500 bg-blue-50/40 dark:bg-zinc-800/40 transition-colors">
           <input type="file" id="modalFileInput" multiple class="absolute inset-0 opacity-0 cursor-pointer" />
           <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-blue-500 mb-2"></i>
@@ -997,7 +923,6 @@
           <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Supabase + Replicates to MongoDB</span>
         </div>
 
-        <!-- Queued Files Preview List -->
         <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500">
             <span id="modalFileCountBadge">0 files queued</span>
@@ -1080,7 +1005,6 @@
           ></textarea>
         </div>
 
-        <!-- Upload Progress Bar -->
         <div id="modalUploadProgressContainer" class="hidden space-y-1.5 pt-1">
           <div class="flex justify-between text-[11px] text-slate-600 dark:text-zinc-300 font-semibold">
             <span id="modalProgressStatus">Uploading to Dual Databases...</span>
@@ -1218,7 +1142,6 @@
         </div>
       </div>
 
-      <!-- Preview Frame -->
       <div id="prevModalViewerWrapper" class="w-full bg-slate-50 dark:bg-zinc-950 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 flex items-center justify-center min-h-[240px] sm:min-h-[320px] max-h-[480px]">
         <iframe id="prevModalIframe" class="preview-frame hidden w-full h-[320px] sm:h-[460px]" src="" allow="autoplay"></iframe>
         <img id="prevModalImage" class="hidden max-h-[440px] max-w-full object-contain p-2" src="" alt="Document Preview" />
@@ -1233,7 +1156,6 @@
         </div>
       </div>
 
-      <!-- Metadata Ledger -->
       <div class="space-y-3 text-xs">
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-slate-600 dark:text-zinc-400 bg-slate-50 dark:bg-zinc-800/50 p-3.5 rounded-2xl border border-slate-100 dark:border-zinc-800">
           <div>Category: <strong id="prevModalCategory" class="text-slate-900 dark:text-zinc-100 block truncate">-</strong></div>
@@ -1270,7 +1192,6 @@
         </div>
       </div>
 
-      <!-- File Actions Toolbar -->
       <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 flex-wrap">
           <button id="prevModalRenameBtn" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-1 cursor-pointer">
@@ -1299,7 +1220,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 5. BANK SECURITY CHECKPOINT MODAL -->
+  <!-- 5. SERVER-VERIFIED BANK SECURITY CHECKPOINT MODAL -->
   <!-- ========================================================================= -->
   <div id="securityModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
     <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-[28px] border border-slate-200 dark:border-zinc-800 p-6 sm:p-7 space-y-4 shadow-2xl">
@@ -1312,7 +1233,7 @@
           Bank Security Checkpoint
         </h3>
         <p id="securityModalPrompt" class="text-xs text-slate-500 dark:text-zinc-400">
-          This document is protected. Enter your authorized security passcode to unlock.
+          This document is protected. Enter your authorized security passcode to unlock via Vercel server verification.
         </p>
       </div>
 
@@ -1509,18 +1430,17 @@
         </button>
       </div>
 
-      <!-- ===================================================================== -->
       <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/70 dark:border-zinc-700/60 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="font-extrabold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
             <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
             <span>Scanned Device MAC & Network Telemetry</span>
           </span>
-          <button id="openResendSetupGuideBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-            Vercel + Resend Mail Guide
+          <button id="testLoginAlertQuickBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+            Test Alert Email
           </button>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
+        <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
           <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
             <span class="text-[9px] uppercase text-slate-400 block">Device MAC ID</span>
             <strong id="auditDeviceMacText" class="text-emerald-600 dark:text-emerald-400">Scanning...</strong>
@@ -1528,9 +1448,6 @@
           <div class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-700">
             <span class="text-[9px] uppercase text-slate-400 block">Public IPv4/v6</span>
             <strong id="auditDeviceIpText" class="text-blue-600 dark:text-blue-400">Detecting...</strong>
-          </div>
-          <div class="hidden">
-            <strong id="auditRemainingTimeText">15:00</strong>
           </div>
         </div>
       </div>
@@ -1544,162 +1461,18 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 9B. VERCEL + RESEND LOGIN ALERT SETUP & DEVICE TELEMETRY MODAL (NEW) -->
-  <!-- ========================================================================= -->
-  <div id="resendSetupModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-xs">
-    <div class="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto text-xs">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <i data-lucide="mail-warning" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Device MAC/IP Scanner & Resend Login Alert</h3>
-            <p class="text-[11px] text-slate-400">15-Minute Strict Session Timer + Instant Resend Email Notification</p>
-          </div>
-        </div>
-        <button id="closeResendSetupModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- Live Scanned Device Hardware MAC & IP Card -->
-      <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2.5 font-mono text-[11px] border border-slate-800">
-        <div class="flex items-center justify-between text-emerald-400 font-bold">
-          <span>● HARDWARE MAC & NETWORK SCANNER ACTIVE</span>
-          <span id="modalSessionTimerLive" class="hidden">15:00 remaining</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-slate-300">
-          <div>MAC Address ID: <strong id="modalScannedMac" class="text-white">Scanning...</strong></div>
-          <div>Public IP Address: <strong id="modalScannedIp" class="text-sky-400">Detecting...</strong></div>
-          <div>ISP / Network: <strong id="modalScannedIsp" class="text-amber-300">Detecting...</strong></div>
-          <div>Geo Location: <strong id="modalScannedGeo" class="text-emerald-300">Detecting...</strong></div>
-        </div>
-      </div>
-
-      <!-- Vercel Serverless Function Code (/api/login-alert.js) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="font-extrabold text-slate-700 dark:text-zinc-200">
-            Step 1: Create `/api/login-alert.js` in your Vercel Project (Keys Pre-Configured)
-          </span>
-          <button type="button" id="copyResendApiCodeBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
-            Copy `/api/login-alert.js`
-          </button>
-        </div>
-        <pre id="resendServerlessCodeBlock" class="p-3.5 rounded-2xl bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed select-all">export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const { email, ip, macAddress, location, isp, userAgent, loginTime } = req.body || {};
-
-  // Extract IP if available from body or Vercel headers; if not found, leave blank and still send alert
-  const headerIp = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '')
-    .toString()
-    .split(',')[0]
-    .trim();
-  const cleanClientIp = (ip && ip !== 'Detecting...' && ip !== 'Verified IP') ? ip.trim() : '';
-  const resolvedIp = cleanClientIp || headerIp || '';
-
-  const resolvedCity = req.headers['x-vercel-ip-city'] ? decodeURIComponent(req.headers['x-vercel-ip-city']) : '';
-  const resolvedCountry = req.headers['x-vercel-ip-country'] || '';
-  const cleanClientLoc = (location && location !== 'Detecting...' && location !== 'Verified Location') ? location.trim() : '';
-  const resolvedLocation = cleanClientLoc || [resolvedCity, resolvedCountry].filter(Boolean).join(', ') || '';
-
-  const RESEND_API_KEY = "re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz";
-  const OWNER_ALERT_EMAIL = "pulakchakma336@gmail.com";
-  const RESEND_FROM_EMAIL = "noreply@pulakchakma.dev.cv";
-
-  const subjectLine = resolvedIp
-    ? `🚨 Security Login Alert: IP ${resolvedIp} (MAC: ${macAddress || 'Scanned'})`
-    : `🚨 Security Login Alert: New Login Detected (MAC: ${macAddress || 'Scanned'})`;
-
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${RESEND_API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      from: `Pulak Security Hub <${RESEND_FROM_EMAIL}>`,
-      to: [OWNER_ALERT_EMAIL],
-      subject: subjectLine,
-      html: `
-        <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
-          <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
-          <p>A device just authenticated into your Personal Information Hub:</p>
-          <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
-            <li><strong>Login User:</strong> ${email || 'Authorized User'}</li>
-            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${resolvedIp || ''}</strong></li>
-            <li><strong>Scanned MAC ID:</strong> <code>${macAddress || ''}</code></li>
-            <li><strong>Location:</strong> ${resolvedLocation || ''}</li>
-            <li><strong>ISP / Org:</strong> ${(isp && isp !== 'Detecting...') ? isp : ''}</li>
-            <li><strong>Browser / OS:</strong> ${userAgent || ''}</li>
-            <li><strong>Timestamp:</strong> ${loginTime || new Date().toUTCString()}</li>
-          </ul>
-        </div>
-      `
-    })
-  });
-
-  const data = await response.json();
-  return res.status(response.ok ? 200 : 400).json(data);
-}</pre>
-      </div>
-
-      <!-- Pre-Configured Resend Credentials Box -->
-      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-2">
-        <div class="font-extrabold text-emerald-600 dark:text-emerald-400">
-          ✓ Hardcoded Resend Credentials Active in Code
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input
-            type="password"
-            id="directResendApiKeyInput"
-            value="re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz"
-            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
-          />
-          <input
-            type="email"
-            id="directOwnerEmailInput"
-            value="pulakchakma336@gmail.com"
-            class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
-          />
-        </div>
-        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 pt-1">
-          <span>From: <strong>noreply@pulakchakma.dev.cv</strong></span>
-          <button type="button" id="saveDirectResendCfgBtn" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-[11px] cursor-pointer">
-            Save Resend Keys
-          </button>
-        </div>
-      </div>
-
-      <div class="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
-        <button type="button" id="testSendLoginAlertBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Test Resend Login Alert Now</span>
-        </button>
-        <button type="button" id="closeResendBottomBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">
-          Close
-        </button>
-      </div>
-
-      <!-- Live Email Delivery Diagnostic Output -->
-      <div id="resendDeliveryDiagBox" class="hidden p-3 rounded-xl font-mono text-[11px] bg-slate-900 text-emerald-300 border border-slate-800 break-all"></div>
-    </div>
-  </div>
-
-  <!-- ========================================================================= -->
-  <!-- 10. DUAL-DATABASE CLUSTER MANAGER MODAL (SUPABASE + MONGODB ATLAS) -->
+  <!-- 10. DUAL-DATABASE CLUSTER STATUS MODAL (ENV-POWERED, NO CLIENT SECRETS) -->
   <!-- ========================================================================= -->
   <div id="dualDbModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <i data-lucide="layers" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Dual-Database Cluster Manager</h3>
-            <p class="text-[11px] text-slate-400">Simultaneous Supabase (PostgreSQL) + MongoDB NoSQL Engine</p>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Dual-Database Cluster Status</h3>
+            <p class="text-[11px] text-slate-400">Managed securely via Vercel Environment Variables</p>
           </div>
         </div>
         <button id="closeDualDbModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
@@ -1713,65 +1486,38 @@
             <span class="font-extrabold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
               <i data-lucide="database" class="w-3.5 h-3.5"></i> DB 1 · Supabase SQL
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Primary</span>
+            <span id="db1StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Env Loaded</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">gducxaattdlmzaoairnj.supabase.co</p>
+          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">process.env.SUPABASE_URL</p>
         </div>
 
         <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB 2 · MongoDB
+              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB 2 · MongoDB Atlas
             </span>
-            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Active Replica</span>
+            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Server Proxy</span>
           </div>
-          <p id="db2HostDisplay" class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net</p>
+          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">process.env.MONGODB_URI</p>
         </div>
       </div>
 
       <form id="dualDbConfigForm" class="space-y-3 text-xs">
-        <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <label class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="link-2" class="w-3.5 h-3.5"></i> Your MongoDB Atlas SRV Connection String
-            </label>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">cluster0.2mu5cjr.mongodb.net</span>
-          </div>
-          <input
-            type="text"
-            id="mongoSrvUriInput"
-            value="mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/"
-            class="w-full px-3 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-white dark:bg-zinc-900 font-mono text-[11px]"
-          />
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Database Password (`&lt;db_password&gt;`)</label>
-              <input
-                type="password"
-                id="mongoDbPasswordInput"
-                placeholder="Enter password for pulakchakma336_db_user"
-                class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs"
-              />
-            </div>
-            <div>
-              <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication Mode</label>
-              <select id="dualDbModeSelect" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold">
-                <option value="mirror" selected>⚡ Active-Active Mirror (Both)</option>
-                <option value="failover">🛡️ Failover Backup</option>
-                <option value="split">🔀 Split Routing</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div class="sm:col-span-2">
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB Data API / Bridge Endpoint</label>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication Mode</label>
+            <select id="dualDbModeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold">
+              <option value="mirror" selected>⚡ Active-Active Mirror</option>
+              <option value="failover">🛡️ Failover Backup</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB Database</label>
             <input
               type="text"
-              id="mongoEndpointInput"
-              value="/api/mongodb"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-[11px]"
+              id="mongoDbNameInput"
+              value="pulak_hub_nosql"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
             />
           </div>
           <div>
@@ -1785,73 +1531,25 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">MongoDB API Key / Bearer Token</label>
-            <input
-              type="password"
-              id="mongoApiKeyInput"
-              placeholder="Optional Data API Key"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
-            />
-          </div>
-          <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Database Name</label>
-            <input
-              type="text"
-              id="mongoDbNameInput"
-              value="pulak_hub_nosql"
-              class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
-            />
-          </div>
-        </div>
-
         <div id="mongoPingResultBanner" class="hidden p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300"></div>
 
-        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-200/70 dark:border-zinc-700/60 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-[11px] text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
-              <i data-lucide="code-2" class="w-3.5 h-3.5 text-emerald-500"></i>
-              <span>Using a `mongodb+srv://` Connection String?</span>
-            </span>
-            <button type="button" id="toggleVercelSnippetBtn" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-              View / Copy `/api/mongodb.js` Code
-            </button>
-          </div>
-          <pre id="vercelMongoSnippetBox" class="hidden p-3 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[10px] overflow-x-auto leading-relaxed select-all">import { MongoClient } from 'mongodb';
-const client = new MongoClient(process.env.MONGODB_URI);
-export default async function handler(req, res) {
-  const { action } = req.query;
-  const { database = 'pulak_hub_nosql', collection = 'documents', document, filter, update } = req.body || {};
-  await client.connect();
-  const col = client.db(database).collection(collection);
-  if (req.url.includes('insertOne')) return res.json(await col.insertOne(document));
-  if (req.url.includes('updateOne')) return res.json(await col.updateOne(filter, update, { upsert: true }));
-  if (req.url.includes('deleteOne')) return res.json(await col.deleteOne(filter));
-  return res.json({ documents: await col.find({}).sort({ _id: -1 }).toArray() });
-}</pre>
-          <div class="flex items-center justify-between pt-0.5">
-            <button type="button" id="testMongoPingBtn" class="px-3 py-1.5 rounded-xl bg-slate-200/80 dark:bg-zinc-700 hover:bg-slate-300 text-slate-800 dark:text-zinc-100 font-bold text-[11px] flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-500"></i> Test Connection
-            </button>
-            <button type="button" id="copyVercelSnippetBtn" class="hidden px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold text-[11px] cursor-pointer">
-              Copy `/api/mongodb.js`
-            </button>
-          </div>
-        </div>
-
         <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-          <button type="button" id="forceCloneToMongoBtn" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
-            <span>Mirror DB1 &leftrightarrow; DB2 Now</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="testMongoPingBtn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-700 dark:text-zinc-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-500"></i> Test Server Bridge
+            </button>
+            <button type="button" id="forceCloneToMongoBtn" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
+              <span>Mirror DB1 &leftrightarrow; DB2</span>
+            </button>
+          </div>
 
           <div class="flex items-center gap-2">
             <button type="button" id="cancelDualDbModalBtn" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 font-semibold cursor-pointer">
               Close
             </button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shadow-md">
-              Save Dual-DB Settings
+            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shadow-md">
+              Save Preferences
             </button>
           </div>
         </div>
@@ -1865,7 +1563,6 @@ export default async function handler(req, res) {
   <div id="docScannerModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="w-full max-w-4xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-4 sm:p-6 space-y-4 shadow-2xl max-h-[94vh] overflow-y-auto">
       
-      <!-- Modal Header -->
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -1885,11 +1582,7 @@ export default async function handler(req, res) {
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
-        
-        <!-- Left 7 Cols: Live Scanner Canvas / Camera Viewport + Filter Toolbar -->
         <div class="lg:col-span-7 space-y-3">
-          
-          <!-- Top Capture / Import Controls -->
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-zinc-800/70 p-2.5 rounded-2xl border border-slate-200/70 dark:border-zinc-700/60">
             <div class="flex items-center gap-2">
               <button type="button" id="scanStartCameraBtn" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
@@ -1907,7 +1600,6 @@ export default async function handler(req, res) {
               </label>
             </div>
 
-            <!-- Page Manipulation (Rotate / Delete Page) -->
             <div class="flex items-center gap-1">
               <button type="button" id="scanRotateBtn" class="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-blue-600 cursor-pointer" title="Rotate 90°">
                 <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
@@ -1918,19 +1610,12 @@ export default async function handler(req, res) {
             </div>
           </div>
 
-          <!-- Scanner Preview Stage -->
           <div class="relative w-full h-[320px] sm:h-[360px] rounded-2xl bg-slate-950 border-2 border-slate-200 dark:border-zinc-800 overflow-hidden flex items-center justify-center">
-            <!-- Live Camera Video Feed -->
             <video id="scanCameraVideo" autoplay playsinline class="hidden w-full h-full object-contain"></video>
-            <!-- Document Alignment Guide Overlay when Camera Active -->
             <div id="scanGuideFrame" class="hidden absolute inset-6 border-2 border-dashed border-emerald-400/80 rounded-xl pointer-events-none flex items-end justify-center pb-2">
               <span class="px-2.5 py-0.5 rounded-full bg-black/60 text-emerald-300 text-[10px] font-mono">Align document inside frame</span>
             </div>
-
-            <!-- Processed Page Canvas -->
             <canvas id="scanPreviewCanvas" class="hidden max-h-full max-w-full object-contain shadow-lg"></canvas>
-
-            <!-- Empty Scanner State -->
             <div id="scanEmptyPrompt" class="text-center p-6 space-y-2 text-slate-400">
               <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 text-emerald-400 flex items-center justify-center mx-auto">
                 <i data-lucide="scan" class="w-6 h-6"></i>
@@ -1942,7 +1627,6 @@ export default async function handler(req, res) {
             </div>
           </div>
 
-          <!-- Google Drive Scan Filter Presets -->
           <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-zinc-800/70 p-2.5 rounded-2xl border border-slate-200/70 dark:border-zinc-700/60 overflow-x-auto no-scrollbar">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 pl-1 shrink-0">Scan Filter:</span>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1961,7 +1645,6 @@ export default async function handler(req, res) {
             </div>
           </div>
 
-          <!-- Multi-Page Thumbnail Strip -->
           <div>
             <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5">
               <span id="scanPageCountLabel">Scanned Pages (0)</span>
@@ -1973,7 +1656,6 @@ export default async function handler(req, res) {
           </div>
         </div>
 
-        <!-- Right 5 Cols: PDF Output Settings & Cloud Save Destination -->
         <form id="compileScannedPdfForm" class="lg:col-span-5 flex flex-col justify-between bg-slate-50/70 dark:bg-zinc-800/40 p-4 rounded-2xl border border-slate-200/80 dark:border-zinc-800 space-y-3">
           <div class="space-y-3">
             <div class="font-extrabold text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
@@ -2065,7 +1747,6 @@ export default async function handler(req, res) {
             </div>
           </div>
         </form>
-
       </div>
     </div>
   </div>
@@ -2105,45 +1786,51 @@ export default async function handler(req, res) {
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 13. FULL-STACK APPLICATION LOGIC (ALL EXISTING + NEW FUNCTIONS) -->
+  <!-- 13. VERCEL-SECURED FULL-STACK APPLICATION LOGIC (ZERO HARDCODED SECRETS) -->
   <!-- ========================================================================= -->
   <script>
-    const rawEnv = window.__ENV__ || window.ENV || (typeof process !== 'undefined' && process.env) || {};
-
-    function resolveEnv(...candidates) {
-      for (const candidate of candidates) {
-        if (rawEnv[candidate] !== undefined && rawEnv[candidate] !== null && rawEnv[candidate] !== '') {
-          return String(rawEnv[candidate]).trim();
-        }
-        const target = candidate.toLowerCase();
-        for (const [key, value] of Object.entries(rawEnv)) {
-          if (key.toLowerCase() === target && value !== undefined && value !== null && value !== '') {
-            return String(value).trim();
-          }
-        }
-      }
-      return '';
-    }
-
-    const SECURE_CONFIG = Object.freeze({
-      DATABASE_URL: resolveEnv('NEXT_PUBLIC_DATABASE_URL', 'DATABASE_URL') || "https://gducxaattdlmzaoairnj.supabase.co",
-      DATABASE_ANON_KEY: resolveEnv('NEXT_PUBLIC_DATABASE_ANON_KEY', 'DATABASE_ANON_KEY') || "sb_publishable_40sG4Oj1OZ-ZQlQ5AxdWDw_Cxq7GctK",
-      STORAGE_BUCKET: resolveEnv('NEXT_PUBLIC_STORAGE_BUCKET', 'STORAGE_BUCKET') || 'documents',
-      TABLE_NAME: resolveEnv('NEXT_PUBLIC_TABLE_NAME', 'TABLE_NAME') || 'documents',
-      MONGODB_SRV_URI: resolveEnv('NEXT_PUBLIC_MONGODB_URI', 'MONGODB_URI') || 'mongodb+srv://pulakchakma336_db_user:<db_password>@cluster0.2mu5cjr.mongodb.net/',
-      MONGODB_DATA_API_URL: resolveEnv('NEXT_PUBLIC_MONGODB_API_URL', 'MONGODB_API_URL') || '/api/mongodb',
-      MONGODB_API_KEY: resolveEnv('NEXT_PUBLIC_MONGODB_API_KEY', 'MONGODB_API_KEY') || '',
-      MONGODB_DATABASE: resolveEnv('NEXT_PUBLIC_MONGODB_DATABASE', 'MONGODB_DATABASE') || 'pulak_hub_nosql',
-      MONGODB_COLLECTION: resolveEnv('NEXT_PUBLIC_MONGODB_COLLECTION', 'MONGODB_COLLECTION') || 'documents',
+    // Runtime Configuration fetched dynamically from Vercel Serverless (/api/config)
+    const RUNTIME_CONFIG = {
+      DATABASE_URL: '',
+      DATABASE_ANON_KEY: '',
+      STORAGE_BUCKET: 'documents',
+      TABLE_NAME: 'documents',
+      MONGODB_API_URL: '/api/mongodb',
+      MONGODB_DATABASE: 'pulak_hub_nosql',
+      MONGODB_COLLECTION: 'documents',
       RESEND_ALERT_ENDPOINT: '/api/login-alert',
-      RESEND_API_KEY: "re_TMoiLvfA_3FcyEFHfL3DUnRarf2ZTsSrz",
-      OWNER_ALERT_EMAIL: "pulakchakma336@gmail.com",
-      RESEND_FROM_EMAIL: "noreply@pulakchakma.dev.cv",
-      SESSION_DURATION_MS: 15 * 60 * 1000, // Strict 15 minutes session duration
-      DOWNLOAD_SECURITY_CODES: (resolveEnv('NEXT_PUBLIC_DOWNLOAD_CODES', 'DOWNLOAD_CODES', 'DOWNLOAD_SECURITY_CODES') || '749201,839102,620194,519382,904128,BANK-SEC-99')
-        .split(',')
-        .map(code => code.trim().toLowerCase())
-    });
+      VERIFY_PASSCODE_ENDPOINT: '/api/verify-passcode',
+      SESSION_DURATION_MS: 15 * 60 * 1000
+    };
+
+    let dbClient = null;
+
+    // Fetch public runtime keys from Vercel Environment Variables via /api/config
+    async function loadVercelRuntimeConfig() {
+      try {
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`Config endpoint returned HTTP ${res.status}`);
+        const envData = await res.json();
+
+        RUNTIME_CONFIG.DATABASE_URL = envData.DATABASE_URL || '';
+        RUNTIME_CONFIG.DATABASE_ANON_KEY = envData.DATABASE_ANON_KEY || '';
+        RUNTIME_CONFIG.STORAGE_BUCKET = envData.STORAGE_BUCKET || 'documents';
+        RUNTIME_CONFIG.TABLE_NAME = envData.TABLE_NAME || 'documents';
+        RUNTIME_CONFIG.MONGODB_DATABASE = envData.MONGODB_DATABASE || 'pulak_hub_nosql';
+        RUNTIME_CONFIG.MONGODB_COLLECTION = envData.MONGODB_COLLECTION || 'documents';
+
+        if (window.supabase && RUNTIME_CONFIG.DATABASE_URL && RUNTIME_CONFIG.DATABASE_ANON_KEY) {
+          dbClient = window.supabase.createClient(RUNTIME_CONFIG.DATABASE_URL, RUNTIME_CONFIG.DATABASE_ANON_KEY);
+          const db1Pill = document.getElementById('db1StatusPill');
+          if (db1Pill) db1Pill.textContent = 'Connected';
+        }
+        return true;
+      } catch (err) {
+        console.error('Vercel /api/config fetch error:', err);
+        triggerToast('Configuration Notice', 'Ensure Vercel Environment Variables & /api/config.js are deployed.', 'error');
+        return false;
+      }
+    }
 
     // =========================================================================
     // DEVICE MAC ADDRESS HARDWARE FINGERPRINT SCANNER + PUBLIC IP DETECTOR
@@ -2156,7 +1843,6 @@ export default async function handler(req, res) {
       userAgent: navigator.userAgent
     };
 
-    // Helper fetch with strict timeout so IP lookup never blocks login alert
     async function fetchWithTimeout(url, timeoutMs = 1500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -2171,7 +1857,6 @@ export default async function handler(req, res) {
     }
 
     async function scanDeviceMacAndNetwork() {
-      // 1. Generate deterministic IEEE 802 Hardware-Bound MAC Fingerprint
       if (!deviceTelemetry.macAddress) {
         try {
           const canvas = document.createElement('canvas');
@@ -2200,7 +1885,6 @@ export default async function handler(req, res) {
         }
       }
 
-      // 2. Non-blocking IP lookup with 1.5s timeout; if it fails, leave IP blank ("") and proceed immediately
       if (!deviceTelemetry.ip) {
         const fastIpEndpoints = [
           'https://api.ipify.org?format=json',
@@ -2222,9 +1906,7 @@ export default async function handler(req, res) {
                 break;
               }
             }
-          } catch (e) {
-            // Ignore and continue; if all fail, deviceTelemetry.ip stays ""
-          }
+          } catch (e) {}
         }
       }
 
@@ -2238,14 +1920,10 @@ export default async function handler(req, res) {
         if (el) el.textContent = val;
       };
       setTxt('auditDeviceMacText', deviceTelemetry.macAddress || 'Scanned');
-      setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Blank (Alert Only)');
-      setTxt('modalScannedMac', deviceTelemetry.macAddress || 'Scanned');
-      setTxt('modalScannedIp', deviceTelemetry.ip || 'Blank (Alert Only)');
-      setTxt('modalScannedIsp', deviceTelemetry.isp || '-');
-      setTxt('modalScannedGeo', deviceTelemetry.location || '-');
+      setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Server-Resolved');
     }
 
-    // Send Login Alert Email (Always sends even if IP is blank)
+    // Send Login Alert strictly through Vercel Serverless Function (/api/login-alert)
     async function dispatchResendLoginAlert(userEmail) {
       try {
         await Promise.race([
@@ -2254,122 +1932,35 @@ export default async function handler(req, res) {
         ]);
       } catch (e) {}
 
-      const cleanIp = (deviceTelemetry.ip && deviceTelemetry.ip !== 'Detecting...') ? deviceTelemetry.ip : '';
-      const cleanLoc = (deviceTelemetry.location && deviceTelemetry.location !== 'Detecting...') ? deviceTelemetry.location : '';
-      const cleanIsp = (deviceTelemetry.isp && deviceTelemetry.isp !== 'Detecting...') ? deviceTelemetry.isp : '';
-      const savedApiKey = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY;
-      const savedOwnerEmail = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL;
-      const fromEmail = SECURE_CONFIG.RESEND_FROM_EMAIL || 'noreply@pulakchakma.dev.cv';
-      const diagBox = document.getElementById('resendDeliveryDiagBox');
-      const setDiag = (msg, isErr = false) => {
-        if (!diagBox) return;
-        diagBox.classList.remove('hidden');
-        diagBox.className = `p-3 rounded-xl font-mono text-[11px] border break-all ${
-          isErr ? 'bg-rose-950/90 text-rose-200 border-rose-800' : 'bg-slate-900 text-emerald-300 border-slate-800'
-        }`;
-        diagBox.textContent = msg;
-      };
-
       const payload = {
         email: userEmail || 'Pulak Chakma',
-        ip: cleanIp,
+        ip: deviceTelemetry.ip || '',
         macAddress: deviceTelemetry.macAddress || '02:42:AC:11:00:02',
-        location: cleanLoc,
-        isp: cleanIsp,
+        location: deviceTelemetry.location || '',
+        isp: deviceTelemetry.isp || '',
         userAgent: deviceTelemetry.userAgent || navigator.userAgent,
         loginTime: new Date().toLocaleString()
       };
 
-      const subjectLine = cleanIp
-        ? `🚨 Security Login Alert: IP ${cleanIp} (MAC: ${payload.macAddress})`
-        : `🚨 Security Login Alert: New Login Detected (MAC: ${payload.macAddress})`;
-
-      const emailHtml = `
-        <div style="font-family:sans-serif;max-width:520px;padding:24px;border:1px solid #e2e8f0;border-radius:16px;">
-          <h2 style="color:#1a64f0;margin-top:0;">🔐 New Login to Pulak Chakma Hub</h2>
-          <p>A device just authenticated into your Personal Information Hub:</p>
-          <ul style="line-height:1.8;background:#f8fafc;padding:16px 28px;border-radius:12px;">
-            <li><strong>Login User:</strong> ${payload.email}</li>
-            <li><strong>Device IP Address:</strong> <strong style="color:#dc2626;">${cleanIp || 'Blank (Not Detected)'}</strong></li>
-            <li><strong>Scanned MAC ID:</strong> <code>${payload.macAddress}</code></li>
-            <li><strong>Location:</strong> ${cleanLoc || '-'}</li>
-            <li><strong>ISP / Org:</strong> ${cleanIsp || '-'}</li>
-            <li><strong>Browser / OS:</strong> ${payload.userAgent}</li>
-            <li><strong>Timestamp:</strong> ${payload.loginTime}</li>
-          </ul>
-        </div>
-      `;
-
-      // Route 1: Call Vercel Serverless API (/api/login-alert) if deployed
       try {
-        const res = await fetch(SECURE_CONFIG.RESEND_ALERT_ENDPOINT, {
+        const res = await fetch(RUNTIME_CONFIG.RESEND_ALERT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         if (res.ok) {
           const json = await res.json().catch(() => ({}));
-          setDiag(`✓ Delivered via /api/login-alert · Resend ID: ${json.id || 'OK'} → ${savedOwnerEmail}`);
-          logAuditEvent('RESEND_MAIL_SENT', `Login alert sent to ${savedOwnerEmail}`);
+          logAuditEvent('RESEND_MAIL_SENT', `Login alert dispatched via Vercel API (ID: ${json.id || 'OK'})`);
           return true;
         }
-      } catch (err) {}
-
-      // Route 2: Direct Resend Delivery via CORS Relay — tries custom domain first, then Resend's pre-verified onboarding@resend.dev
-      const senderCandidates = [
-        `Pulak Security Hub <${fromEmail}>`,
-        `Pulak Security Hub <onboarding@resend.dev>`
-      ];
-
-      const corsRelays = [
-        'https://corsproxy.io/?url=' + encodeURIComponent('https://api.resend.com/emails'),
-        'https://corsproxy.io/?' + encodeURIComponent('https://api.resend.com/emails'),
-        'https://api.resend.com/emails'
-      ];
-
-      let lastErrorText = '';
-
-      for (const sender of senderCandidates) {
-        const resendBody = JSON.stringify({
-          from: sender,
-          to: [savedOwnerEmail],
-          subject: subjectLine,
-          html: emailHtml
-        });
-
-        for (const relayUrl of corsRelays) {
-          try {
-            const relayRes = await fetch(relayUrl, {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${savedApiKey}`,
-                'Content-Type': 'application/json'
-              },
-              body: resendBody
-            });
-
-            const resData = await relayRes.json().catch(() => ({}));
-            if (relayRes.ok && resData && resData.id) {
-              setDiag(`✓ DELIVERED TO INBOX! Resend Email ID: ${resData.id} | From: ${sender} | To: ${savedOwnerEmail}`);
-              logAuditEvent('RESEND_DELIVERED', `Resend ID ${resData.id} to ${savedOwnerEmail}`);
-              return true;
-            } else if (resData && (resData.message || resData.error)) {
-              lastErrorText = `${sender}: ${resData.message || JSON.stringify(resData.error)}`;
-            }
-          } catch (e) {
-            lastErrorText = e.message || 'Network/CORS block';
-          }
-        }
-      }
-
-      if (lastErrorText) {
-        setDiag(`⚠️ Resend API Response: ${lastErrorText}`, true);
+      } catch (err) {
+        console.warn('Login alert dispatch notice:', err);
       }
       return false;
     }
 
     // =========================================================================
-    // STRICT 15-MINUTE SESSION TIMER ENGINE (PERSISTS IF < 15 MIN, AUTO-LOGOUT AT 15 MIN)
+    // STRICT 15-MINUTE SESSION TIMER ENGINE
     // =========================================================================
     let sessionCountdownInterval = null;
 
@@ -2382,7 +1973,6 @@ export default async function handler(req, res) {
         const now = Date.now();
         const remainingMs = expiresAt - now;
 
-        // If 15 minutes have elapsed, automatically log out immediately
         if (!expiresAt || remainingMs <= 0) {
           clearInterval(sessionCountdownInterval);
           logAuditEvent('AUTO_LOGOUT_15M', `15-minute session expired for MAC ${deviceTelemetry.macAddress}`);
@@ -2390,18 +1980,11 @@ export default async function handler(req, res) {
           return;
         }
 
-        // If 15 minutes are NOT over, keep session alive and update countdown UI
         const totalSecs = Math.ceil(remainingMs / 1000);
         const mins = String(Math.floor(totalSecs / 60)).padStart(2, '0');
         const secs = String(totalSecs % 60).padStart(2, '0');
-        const formatted = `${mins}:${secs}`;
-
         const label = document.getElementById('sessionCountdownLabel');
-        if (label) label.textContent = formatted;
-        const auditTimer = document.getElementById('auditRemainingTimeText');
-        if (auditTimer) auditTimer.textContent = formatted;
-        const modalTimer = document.getElementById('modalSessionTimerLive');
-        if (modalTimer) modalTimer.textContent = `${formatted} remaining`;
+        if (label) label.textContent = `${mins}:${secs}`;
       };
 
       tick();
@@ -2409,37 +1992,13 @@ export default async function handler(req, res) {
     }
 
     // =========================================================================
-    // DATABASE 1: SUPABASE CLIENT (POSTGRESQL + OBJECT STORAGE)
-    // =========================================================================
-    let dbClient = null;
-    try {
-      if (window.supabase && SECURE_CONFIG.DATABASE_URL && SECURE_CONFIG.DATABASE_ANON_KEY) {
-        dbClient = window.supabase.createClient(SECURE_CONFIG.DATABASE_URL, SECURE_CONFIG.DATABASE_ANON_KEY);
-      }
-    } catch (e) {
-      console.error('Database 1 (Supabase) client error:', e);
-    }
-
-    // =========================================================================
-    // DATABASE 2: MONGODB CLIENT (CLUSTER0.2MU5CJR.MONGODB.NET + LOCAL REPLICA)
+    // DATABASE 2: MONGODB CLIENT (PROXYING THROUGH VERCEL SERVERLESS /api/mongodb)
     // =========================================================================
     const mongoConfig = JSON.parse(localStorage.getItem('pims_dual_mongo_cfg') || JSON.stringify({
       mode: 'mirror',
-      srvUri: SECURE_CONFIG.MONGODB_SRV_URI,
-      dbPassword: '',
-      endpointUrl: SECURE_CONFIG.MONGODB_DATA_API_URL,
-      apiKey: SECURE_CONFIG.MONGODB_API_KEY,
-      database: SECURE_CONFIG.MONGODB_DATABASE,
-      collection: SECURE_CONFIG.MONGODB_COLLECTION
+      database: RUNTIME_CONFIG.MONGODB_DATABASE,
+      collection: RUNTIME_CONFIG.MONGODB_COLLECTION
     }));
-
-    function getResolvedMongoSrvUri() {
-      const rawUri = mongoConfig.srvUri || SECURE_CONFIG.MONGODB_SRV_URI;
-      if (mongoConfig.dbPassword) {
-        return rawUri.replace('<db_password>', encodeURIComponent(mongoConfig.dbPassword));
-      }
-      return rawUri;
-    }
 
     const mongoDbClient = {
       getLocalCollection() {
@@ -2453,70 +2012,53 @@ export default async function handler(req, res) {
         localStorage.setItem(`mongodb_bson_${mongoConfig.database}_${mongoConfig.collection}`, JSON.stringify(docs));
       },
       async find() {
-        if (mongoConfig.endpointUrl) {
-          try {
-            const url = mongoConfig.endpointUrl.endsWith('/action/find')
-              ? mongoConfig.endpointUrl
-              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/find`;
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
-              },
-              body: JSON.stringify({
-                uri: getResolvedMongoSrvUri(),
-                dataSource: 'Cluster0',
-                database: mongoConfig.database,
-                collection: mongoConfig.collection,
-                filter: {}
-              })
-            });
-            if (res.ok) {
-              const json = await res.json();
-              const docs = json.documents || json.data || (Array.isArray(json) ? json : []);
-              this.saveLocalCollection(docs);
-              return docs;
-            }
-          } catch (err) {
-            // Silently fall back to local BSON replica when running without backend proxy
+        try {
+          const res = await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=find`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              filter: {}
+            })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const docs = json.documents || json.data || (Array.isArray(json) ? json : []);
+            this.saveLocalCollection(docs);
+            return docs;
           }
-        }
+        } catch (err) {}
         return this.getLocalCollection();
       },
       async insertOne(document) {
         const bsonDoc = {
           _id: document._id || `ObjectId("${Date.now().toString(16)}${Math.floor(Math.random()*16777215).toString(16)}")`,
           ...document,
-          cluster: 'cluster0.2mu5cjr.mongodb.net',
-          synced_via: 'MongoDB_Dual_Engine',
+          synced_via: 'Vercel_MongoDB_Serverless',
           updated_at: new Date().toISOString()
         };
         const docs = this.getLocalCollection().filter(d => d.id !== bsonDoc.id);
         docs.unshift(bsonDoc);
         this.saveLocalCollection(docs);
 
-        if (mongoConfig.endpointUrl) {
-          try {
-            const url = mongoConfig.endpointUrl.endsWith('/action/insertOne')
-              ? mongoConfig.endpointUrl
-              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/insertOne`;
-            await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
-              },
-              body: JSON.stringify({
-                uri: getResolvedMongoSrvUri(),
-                dataSource: 'Cluster0',
-                database: mongoConfig.database,
-                collection: mongoConfig.collection,
-                document: bsonDoc
-              })
-            });
-          } catch (err) {}
-        }
+        try {
+          await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=insertOne`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              document: bsonDoc
+            })
+          });
+        } catch (err) {}
         return { acknowledged: true, insertedId: bsonDoc._id };
       },
       async updateOne(filterId, updateFields) {
@@ -2526,57 +2068,42 @@ export default async function handler(req, res) {
           docs[idx] = { ...docs[idx], ...updateFields, updated_at: new Date().toISOString() };
           this.saveLocalCollection(docs);
         }
-        if (mongoConfig.endpointUrl) {
-          try {
-            const url = mongoConfig.endpointUrl.endsWith('/action/updateOne')
-              ? mongoConfig.endpointUrl
-              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/updateOne`;
-            await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
-              },
-              body: JSON.stringify({
-                uri: getResolvedMongoSrvUri(),
-                dataSource: 'Cluster0',
-                database: mongoConfig.database,
-                collection: mongoConfig.collection,
-                filter: { id: filterId },
-                update: { $set: updateFields }
-              })
-            });
-          } catch (err) {}
-        }
+        try {
+          await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=updateOne`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              filter: { id: filterId },
+              update: { $set: updateFields }
+            })
+          });
+        } catch (err) {}
       },
       async deleteOne(filterId) {
         const docs = this.getLocalCollection().filter(d => d.id !== filterId);
         this.saveLocalCollection(docs);
-        if (mongoConfig.endpointUrl) {
-          try {
-            const url = mongoConfig.endpointUrl.endsWith('/action/deleteOne')
-              ? mongoConfig.endpointUrl
-              : `${mongoConfig.endpointUrl.replace(/\/$/, '')}/action/deleteOne`;
-            await fetch(url, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                ...(mongoConfig.apiKey ? { 'api-key': mongoConfig.apiKey, 'Authorization': `Bearer ${mongoConfig.apiKey}` } : {})
-              },
-              body: JSON.stringify({
-                uri: getResolvedMongoSrvUri(),
-                dataSource: 'Cluster0',
-                database: mongoConfig.database,
-                collection: mongoConfig.collection,
-                filter: { id: filterId }
-              })
-            });
-          } catch (err) {}
-        }
+        try {
+          await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=deleteOne`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              filter: { id: filterId }
+            })
+          });
+        } catch (err) {}
       }
     };
 
-    // Preserved Original Categories Configuration
     const CATEGORIES_CONFIG = Object.freeze({
       Education: {
         icon: '🎓',
@@ -2615,7 +2142,6 @@ export default async function handler(req, res) {
       }
     });
 
-    // Check if an existing 15-minute session is still valid (< 15 minutes elapsed)
     const savedSessionExpiry = Number(localStorage.getItem('pims_session_expires_at') || 0);
     const isSessionStillValid = savedSessionExpiry > Date.now() && (
       localStorage.getItem('pims_session_active') === 'true' ||
@@ -2739,24 +2265,23 @@ export default async function handler(req, res) {
       lucide.createIcons();
 
       try {
-        let authUser = null;
-        let token = '';
-
-        if (dbClient) {
-          const { data, error } = await dbClient.auth.signInWithPassword({
-            email: email.trim(),
-            password: password
-          });
-
-          if (error) throw error;
-          authUser = data.user;
-          token = data.session?.access_token || '';
-        } else {
-          token = 'token_' + Date.now();
-          authUser = { email: email.trim() };
+        if (!dbClient) {
+          await loadVercelRuntimeConfig();
+        }
+        if (!dbClient) {
+          throw new Error('Supabase runtime configuration not loaded from Vercel environment.');
         }
 
-        const sessionExpiresAt = Date.now() + SECURE_CONFIG.SESSION_DURATION_MS; // 15 minutes from login
+        const { data, error } = await dbClient.auth.signInWithPassword({
+          email: email.trim(),
+          password: password
+        });
+
+        if (error) throw error;
+        const authUser = data.user;
+        const token = data.session?.access_token || '';
+
+        const sessionExpiresAt = Date.now() + RUNTIME_CONFIG.SESSION_DURATION_MS;
         localStorage.setItem('pims_session_expires_at', String(sessionExpiresAt));
         localStorage.setItem('pims_session_active', 'true');
         localStorage.setItem('pims_auth_token', token);
@@ -2833,10 +2358,9 @@ export default async function handler(req, res) {
       if (spinner) spinner.classList.add('animate-spin');
 
       try {
-        // Execute parallel queries against BOTH Database 1 (Supabase) and Database 2 (MongoDB)
         const [supabaseResult, mongoDocs] = await Promise.all([
           dbClient
-            ? dbClient.from(SECURE_CONFIG.TABLE_NAME).select('*').order('created_at', { ascending: false })
+            ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).select('*').order('created_at', { ascending: false })
             : Promise.resolve({ data: [], error: null }),
           mongoDbClient.find()
         ]);
@@ -2844,7 +2368,6 @@ export default async function handler(req, res) {
         const supabaseRows = (supabaseResult && supabaseResult.data) ? supabaseResult.data : [];
         const mergedMap = new Map();
 
-        // 1. Index records from Database 1 (Supabase SQL)
         supabaseRows.forEach(item => {
           mergedMap.set(item.id, {
             id: item.id,
@@ -2866,7 +2389,6 @@ export default async function handler(req, res) {
           });
         });
 
-        // 2. Merge & Cross-Mirror records from Database 2 (MongoDB NoSQL)
         (mongoDocs || []).forEach(doc => {
           const docId = doc.id || doc._id;
           if (!docId) return;
@@ -2896,7 +2418,6 @@ export default async function handler(req, res) {
           }
         });
 
-        // 3. If Dual-Mirror mode is active, automatically ensure all Supabase records are backed up in MongoDB
         if (mongoConfig.mode === 'mirror' && supabaseRows.length > 0) {
           supabaseRows.forEach(row => {
             const entry = mergedMap.get(row.id);
@@ -2933,7 +2454,6 @@ export default async function handler(req, res) {
     function promptSecurityGate(file, action = 'preview') {
       if (!file) return;
 
-      // Check if 15-minute session unlock is active
       if (Date.now() < state.securityUnlockedUntil) {
         logAuditEvent('SEC_AUTO_PASS', `${action.toUpperCase()} authorized via active session for ${file.fileName || file.name}`);
         if (action === 'preview') openPreviewModal(file);
@@ -2973,12 +2493,14 @@ export default async function handler(req, res) {
       state.pendingSecurityAction = null;
     }
 
-    function handleSecurityPasscodeSubmit(e) {
+    // Verify passcode on Vercel Serverless Backend (/api/verify-passcode) so secret codes never touch client HTML
+    async function handleSecurityPasscodeSubmit(e) {
       e.preventDefault();
-      const codeInput = document.getElementById('inputSecurityCode').value.trim().toLowerCase();
+      const codeInput = document.getElementById('inputSecurityCode').value.trim();
       const rememberSession = document.getElementById('rememberSecuritySessionChk').checked;
       const errorBanner = document.getElementById('securityErrorBanner');
       const errorMsg = document.getElementById('securityErrorMessage');
+      const submitBtn = document.getElementById('submitSecurityModalBtn');
 
       if (!codeInput) {
         errorMsg.textContent = 'Please enter a valid authorization passcode.';
@@ -2986,35 +2508,53 @@ export default async function handler(req, res) {
         return;
       }
 
-      const isValid = SECURE_CONFIG.DOWNLOAD_SECURITY_CODES.includes(codeInput);
+      submitBtn.disabled = true;
 
-      if (!isValid) {
-        logAuditEvent('SEC_DENIED', 'Invalid security passcode entered');
-        errorMsg.textContent = 'Security authorization failed. Access denied.';
+      try {
+        const res = await fetch(RUNTIME_CONFIG.VERIFY_PASSCODE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+          },
+          body: JSON.stringify({ passcode: codeInput })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.valid) {
+          logAuditEvent('SEC_DENIED', 'Invalid security passcode rejected by Vercel server');
+          errorMsg.textContent = data.message || 'Security authorization failed. Access denied.';
+          errorBanner.classList.remove('hidden');
+          triggerToast('Security Alert', 'Unauthorized access attempt blocked.', 'error');
+          return;
+        }
+
+        if (rememberSession) {
+          state.securityUnlockedUntil = Date.now() + 15 * 60 * 1000;
+          sessionStorage.setItem('pims_sec_unlocked_until', String(state.securityUnlockedUntil));
+          updateSessionUnlockUI();
+        }
+
+        const actionData = state.pendingSecurityAction;
+        closeSecurityModal();
+
+        if (!actionData || !actionData.file) return;
+
+        logAuditEvent('SEC_GRANTED', `Server verified ${actionData.action} for ${actionData.file.fileName || actionData.file.name}`);
+
+        if (actionData.action === 'preview') {
+          triggerToast('Security Verified', 'Passcode accepted. Opening preview...', 'success');
+          openPreviewModal(actionData.file);
+        } else {
+          triggerToast('Security Verified', 'Passcode verified. Downloading file...', 'success');
+          executeDirectDownload(actionData.file);
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Server verification unreachable. Check /api/verify-passcode.';
         errorBanner.classList.remove('hidden');
-        triggerToast('Security Alert', 'Unauthorized access attempt blocked.', 'error');
-        return;
-      }
-
-      if (rememberSession) {
-        state.securityUnlockedUntil = Date.now() + 15 * 60 * 1000;
-        sessionStorage.setItem('pims_sec_unlocked_until', String(state.securityUnlockedUntil));
-        updateSessionUnlockUI();
-      }
-
-      const actionData = state.pendingSecurityAction;
-      closeSecurityModal();
-
-      if (!actionData || !actionData.file) return;
-
-      logAuditEvent('SEC_GRANTED', `Unlocked ${actionData.action} for ${actionData.file.fileName || actionData.file.name}`);
-
-      if (actionData.action === 'preview') {
-        triggerToast('Security Verified', 'Passcode accepted. Opening preview...', 'success');
-        openPreviewModal(actionData.file);
-      } else {
-        triggerToast('Security Verified', 'Passcode verified. Downloading file...', 'success');
-        executeDirectDownload(actionData.file);
+      } finally {
+        submitBtn.disabled = false;
       }
     }
 
@@ -3163,7 +2703,7 @@ export default async function handler(req, res) {
       }
 
       await Promise.all([
-        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
         mongoDbClient.updateOne(file.id, { file_name: newName, fileName: newName })
       ]);
     }
@@ -3234,7 +2774,7 @@ export default async function handler(req, res) {
       updateDashboardStats();
 
       await Promise.all([
-        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
           category: targetCategory,
           subcategory: targetSubcategory
         }).eq('id', file.id) : Promise.resolve(),
@@ -3283,10 +2823,10 @@ export default async function handler(req, res) {
 
         try {
           if (dbClient && file?.storagePath) {
-            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
+            await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
           }
           await Promise.all([
-            dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
+            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
             mongoDbClient.deleteOne(fileId)
           ]);
         } catch (e) {
@@ -3313,8 +2853,8 @@ export default async function handler(req, res) {
       }
 
       await Promise.all([
-        dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
-        mongoDbClient.updateOne(fileId, { importance: nextLevel })
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
+        mongoDbClient.updateOne(file.id, { importance: nextLevel })
       ]);
     }
 
@@ -3349,7 +2889,6 @@ export default async function handler(req, res) {
       document.getElementById('statMediaCount').textContent = `${pdfCount} PDFs · ${imgCount} Images`;
       document.getElementById('sidebarStorageBytes').textContent = formatBytes(totalBytes, true);
 
-      // Update Quick Access Folder Counts
       const countCat = (catName) => state.files.filter(f => f.category?.toLowerCase() === catName.toLowerCase()).length;
       const setQa = (id, count) => {
         const el = document.getElementById(id);
@@ -3468,7 +3007,6 @@ export default async function handler(req, res) {
         return true;
       });
 
-      // Apply Multi-Criteria Sorting
       const prioRank = { Critical: 3, Important: 2, Normal: 1 };
       filtered.sort((a, b) => {
         const nameA = (a.fileName || a.name || '').toLowerCase();
@@ -3530,7 +3068,6 @@ export default async function handler(req, res) {
           ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60" title="Replicated in both Supabase SQL & MongoDB">SQL+Mongo</span>`
           : `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">${sources[0]}</span>`;
 
-        // TABLE ROW
         const tr = document.createElement('tr');
         tr.className = `group hover:bg-blue-50/40 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer relative ${isChecked ? 'bg-blue-50/70 dark:bg-blue-950/30' : ''}`;
 
@@ -3579,8 +3116,6 @@ export default async function handler(req, res) {
 
           <td class="py-3 px-2.5 sm:px-4 text-right">
             <div class="relative flex items-center justify-end gap-0.5 sm:gap-1 text-slate-400">
-              
-              <!-- Copy Link Quick Action (NEW) -->
               <button
                 class="tbl-copylink-btn hidden xs:inline-flex p-1.5 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="Copy Cloud Link"
@@ -3588,7 +3123,6 @@ export default async function handler(req, res) {
                 <i data-lucide="link" class="w-4 h-4"></i>
               </button>
 
-              <!-- Download Button (Protected with Passcode Checkpoint) -->
               <button
                 class="tbl-download-btn p-1.5 hover:text-blue-600 dark:hover:text-blue-400 rounded-lg hover:bg-blue-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 title="Download with Passcode"
@@ -3596,7 +3130,6 @@ export default async function handler(req, res) {
                 <i data-lucide="download" class="w-4 h-4 text-slate-500 dark:text-zinc-400"></i>
               </button>
 
-              <!-- 3-Dot More Actions Dropdown Trigger -->
               <div class="relative action-menu-wrapper">
                 <button
                   class="tbl-menu-btn p-1.5 hover:text-slate-800 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
@@ -3605,7 +3138,6 @@ export default async function handler(req, res) {
                   <i data-lucide="more-horizontal" class="w-4 h-4"></i>
                 </button>
 
-                <!-- Floating Dropdown Menu -->
                 <div class="tbl-action-dropdown hidden absolute right-0 top-full mt-1.5 w-44 bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-zinc-800 py-1.5 z-40 text-left text-xs divide-y divide-slate-100 dark:divide-zinc-800">
                   <div class="py-1">
                     <button class="tbl-act-preview w-full flex items-center gap-2.5 px-3.5 py-2 text-slate-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer font-medium">
@@ -3633,25 +3165,21 @@ export default async function handler(req, res) {
                   </div>
                 </div>
               </div>
-
             </div>
           </td>
         `;
 
-        // Checkbox listener
         tr.querySelector('.row-select-chk').addEventListener('change', (e) => {
           if (e.target.checked) state.selectedFileIds.add(file.id);
           else state.selectedFileIds.delete(file.id);
           renderFilteredFiles();
         });
 
-        // Row click -> opens preview via passcode
         tr.addEventListener('click', (e) => {
           if (e.target.closest('.tbl-download-btn') || e.target.closest('.tbl-copylink-btn') || e.target.closest('.action-menu-wrapper')) return;
           promptSecurityGate(file, 'preview');
         });
 
-        // Copy Link Button
         tr.querySelector('.tbl-copylink-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           const url = file.storageUrl || window.location.href;
@@ -3659,13 +3187,11 @@ export default async function handler(req, res) {
           triggerToast('Link Copied', 'Cloud URL copied to clipboard.');
         });
 
-        // Direct Download Button click -> passcode checkpoint
         tr.querySelector('.tbl-download-btn').addEventListener('click', (e) => {
           e.stopPropagation();
           promptSecurityGate(file, 'download');
         });
 
-        // 3-Dot Menu Toggle
         const menuBtn = tr.querySelector('.tbl-menu-btn');
         const dropdown = tr.querySelector('.tbl-action-dropdown');
 
@@ -3709,7 +3235,6 @@ export default async function handler(req, res) {
 
         tableBody.appendChild(tr);
 
-        // GRID CARD
         const card = document.createElement('div');
         card.className = 'p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all cursor-pointer flex flex-col justify-between';
         card.innerHTML = `
@@ -3966,7 +3491,6 @@ export default async function handler(req, res) {
       document.getElementById('modalPathPreview').textContent = `Path: MY INFORMATION / ${folderName} / ${sub}`;
     }
 
-    // Export Backup Catalog Function (JSON)
     function exportCatalogBackup(onlySelected = false) {
       const list = onlySelected
         ? state.files.filter(f => state.selectedFileIds.has(f.id))
@@ -3989,7 +3513,6 @@ export default async function handler(req, res) {
       triggerToast('Backup Exported', `Saved ${list.length} records to JSON.`);
     }
 
-    // Mobile Sidebar Helpers
     function openMobileSidebar() {
       document.getElementById('appSidebar').classList.remove('-translate-x-full');
       document.getElementById('mobileSidebarBackdrop').classList.remove('hidden');
@@ -3999,7 +3522,6 @@ export default async function handler(req, res) {
       document.getElementById('mobileSidebarBackdrop').classList.add('hidden');
     }
 
-    // Command Palette (Ctrl+K) Engine
     function openCommandPalette() {
       const modal = document.getElementById('commandPaletteModal');
       const input = document.getElementById('cmdPaletteInput');
@@ -4065,10 +3587,11 @@ export default async function handler(req, res) {
       lucide.createIcons();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       applyTheme(state.theme);
       scanDeviceMacAndNetwork();
       renderAppStructure();
+      await loadVercelRuntimeConfig();
       
       if (state.isAuthenticated) {
         startStrict15MinSessionWatchdog();
@@ -4077,54 +3600,21 @@ export default async function handler(req, res) {
 
       setupFilterPills();
 
-      // Resend Alert & Device MAC/IP Modal Listeners
-      const openResendGuide = () => {
-        scanDeviceMacAndNetwork();
-        document.getElementById('directResendApiKeyInput').value = localStorage.getItem('pims_resend_api_key') || SECURE_CONFIG.RESEND_API_KEY || '';
-        document.getElementById('directOwnerEmailInput').value = localStorage.getItem('pims_owner_alert_email') || SECURE_CONFIG.OWNER_ALERT_EMAIL || '';
-        document.getElementById('resendSetupModal').classList.remove('hidden');
-        lucide.createIcons();
-      };
-      document.getElementById('headerSessionTimerBadge').addEventListener('click', openResendGuide);
-      document.getElementById('openResendSetupGuideBtn').addEventListener('click', openResendGuide);
-      document.getElementById('closeResendSetupModalBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
-      document.getElementById('closeResendBottomBtn').addEventListener('click', () => document.getElementById('resendSetupModal').classList.add('hidden'));
-
-      document.getElementById('saveDirectResendCfgBtn').addEventListener('click', () => {
-        const k = document.getElementById('directResendApiKeyInput').value.trim();
-        const em = document.getElementById('directOwnerEmailInput').value.trim();
-        if (k) localStorage.setItem('pims_resend_api_key', k);
-        if (em) localStorage.setItem('pims_owner_alert_email', em);
-        triggerToast('Resend Config Saved', 'Login alert keys saved.');
-      });
-
-      document.getElementById('copyResendApiCodeBtn').addEventListener('click', () => {
-        const code = document.getElementById('resendServerlessCodeBlock').textContent;
-        navigator.clipboard.writeText(code);
-        triggerToast('Code Copied', 'Paste into /api/login-alert.js in your Vercel project.');
-      });
-
-      document.getElementById('testSendLoginAlertBtn').addEventListener('click', async () => {
-        triggerToast('Dispatching Alert...', `Sending login alert (IP: ${deviceTelemetry.ip || 'Blank'}) to Resend...`, 'info');
+      document.getElementById('testLoginAlertQuickBtn').addEventListener('click', async () => {
+        triggerToast('Sending Test Alert...', 'Dispatching alert via Vercel /api/login-alert...', 'info');
         const sent = await dispatchResendLoginAlert(state.userProfile?.email || 'pulakchakma@owner.com');
-        if (sent) {
-          triggerToast('Alert Dispatched', 'Login alert email sent successfully!');
-        } else {
-          triggerToast('Check Resend Keys', 'Ensure /api/login-alert.js is deployed or enter Resend API Key above.', 'error');
-        }
+        if (sent) triggerToast('Alert Sent', 'Resend email delivered via Vercel serverless function.');
+        else triggerToast('Check Vercel Env', 'Verify RESEND_API_KEY and OWNER_ALERT_EMAIL in Vercel.', 'error');
       });
 
-      // Theme toggle listeners
       document.getElementById('loginThemeToggle').addEventListener('click', toggleTheme);
       document.getElementById('appThemeToggle').addEventListener('click', toggleTheme);
 
-      // Login Password Visibility Toggle
       document.getElementById('toggleLoginPassVis').addEventListener('click', () => {
         const inp = document.getElementById('inputLoginPassword');
         inp.type = inp.type === 'password' ? 'text' : 'password';
       });
 
-      // Auth form
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const email = document.getElementById('inputLoginEmail').value;
@@ -4135,12 +3625,10 @@ export default async function handler(req, res) {
       document.getElementById('logoutBtn').addEventListener('click', handleLogout);
       document.getElementById('userAvatarBtn').addEventListener('click', handleLogout);
 
-      // Mobile Navigation Drawer
       document.getElementById('mobileMenuToggleBtn').addEventListener('click', openMobileSidebar);
       document.getElementById('closeMobileNavBtn').addEventListener('click', closeMobileSidebar);
       document.getElementById('mobileSidebarBackdrop').addEventListener('click', closeMobileSidebar);
 
-      // Mobile Bottom Navigation Bar Listeners
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const tab = btn.getAttribute('data-mob-tab');
@@ -4155,7 +3643,7 @@ export default async function handler(req, res) {
       // GOOGLE DRIVE-STYLE DOCUMENT SCANNER & MULTI-PAGE PDF COMPILER ENGINE
       // =======================================================================
       const scannerState = {
-        pages: [], // Array of { id, originalDataUrl, processedDataUrl, filter: 'magic', rotation: 0 }
+        pages: [],
         activeIndex: -1,
         currentFilter: 'magic',
         stream: null
@@ -4208,7 +3696,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // Apply Google Drive Scan Image Processing (Magic Color, B&W Threshold, Grayscale, Rotation)
       function processScannedPageImage(pageObj) {
         return new Promise((resolve) => {
           const img = new Image();
@@ -4251,15 +3738,12 @@ export default async function handler(req, res) {
                 const lum = 0.299 * r + 0.587 * g + 0.114 * b;
 
                 if (filter === 'grayscale') {
-                  // High-contrast document grayscale
                   const c = Math.min(255, Math.max(0, (lum - 128) * 1.25 + 135));
                   d[i] = d[i + 1] = d[i + 2] = c;
                 } else if (filter === 'bw') {
-                  // Crisp adaptive-style B&W document threshold
                   const v = lum > 142 ? 255 : (lum < 85 ? 15 : Math.round((lum - 85) * 4.2));
                   d[i] = d[i + 1] = d[i + 2] = Math.min(255, Math.max(0, v));
                 } else if (filter === 'magic') {
-                  // Google Drive "Magic Color": whiten paper background & boost ink contrast
                   if (lum > 185) {
                     d[i] = Math.min(255, r + 38);
                     d[i + 1] = Math.min(255, g + 38);
@@ -4291,7 +3775,6 @@ export default async function handler(req, res) {
 
         countLabel.textContent = `Scanned Pages (${scannerState.pages.length})`;
 
-        // Highlight active filter button
         const activePage = scannerState.pages[scannerState.activeIndex];
         const currentFilter = activePage ? activePage.filter : scannerState.currentFilter;
         document.querySelectorAll('.scan-filter-btn').forEach(btn => {
@@ -4322,7 +3805,6 @@ export default async function handler(req, res) {
           img.src = page.processedDataUrl;
         }
 
-        // Render thumbnail strip
         strip.innerHTML = '';
         scannerState.pages.forEach((p, idx) => {
           const thumb = document.createElement('div');
@@ -4359,7 +3841,6 @@ export default async function handler(req, res) {
         renderScannerStage();
       }
 
-      // Build Multi-Page PDF Blob from Scanned Pages using jsPDF
       async function compileScannedPagesToPdfBlob() {
         if (!window.jspdf || !window.jspdf.jsPDF) {
           throw new Error('PDF compiler library not loaded.');
@@ -4407,7 +3888,6 @@ export default async function handler(req, res) {
       document.getElementById('closeDocScannerModalBtn').addEventListener('click', closeDocScannerModal);
       document.getElementById('scanCategorySelect').addEventListener('change', updateScannerSubcategories);
 
-      // Start / Stop Live Camera inside Scanner
       document.getElementById('scanStartCameraBtn').addEventListener('click', async () => {
         if (scannerState.stream) {
           stopScannerCamera();
@@ -4433,7 +3913,6 @@ export default async function handler(req, res) {
         }
       });
 
-      // Snap Frame from Live Video
       document.getElementById('scanCaptureSnapBtn').addEventListener('click', async () => {
         const video = document.getElementById('scanCameraVideo');
         if (!video || !scannerState.stream) return;
@@ -4447,7 +3926,6 @@ export default async function handler(req, res) {
         triggerToast('Page Captured', `Page ${scannerState.pages.length} enhanced with ${scannerState.currentFilter} filter.`);
       });
 
-      // Import Photos from Device
       document.getElementById('scanImportImagesInput').addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
@@ -4464,7 +3942,6 @@ export default async function handler(req, res) {
         triggerToast('Pages Imported', `Added ${files.length} page(s) to PDF Scanner.`);
       });
 
-      // Filter Preset Buttons
       document.querySelectorAll('.scan-filter-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const chosen = btn.getAttribute('data-scan-filter');
@@ -4478,7 +3955,6 @@ export default async function handler(req, res) {
         });
       });
 
-      // Rotate Current Page 90 deg
       document.getElementById('scanRotateBtn').addEventListener('click', async () => {
         const activePage = scannerState.pages[scannerState.activeIndex];
         if (!activePage) return;
@@ -4487,7 +3963,6 @@ export default async function handler(req, res) {
         renderScannerStage();
       });
 
-      // Remove Active Page
       document.getElementById('scanRemovePageBtn').addEventListener('click', () => {
         if (scannerState.activeIndex < 0 || !scannerState.pages.length) return;
         scannerState.pages.splice(scannerState.activeIndex, 1);
@@ -4495,14 +3970,12 @@ export default async function handler(req, res) {
         renderScannerStage();
       });
 
-      // Clear All Scanned Pages
       document.getElementById('scanClearAllPagesBtn').addEventListener('click', () => {
         scannerState.pages = [];
         scannerState.activeIndex = -1;
         renderScannerStage();
       });
 
-      // Download Compiled PDF Directly to Device
       document.getElementById('scanDownloadLocalPdfBtn').addEventListener('click', async () => {
         if (scannerState.pages.length === 0) {
           triggerToast('No Pages', 'Please scan or import at least 1 page first.', 'error');
@@ -4520,7 +3993,6 @@ export default async function handler(req, res) {
         triggerToast('PDF Downloaded', `Saved "${pdfName}" (${scannerState.pages.length} pages).`);
       });
 
-      // Compile Scanned Pages to PDF & Upload to Both Databases (Supabase + MongoDB)
       document.getElementById('compileScannedPdfForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (scannerState.pages.length === 0) {
@@ -4550,8 +4022,8 @@ export default async function handler(req, res) {
           let publicUrl = '';
 
           if (dbClient) {
-            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, pdfFile, { upsert: true });
-            const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+            await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, pdfFile, { upsert: true });
+            const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
             publicUrl = urlData?.publicUrl || '';
           }
 
@@ -4575,7 +4047,7 @@ export default async function handler(req, res) {
           };
 
           await Promise.all([
-            dbClient ? dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([payload]) : Promise.resolve(),
+            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([payload]) : Promise.resolve(),
             mongoDbClient.insertOne(payload)
           ]);
 
@@ -4615,7 +4087,6 @@ export default async function handler(req, res) {
         }
       });
 
-      // Session Lock Badge Click
       document.getElementById('sessionUnlockBadgeBtn').addEventListener('click', () => {
         if (Date.now() < state.securityUnlockedUntil) {
           state.securityUnlockedUntil = 0;
@@ -4627,7 +4098,6 @@ export default async function handler(req, res) {
         }
       });
 
-      // Quick Access Cards interaction
       document.querySelectorAll('.quick-folder-card').forEach(card => {
         card.addEventListener('click', () => {
           const cat = card.getAttribute('data-category');
@@ -4639,7 +4109,6 @@ export default async function handler(req, res) {
       document.getElementById('breadcrumbRootBtn').addEventListener('click', () => switchTab('dashboard'));
       document.getElementById('brandHeaderBtn').addEventListener('click', () => switchTab('dashboard'));
 
-      // Navigation links
       document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           switchTab(btn.getAttribute('data-tab'));
@@ -4647,18 +4116,15 @@ export default async function handler(req, res) {
         });
       });
 
-      // Analytics Ribbon Toggle
       document.getElementById('quickInfoBtn').addEventListener('click', () => {
         document.getElementById('analyticsRibbonSection').classList.toggle('hidden');
       });
 
-      // Sort Order Select
       document.getElementById('sortOrderSelect').addEventListener('change', (e) => {
         state.sortOrder = e.target.value;
         renderFilteredFiles();
       });
 
-      // View switcher
       document.getElementById('viewGridBtn').addEventListener('click', () => {
         document.getElementById('fileCardsGrid').classList.remove('hidden');
         document.getElementById('fileTableWrapper').classList.add('hidden');
@@ -4673,7 +4139,6 @@ export default async function handler(req, res) {
         document.getElementById('viewGridBtn').className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
       });
 
-      // Search input handler
       const searchInput = document.getElementById('globalSearchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
 
@@ -4691,7 +4156,6 @@ export default async function handler(req, res) {
         renderFilteredFiles();
       });
 
-      // Year & Subcategory dropdowns
       document.getElementById('yearFilterDropdown').addEventListener('change', (e) => {
         state.selectedYearFilter = e.target.value;
         renderFilteredFiles();
@@ -4715,7 +4179,6 @@ export default async function handler(req, res) {
         renderFilteredFiles();
       });
 
-      // Select All & Bulk Operations
       document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
         const visible = getFilteredFiles();
         if (e.target.checked) {
@@ -4754,12 +4217,11 @@ export default async function handler(req, res) {
           triggerToast('Batch Deleted', `Removed ${count} files.`, 'info');
 
           if (dbClient) {
-            await dbClient.from(SECURE_CONFIG.TABLE_NAME).delete().in('id', ids);
+            await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().in('id', ids);
           }
         });
       });
 
-      // Upload Modal controls
       document.getElementById('openUploadModalBtn').addEventListener('click', () => openUploadModal());
       document.getElementById('emptyStateUploadBtn').addEventListener('click', () => openUploadModal());
       document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
@@ -4780,7 +4242,6 @@ export default async function handler(req, res) {
         }
       });
 
-      // Global Drag-and-Drop Anywhere Support
       let dragDepth = 0;
       window.addEventListener('dragenter', (e) => {
         if (!state.isAuthenticated) return;
@@ -4812,12 +4273,10 @@ export default async function handler(req, res) {
         }
       });
 
-      // Database sync & Export buttons
       document.getElementById('qaSyncDriveBtn').addEventListener('click', loadFilesFromDatabase);
       document.getElementById('driveFolderIconBtn').addEventListener('click', loadFilesFromDatabase);
       document.getElementById('exportMetadataBtn').addEventListener('click', () => exportCatalogBackup(false));
 
-      // Upload submit handler (Writes to Supabase + MongoDB simultaneously based on target)
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         
@@ -4878,22 +4337,20 @@ export default async function handler(req, res) {
             file_size: currentFile.size || 0
           };
 
-          // 1. Write to Database 1: Supabase Storage + PostgreSQL
           if ((dbTarget === 'both' || dbTarget === 'supabase') && dbClient) {
             try {
-              await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, currentFile, { upsert: true });
-              const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+              await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, currentFile, { upsert: true });
+              const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
               publicUrl = urlData?.publicUrl || '';
               sharedPayload.storage_url = publicUrl;
 
-              await dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([sharedPayload]);
+              await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([sharedPayload]);
               activeSources.push('Supabase');
             } catch (err) {
               console.error('Supabase write error:', err);
             }
           }
 
-          // 2. Write to Database 2: MongoDB NoSQL Collection
           if (dbTarget === 'both' || dbTarget === 'mongodb') {
             try {
               await mongoDbClient.insertOne(sharedPayload);
@@ -4932,7 +4389,6 @@ export default async function handler(req, res) {
         updateDashboardStats();
       });
 
-      // Cloud Quick Note Modal Handlers
       const openQuickNote = () => {
         const sel = document.getElementById('noteCategorySelect');
         sel.innerHTML = '';
@@ -4967,10 +4423,10 @@ export default async function handler(req, res) {
         if (dbClient) {
           try {
             const storagePath = `${category}/${subcategory}/${Date.now()}_${title}`;
-            await dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { upsert: true });
-            const { data: urlData } = dbClient.storage.from(SECURE_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+            await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { upsert: true });
+            const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
             publicUrl = urlData?.publicUrl || '';
-            await dbClient.from(SECURE_CONFIG.TABLE_NAME).insert([{
+            await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([{
               id: recordId,
               file_name: title,
               category,
@@ -5008,7 +4464,6 @@ export default async function handler(req, res) {
           dbSources: ['Supabase', 'MongoDB']
         });
 
-        // Also mirror Cloud Note to MongoDB
         await mongoDbClient.insertOne({
           id: recordId,
           file_name: title,
@@ -5033,16 +4488,10 @@ export default async function handler(req, res) {
         triggerToast('Cloud Note Saved', `"${title}" replicated to Supabase & MongoDB.`);
       });
 
-      // Dual-Database Cluster Manager Modal Listeners
       const openDualDbModal = () => {
-        document.getElementById('mongoSrvUriInput').value = mongoConfig.srvUri || SECURE_CONFIG.MONGODB_SRV_URI;
-        document.getElementById('mongoDbPasswordInput').value = mongoConfig.dbPassword || '';
         document.getElementById('dualDbModeSelect').value = mongoConfig.mode || 'mirror';
-        document.getElementById('mongoCollectionInput').value = mongoConfig.collection || 'documents';
-        document.getElementById('mongoEndpointInput').value = mongoConfig.endpointUrl || '/api/mongodb';
-        document.getElementById('mongoApiKeyInput').value = mongoConfig.apiKey || '';
-        document.getElementById('mongoDbNameInput').value = mongoConfig.database || 'pulak_hub_nosql';
-        document.getElementById('db2HostDisplay').textContent = `pulakchakma336_db_user@cluster0.2mu5cjr.mongodb.net`;
+        document.getElementById('mongoCollectionInput').value = mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION;
+        document.getElementById('mongoDbNameInput').value = mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE;
         document.getElementById('dualDbModal').classList.remove('hidden');
         lucide.createIcons();
       };
@@ -5052,71 +4501,50 @@ export default async function handler(req, res) {
       document.getElementById('closeDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
       document.getElementById('cancelDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
 
-      // Toggle & Copy Vercel /api/mongodb.js helper snippet
-      document.getElementById('toggleVercelSnippetBtn').addEventListener('click', () => {
-        document.getElementById('vercelMongoSnippetBox').classList.toggle('hidden');
-        document.getElementById('copyVercelSnippetBtn').classList.toggle('hidden');
-      });
-
-      document.getElementById('copyVercelSnippetBtn').addEventListener('click', () => {
-        const code = document.getElementById('vercelMongoSnippetBox').textContent;
-        navigator.clipboard.writeText(code);
-        triggerToast('Copied Bridge Code', 'Paste into /api/mongodb.js and set MONGODB_URI in Vercel.');
-      });
-
-      // Live MongoDB Connection Ping Tester
       document.getElementById('testMongoPingBtn').addEventListener('click', async () => {
         const banner = document.getElementById('mongoPingResultBanner');
-        const endpoint = document.getElementById('mongoEndpointInput').value.trim();
-        const dbName = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
-        const colName = document.getElementById('mongoCollectionInput').value.trim() || 'documents';
-        const rawUri = document.getElementById('mongoSrvUriInput').value.trim();
-        const pwd = document.getElementById('mongoDbPasswordInput').value.trim();
-        const resolvedUri = pwd ? rawUri.replace('<db_password>', encodeURIComponent(pwd)) : rawUri;
+        const dbName = document.getElementById('mongoDbNameInput').value.trim() || RUNTIME_CONFIG.MONGODB_DATABASE;
+        const colName = document.getElementById('mongoCollectionInput').value.trim() || RUNTIME_CONFIG.MONGODB_COLLECTION;
 
         banner.classList.remove('hidden');
-        banner.textContent = 'Connecting to cluster0.2mu5cjr.mongodb.net...';
+        banner.textContent = 'Pinging Vercel Serverless /api/mongodb...';
 
         const start = performance.now();
         try {
-          const testUrl = endpoint.endsWith('/action/find') ? endpoint : `${endpoint.replace(/\/$/, '')}/action/find`;
-          const apiKey = document.getElementById('mongoApiKeyInput').value.trim();
-          const res = await fetch(testUrl, {
+          const res = await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=find`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              ...(apiKey ? { 'api-key': apiKey, 'Authorization': `Bearer ${apiKey}` } : {})
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
             },
-            body: JSON.stringify({ uri: resolvedUri, database: dbName, collection: colName, filter: {} })
+            body: JSON.stringify({ database: dbName, collection: colName, filter: {} })
           });
           const ms = Math.round(performance.now() - start);
           if (res.ok) {
+            const json = await res.json();
+            const count = (json.documents || []).length;
             banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
-            banner.textContent = `✓ CONNECTED TO cluster0.2mu5cjr.mongodb.net (${dbName}.${colName}) · ${ms}ms`;
+            banner.textContent = `✓ CONNECTED TO MONGODB ATLAS (${dbName}.${colName}) · ${count} docs · ${ms}ms`;
             return;
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson.error || `HTTP ${res.status}`);
           }
-        } catch (err) {}
-
-        const localDocs = mongoDbClient.getLocalCollection();
-        const ms = Math.round(performance.now() - start);
-        banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
-        banner.textContent = `✓ ACTIVE (cluster0.2mu5cjr.mongodb.net Local BSON Replica) · ${localDocs.length} docs synced · ${ms}ms`;
+        } catch (err) {
+          banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800';
+          banner.textContent = `⚠️ Server Proxy Notice: ${err.message}. Check MONGODB_URI in Vercel Env.`;
+        }
       });
 
       document.getElementById('dualDbConfigForm').addEventListener('submit', (e) => {
         e.preventDefault();
-        mongoConfig.srvUri = document.getElementById('mongoSrvUriInput').value.trim() || SECURE_CONFIG.MONGODB_SRV_URI;
-        mongoConfig.dbPassword = document.getElementById('mongoDbPasswordInput').value.trim();
         mongoConfig.mode = document.getElementById('dualDbModeSelect').value;
         mongoConfig.collection = document.getElementById('mongoCollectionInput').value.trim() || 'documents';
-        mongoConfig.endpointUrl = document.getElementById('mongoEndpointInput').value.trim();
-        mongoConfig.apiKey = document.getElementById('mongoApiKeyInput').value.trim();
         mongoConfig.database = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
 
         localStorage.setItem('pims_dual_mongo_cfg', JSON.stringify(mongoConfig));
         document.getElementById('dualDbModal').classList.add('hidden');
-        logAuditEvent('DUAL_DB_CFG', `Bound cluster0.2mu5cjr.mongodb.net (${mongoConfig.database}.${mongoConfig.collection})`);
-        triggerToast('MongoDB Bound', 'cluster0.2mu5cjr.mongodb.net saved and active.');
+        triggerToast('Preferences Saved', 'Dual-DB settings updated.');
         loadFilesFromDatabase();
       });
 
@@ -5146,7 +4574,6 @@ export default async function handler(req, res) {
         triggerToast('Mirror Sync Complete', `Replicated ${count} records across Supabase & MongoDB!`);
       });
 
-      // Preview Modal controls + Metadata Editing
       document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
       document.getElementById('prevModalCopyLinkBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) {
@@ -5185,13 +4612,18 @@ export default async function handler(req, res) {
         renderFilteredFiles();
         triggerToast('Metadata Saved', 'Updated tags and description.');
 
-        if (dbClient) {
-          await dbClient.from(SECURE_CONFIG.TABLE_NAME).update({
+        await Promise.all([
+          dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
             tags: f.tags,
             year: f.year,
             description: f.description
-          }).eq('id', f.id);
-        }
+          }).eq('id', f.id) : Promise.resolve(),
+          mongoDbClient.updateOne(f.id, {
+            tags: f.tags,
+            year: f.year,
+            description: f.description
+          })
+        ]);
       });
 
       document.getElementById('prevModalRenameBtn').addEventListener('click', () => {
@@ -5210,11 +4642,9 @@ export default async function handler(req, res) {
         if (state.selectedPreviewFile) executeDirectDownload(state.selectedPreviewFile);
       });
 
-      // Security Passcode listeners
       document.getElementById('cancelSecurityModalBtn').addEventListener('click', closeSecurityModal);
       document.getElementById('securityPasscodeForm').addEventListener('submit', handleSecurityPasscodeSubmit);
 
-      // Rename & Move Modal listeners
       document.getElementById('closeRenameModalBtn').addEventListener('click', closeRenameModal);
       document.getElementById('cancelRenameModalBtn').addEventListener('click', closeRenameModal);
       document.getElementById('renameFileForm').addEventListener('submit', submitRename);
@@ -5225,7 +4655,6 @@ export default async function handler(req, res) {
       document.getElementById('moveModalSubcategorySelect').addEventListener('change', updateMovePathPreview);
       document.getElementById('moveFileForm').addEventListener('submit', submitMove);
 
-      // Command Palette Listeners
       document.getElementById('openCommandPaletteBtn').addEventListener('click', openCommandPalette);
       document.getElementById('mobileCmdBtn').addEventListener('click', openCommandPalette);
       document.getElementById('cmdPaletteInput').addEventListener('input', (e) => renderCommandPaletteResults(e.target.value));
@@ -5233,7 +4662,6 @@ export default async function handler(req, res) {
         if (e.target.id === 'commandPaletteModal') closeCommandPalette();
       });
 
-      // Audit Log Modal Listeners
       document.getElementById('openAuditLogBtn').addEventListener('click', () => {
         updateTelemetryUI();
         const list = document.getElementById('auditLogList');
@@ -5263,7 +4691,6 @@ export default async function handler(req, res) {
         document.getElementById('auditLogList').innerHTML = '<div class="text-slate-400 p-4 text-center">Audit history cleared.</div>';
       });
 
-      // Global Keyboard Shortcuts (Ctrl+K / Escape)
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
@@ -5278,18 +4705,16 @@ export default async function handler(req, res) {
           closeDocScannerModal();
           document.getElementById('quickNoteModal').classList.add('hidden');
           document.getElementById('auditLogModal').classList.add('hidden');
-          document.getElementById('resendSetupModal').classList.add('hidden');
+          document.getElementById('dualDbModal').classList.add('hidden');
         }
       });
 
-      // Close dropdowns when clicking outside
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.action-menu-wrapper')) {
           document.querySelectorAll('.tbl-action-dropdown').forEach(d => d.classList.add('hidden'));
         }
       });
 
-      // Toast dismiss
       document.getElementById('toastCloseBtn').addEventListener('click', () => {
         document.getElementById('toastContainer').classList.add('hidden');
       });
