@@ -236,7 +236,7 @@
 
       <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
         <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3 text-rose-500"></i> Backblaze B2 Turbo</span>
-        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> 3-DB Kill Switch</span>
+        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> SQL Kill Switch Sync</span>
       </div>
     </div>
   </div>
@@ -379,7 +379,7 @@
         <div class="p-5 pt-3.5 space-y-3 border-t border-white/15 bg-black/15 text-xs text-white/90">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold tracking-wider uppercase text-blue-200/80">
-              3-DB KILL SWITCHES
+              3-DB SQL KILL SWITCHES
             </span>
             <span id="sidebarActiveDbCountBadge" class="text-[10px] bg-emerald-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> 3/3 ON
@@ -478,7 +478,7 @@
             <button
               id="headerDualDbBadgeBtn"
               class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold cursor-pointer hover:bg-rose-100 transition-all"
-              title="3-Database Cluster Control · Kill Switches & Data Migration (Supabase + MongoDB + Backblaze B2)"
+              title="3-Database Cluster Control · SQL Kill Switches & Data Migration (Supabase + MongoDB + Backblaze B2)"
             >
               <span id="headerClusterPulseDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
               <span id="headerDualDbText" class="hidden xl:inline">3-DB: Supabase + Mongo + B2⚡</span>
@@ -632,7 +632,7 @@
 
             <div id="ribbonClusterControlCard" class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2 cursor-pointer hover:border-rose-400 transition-colors" title="Click to open 3-DB Kill Switch & Migration Hub">
               <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">3-DB Kill Switches</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">3-DB SQL Kill Switches</div>
                 <div class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate" id="statVaultStatus">3 / 3 Online</div>
                 <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate">
                   Click to Toggle / Migrate
@@ -1481,8 +1481,8 @@
             <i data-lucide="power" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">3-Database Kill Switches & Migration Hub</h3>
-            <p class="text-[11px] text-slate-400">Toggle Supabase, MongoDB, or Backblaze B2 ON/OFF anytime · Migrate data across clusters</p>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">3-Database SQL Kill Switches & Migration Hub</h3>
+            <p class="text-[11px] text-slate-400">Synced with Supabase SQL (<code class="font-mono">db_cluster_switches</code>) · Toggle ON/OFF anytime</p>
           </div>
         </div>
         <button id="closeDualDbModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
@@ -1541,6 +1541,20 @@
             <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">High-Speed B2 Storage</div>
             <div id="db3StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">TURBO · ACTIVE</div>
           </div>
+        </div>
+      </div>
+
+      <!-- SQL AUDIT HISTORY FOR 3-DB ON/OFF SWITCHES -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/80 dark:border-zinc-700/70 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-700 dark:text-zinc-200 flex items-center gap-1.5">
+            <i data-lucide="history" class="w-3.5 h-3.5 text-blue-600"></i>
+            <span>SQL Kill-Switch Toggle Trail (Live Cloud Sync)</span>
+          </span>
+          <span id="sqlSwitchSyncBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-bold">SQL Synced</span>
+        </div>
+        <div id="sqlSwitchHistoryList" class="max-h-24 overflow-y-auto space-y-1 font-mono text-[11px] text-slate-600 dark:text-zinc-300">
+          <div class="text-slate-400">Loading SQL switch history...</div>
         </div>
       </div>
 
@@ -1880,7 +1894,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 13. 3-DATABASE HIGH-SPEED APPLICATION ENGINE + KILL SWITCHES + MIGRATION -->
+  <!-- 13. 3-DATABASE HIGH-SPEED APPLICATION ENGINE + SQL KILL SWITCH SYNC -->
   <!-- ========================================================================= -->
   <script>
     // Runtime Configuration fetched dynamically from Vercel Serverless (/api/config)
@@ -1889,6 +1903,8 @@
       DATABASE_ANON_KEY: '',
       STORAGE_BUCKET: 'documents',
       TABLE_NAME: 'documents',
+      SWITCH_TABLE_NAME: 'db_cluster_switches',
+      SWITCH_AUDIT_TABLE: 'db_switch_audit_log',
       MONGODB_API_URL: '/api/mongodb',
       MONGODB_DATABASE: 'pulak_hub_nosql',
       MONGODB_COLLECTION: 'documents',
@@ -1902,7 +1918,7 @@
     let dbClient = null;
 
     // =========================================================================
-    // 3-DATABASE KILL SWITCHES (ON/OFF ANYTIME WITH PERSISTENCE)
+    // 3-DATABASE KILL SWITCHES (PERSISTED IN SUPABASE SQL + LOCAL CACHE)
     // =========================================================================
     const dbKillSwitches = JSON.parse(localStorage.getItem('pims_3db_kill_switches') || JSON.stringify({
       supabase: true,
@@ -1910,12 +1926,110 @@
       backblaze: true
     }));
 
-    function saveKillSwitchesState() {
-      localStorage.setItem('pims_3db_kill_switches', JSON.stringify(dbKillSwitches));
-      updateKillSwitchUI();
+    // Load live ON/OFF state from Supabase SQL (`db_cluster_switches`)
+    async function loadKillSwitchesFromSql() {
+      if (!dbClient) return;
+      const syncBadge = document.getElementById('sqlSwitchSyncBadge');
+      try {
+        const { data, error } = await dbClient
+          .from(RUNTIME_CONFIG.SWITCH_TABLE_NAME)
+          .select('*')
+          .eq('id', 'global_cluster')
+          .maybeSingle();
+
+        if (!error && data) {
+          dbKillSwitches.supabase = Boolean(data.supabase_enabled);
+          dbKillSwitches.mongodb = Boolean(data.mongodb_enabled);
+          dbKillSwitches.backblaze = Boolean(data.backblaze_enabled);
+          if (data.routing_mode) {
+            clusterConfig.mode = data.routing_mode;
+            localStorage.setItem('pims_3db_cluster_cfg', JSON.stringify(clusterConfig));
+          }
+          localStorage.setItem('pims_3db_kill_switches', JSON.stringify(dbKillSwitches));
+          updateKillSwitchUI();
+          if (syncBadge) {
+            syncBadge.textContent = 'SQL Synced ✓';
+            syncBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-bold';
+          }
+        }
+        await loadSqlSwitchHistory();
+      } catch (err) {
+        if (syncBadge) {
+          syncBadge.textContent = 'Local Cache';
+          syncBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 font-bold';
+        }
+      }
     }
 
-    function toggleDatabaseKillSwitch(dbKey, forcedState = null) {
+    // Persist ON/OFF state directly into Supabase SQL (`db_cluster_switches`)
+    async function syncKillSwitchesToSql() {
+      localStorage.setItem('pims_3db_kill_switches', JSON.stringify(dbKillSwitches));
+      updateKillSwitchUI();
+
+      if (!dbClient) return;
+      const syncBadge = document.getElementById('sqlSwitchSyncBadge');
+      try {
+        if (syncBadge) syncBadge.textContent = 'Saving SQL...';
+        const { error } = await dbClient
+          .from(RUNTIME_CONFIG.SWITCH_TABLE_NAME)
+          .upsert([{
+            id: 'global_cluster',
+            supabase_enabled: dbKillSwitches.supabase,
+            mongodb_enabled: dbKillSwitches.mongodb,
+            backblaze_enabled: dbKillSwitches.backblaze,
+            routing_mode: clusterConfig.mode || 'turbo_b2',
+            updated_by: state.userProfile?.email || 'Pulak Chakma',
+            updated_at: new Date().toISOString()
+          }], { onConflict: 'id' });
+
+        if (!error) {
+          if (syncBadge) {
+            syncBadge.textContent = 'SQL Synced ✓';
+            syncBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 font-bold';
+          }
+          await loadSqlSwitchHistory();
+        }
+      } catch (err) {
+        console.warn('SQL switch sync notice:', err);
+      }
+    }
+
+    async function loadSqlSwitchHistory() {
+      const listEl = document.getElementById('sqlSwitchHistoryList');
+      if (!listEl || !dbClient) return;
+      try {
+        const { data, error } = await dbClient
+          .from(RUNTIME_CONFIG.SWITCH_AUDIT_TABLE)
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(12);
+
+        if (error) {
+          listEl.innerHTML = '<div class="text-slate-400">Run supabase_3db_kill_switches.sql in Supabase SQL Editor to enable cloud switch history.</div>';
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          listEl.innerHTML = '<div class="text-slate-400">No ON/OFF toggles recorded in SQL yet.</div>';
+          return;
+        }
+
+        listEl.innerHTML = data.map(row => {
+          const ts = new Date(row.created_at).toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+          const badgeClass = row.new_state
+            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+            : 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
+          return `
+            <div class="flex items-center justify-between py-1 px-2 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200/60 dark:border-zinc-800">
+              <span class="px-1.5 py-0.2 rounded font-bold text-[10px] ${badgeClass}">${row.action_label}</span>
+              <span class="text-[10px] text-slate-400">${ts}</span>
+            </div>
+          `;
+        }).join('');
+      } catch {}
+    }
+
+    async function toggleDatabaseKillSwitch(dbKey, forcedState = null) {
       const nextVal = forcedState !== null ? Boolean(forcedState) : !dbKillSwitches[dbKey];
       const activeCountAfter = Object.entries(dbKillSwitches)
         .filter(([k]) => k !== dbKey)
@@ -1928,13 +2042,13 @@
       }
 
       dbKillSwitches[dbKey] = nextVal;
-      saveKillSwitchesState();
+      await syncKillSwitchesToSql();
 
       const names = { supabase: 'DB 1 (Supabase)', mongodb: 'DB 2 (MongoDB)', backblaze: 'DB 3 (Backblaze B2)' };
-      logAuditEvent('KILL_SWITCH', `${names[dbKey]} switched ${nextVal ? 'ON (ONLINE)' : 'OFF (KILLED)'}`);
+      logAuditEvent('KILL_SWITCH_SQL', `${names[dbKey]} switched ${nextVal ? 'ON (ONLINE)' : 'OFF (KILLED)'} & saved to SQL`);
       triggerToast(
         `${names[dbKey]} ${nextVal ? 'Enabled' : 'Killed (OFF)'}`,
-        nextVal ? 'Traffic and storage sync resumed.' : 'All reads & writes to this database are halted.',
+        nextVal ? 'State saved to SQL. Traffic and storage sync resumed.' : 'State saved to SQL. Reads & writes halted.',
         nextVal ? 'success' : 'info'
       );
 
@@ -1946,7 +2060,6 @@
     function updateKillSwitchUI() {
       const activeCount = [dbKillSwitches.supabase, dbKillSwitches.mongodb, dbKillSwitches.backblaze].filter(Boolean).length;
 
-      // Sidebar badge & ribbon status
       const sideBadge = document.getElementById('sidebarActiveDbCountBadge');
       if (sideBadge) {
         sideBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> ${activeCount}/3 ON`;
@@ -1959,7 +2072,6 @@
           : 'text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 truncate';
       }
 
-      // Header pill
       const headerNames = [];
       if (dbKillSwitches.supabase) headerNames.push('Supabase');
       if (dbKillSwitches.mongodb) headerNames.push('Mongo');
@@ -1969,7 +2081,6 @@
       if (headerTxt) headerTxt.textContent = `${activeCount}-DB: ${headerNames.join(' + ')}`;
       if (headerShort) headerShort.textContent = `${activeCount}-DB`;
 
-      // Sidebar mini pills
       document.querySelectorAll('.quick-kill-pill').forEach(btn => {
         const key = btn.getAttribute('data-kill-db');
         const isOn = dbKillSwitches[key];
@@ -1985,7 +2096,6 @@
         }
       });
 
-      // Modal Toggle Switches & Status Pills
       const sw1 = document.getElementById('killSwitchSupabase');
       const sw2 = document.getElementById('killSwitchMongodb');
       const sw3 = document.getElementById('killSwitchBackblaze');
@@ -2010,7 +2120,6 @@
       }
     }
 
-    // Fetch public runtime keys from Vercel Environment Variables via /api/config
     async function loadVercelRuntimeConfig() {
       try {
         const res = await fetch('/api/config', { cache: 'no-store' });
@@ -2351,7 +2460,6 @@
         if (!dbKillSwitches.backblaze) return { skipped: true };
         let b2Url = metadata.storage_url || '';
 
-        // 1. Direct Binary Upload to Backblaze B2 via Vercel Serverless Bridge (if File blob present)
         if (fileObj) {
           try {
             const base64Data = await new Promise((resolve, reject) => {
@@ -2657,9 +2765,10 @@
         };
 
         logAuditEvent('AUTH_LOGIN', `Authenticated as ${email.trim()} (15m timer started)`);
-        triggerToast('Access Granted', `Signed in. 3-Database Engine initialized.`);
+        triggerToast('Access Granted', `Signed in. Loading 3-DB SQL Kill Switches & Data...`);
         startStrict15MinSessionWatchdog();
         dispatchResendLoginAlert(authUser?.email || email.trim());
+        await loadKillSwitchesFromSql();
         renderAppStructure();
         loadFilesFromDatabase();
       } catch (err) {
@@ -2702,7 +2811,7 @@
     }
 
     // =========================================================================
-    // HIGH-SPEED 3-DATABASE PARALLEL LOADER (RESPECTING KILL SWITCHES)
+    // HIGH-SPEED 3-DATABASE PARALLEL LOADER (RESPECTING SQL KILL SWITCHES)
     // =========================================================================
     async function loadFilesFromDatabase() {
       state.isConnecting = true;
@@ -2728,7 +2837,6 @@
           if (mergedMap.has(id)) {
             const existing = mergedMap.get(id);
             if (!existing.dbSources.includes(sourceLabel)) existing.dbSources.push(sourceLabel);
-            // Prefer Backblaze B2 URL for turbo download/preview speed if enabled
             if (sourceLabel === 'Backblaze B2' && (raw.backblaze_url || raw.storage_url)) {
               existing.backblazeUrl = raw.backblaze_url || raw.storage_url;
               if (clusterConfig.mode === 'turbo_b2') {
@@ -2759,7 +2867,6 @@
           }
         };
 
-        // Load in speed-priority order
         if (dbKillSwitches.backblaze) (b2Docs || []).forEach(doc => upsertToMerged(doc, 'Backblaze B2'));
         if (dbKillSwitches.supabase) supabaseRows.forEach(row => upsertToMerged(row, 'Supabase'));
         if (dbKillSwitches.mongodb) (mongoDocs || []).forEach(doc => upsertToMerged(doc, 'MongoDB'));
@@ -2827,7 +2934,6 @@
           dbKillSwitches.backblaze = prevState;
         }
 
-        // Fallback to currently loaded records matching source if remote returned empty
         if (sourceRecords.length === 0) {
           const labelMap = { supabase: 'Supabase', mongodb: 'MongoDB', backblaze: 'Backblaze B2' };
           sourceRecords = state.files
@@ -4003,7 +4109,7 @@
       const q = query.toLowerCase().trim();
 
       const quickActions = [
-        { label: '3-Database Kill Switches & Migration Tool', icon: 'power', run: () => document.getElementById('openDualDbModalBtn').click() },
+        { label: '3-Database SQL Kill Switches & Migration Tool', icon: 'power', run: () => document.getElementById('openDualDbModalBtn').click() },
         { label: 'Google Smart Document Scanner -> Make PDF', icon: 'scan-line', run: () => openDocScannerModal() },
         { label: 'Upload New File to 3-DB Cloud', icon: 'upload-cloud', run: () => openUploadModal() },
         { label: 'Create Cloud Note / Snippet', icon: 'file-plus-2', run: () => document.getElementById('openQuickNoteModalBtn').click() },
@@ -4059,6 +4165,7 @@
       
       if (state.isAuthenticated) {
         startStrict15MinSessionWatchdog();
+        await loadKillSwitchesFromSql();
         loadFilesFromDatabase();
       }
 
@@ -4616,7 +4723,7 @@
         }
       });
 
-      const openClusterControlModal = () => {
+      const openClusterControlModal = async () => {
         updateKillSwitchUI();
         document.getElementById('dualDbModeSelect').value = clusterConfig.mode || 'turbo_b2';
         document.getElementById('mongoDbNameInput').value = clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE;
@@ -4624,6 +4731,7 @@
         document.getElementById('mongoPingResultBanner').classList.add('hidden');
         document.getElementById('dualDbModal').classList.remove('hidden');
         lucide.createIcons();
+        await loadKillSwitchesFromSql();
       };
 
       document.getElementById('openDualDbModalBtn').addEventListener('click', openClusterControlModal);
@@ -4632,14 +4740,15 @@
       document.getElementById('closeDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
       document.getElementById('cancelDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
 
-      document.getElementById('dualDbConfigForm').addEventListener('submit', (e) => {
+      document.getElementById('dualDbConfigForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         clusterConfig.mode = document.getElementById('dualDbModeSelect').value;
         clusterConfig.database = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
         clusterConfig.b2Bucket = document.getElementById('b2BucketNameInput').value.trim() || 'pulak-chakma-vault';
         localStorage.setItem('pims_3db_cluster_cfg', JSON.stringify(clusterConfig));
+        await syncKillSwitchesToSql();
         document.getElementById('dualDbModal').classList.add('hidden');
-        triggerToast('3-DB Cluster Saved', 'Routing & bucket preferences saved.');
+        triggerToast('3-DB Cluster Saved', 'Routing & SQL switch state saved.');
         loadFilesFromDatabase();
       });
 
@@ -4933,11 +5042,13 @@
       document.getElementById('breadcrumbRootBtn').addEventListener('click', () => switchTab('dashboard'));
       document.getElementById('quickAccessArrowBtn').addEventListener('click', () => switchTab('files'));
 
-      document.getElementById('qaSyncDriveBtn').addEventListener('click', () => {
-        triggerToast('Syncing...', 'Syncing all enabled databases...');
+      document.getElementById('qaSyncDriveBtn').addEventListener('click', async () => {
+        triggerToast('Syncing...', 'Syncing SQL Kill Switches & all enabled databases...');
+        await loadKillSwitchesFromSql();
         loadFilesFromDatabase();
       });
-      document.getElementById('driveFolderIconBtn').addEventListener('click', () => {
+      document.getElementById('driveFolderIconBtn').addEventListener('click', async () => {
+        await loadKillSwitchesFromSql();
         loadFilesFromDatabase();
       });
 
@@ -5034,7 +5145,6 @@
         updateSelectedFilesListUI();
       });
 
-      // HIGH-SPEED PARALLEL UPLOAD TO BACKBLAZE B2 + SUPABASE + MONGODB
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -5092,7 +5202,6 @@
               storagePath = `${category}/${subcategory}/${Date.now()}_${i}_${fName.replace(/\s+/g, '_')}`;
             }
 
-            // Parallel Upload to Backblaze B2 & Supabase Storage simultaneously for maximum speed!
             const [supaUploadRes, b2UploadRes] = await Promise.all([
               (fileObj && dbClient && useSupabase)
                 ? dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { cacheControl: '3600', upsert: false })
