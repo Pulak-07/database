@@ -992,7 +992,7 @@
             <select id="modalDbTargetSelect" class="w-full px-2.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-bold text-xs">
               <option value="all_active" selected>⚡ All Enabled DBs</option>
               <option value="backblaze">🚀 DB3: Backblaze B2</option>
-              <option value="supabase">DB1: Supabase</option>
+              <option value="supabase">DB1: Supabase (SQL + Bucket)</option>
               <option value="mongodb">DB2: MongoDB</option>
             </select>
           </div>
@@ -1507,8 +1507,8 @@
             </label>
           </div>
           <div>
-            <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">PostgreSQL + Bucket</div>
-            <div id="db1StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">ONLINE · ACTIVE</div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">Bucket Toggle · SQL Always ON</div>
+            <div id="db1StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">BUCKET ON · SQL ON</div>
           </div>
         </div>
 
@@ -2076,24 +2076,27 @@
 
     async function toggleDatabaseKillSwitch(dbKey, forcedState = null) {
       const nextVal = forcedState !== null ? Boolean(forcedState) : !dbKillSwitches[dbKey];
-      const activeCountAfter = Object.entries(dbKillSwitches)
-        .filter(([k]) => k !== dbKey)
-        .filter(([, v]) => v).length + (nextVal ? 1 : 0);
-
-      if (activeCountAfter === 0) {
-        triggerToast('Safety Lock', 'At least 1 database must remain ON so your hub stays accessible.', 'error');
-        updateKillSwitchUI();
-        return;
-      }
 
       dbKillSwitches[dbKey] = nextVal;
       await syncKillSwitchesToSql();
 
-      const names = { supabase: 'DB 1 (Supabase)', mongodb: 'DB 2 (MongoDB)', backblaze: 'DB 3 (Backblaze B2)' };
-      logAuditEvent('KILL_SWITCH_SQL', `${names[dbKey]} switched ${nextVal ? 'ON (ONLINE)' : 'OFF (KILLED)'} & saved to SQL`);
+      const names = {
+        supabase: 'DB 1 (Supabase Bucket)',
+        mongodb: 'DB 2 (MongoDB)',
+        backblaze: 'DB 3 (Backblaze B2)'
+      };
+      const detailMsg = dbKey === 'supabase'
+        ? (nextVal
+            ? 'Supabase Bucket ON. Binary files & SQL table both active.'
+            : 'Supabase Bucket OFF (files skip bucket), while Supabase SQL Table stays 100% ON!')
+        : (nextVal
+            ? 'State saved to SQL. Traffic and storage sync resumed.'
+            : 'State saved to SQL. External sync halted; SQL table remains active.');
+
+      logAuditEvent('KILL_SWITCH_SQL', `${names[dbKey]} switched ${nextVal ? 'ON (ONLINE)' : 'OFF (BUCKET/NODE KILLED · SQL ALWAYS ON)'}`);
       triggerToast(
-        `${names[dbKey]} ${nextVal ? 'Enabled' : 'Killed (OFF)'}`,
-        nextVal ? 'State saved to SQL. Traffic and storage sync resumed.' : 'State saved to SQL. Reads & writes halted.',
+        `${names[dbKey]} ${nextVal ? 'Enabled' : 'Switched OFF'}`,
+        detailMsg,
         nextVal ? 'success' : 'info'
       );
 
@@ -2117,8 +2120,8 @@
           : 'text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 truncate';
       }
 
-      const headerNames = [];
-      if (dbKillSwitches.supabase) headerNames.push('Supabase');
+      const headerNames = ['SQL✓'];
+      if (dbKillSwitches.supabase) headerNames.push('Bucket');
       if (dbKillSwitches.mongodb) headerNames.push('Mongo');
       if (dbKillSwitches.backblaze) headerNames.push('B2⚡');
       const headerTxt = document.getElementById('headerDualDbText');
@@ -2152,8 +2155,8 @@
       const p2 = document.getElementById('db2StatusPill');
       const p3 = document.getElementById('db3StatusPill');
       if (p1) {
-        p1.textContent = dbKillSwitches.supabase ? 'ONLINE · ACTIVE' : 'KILLED · OFF';
-        p1.className = `mt-1 inline-block px-2 py-0.5 rounded-full text-white text-[10px] font-bold ${dbKillSwitches.supabase ? 'bg-emerald-500' : 'bg-slate-500'}`;
+        p1.textContent = dbKillSwitches.supabase ? 'BUCKET ON · SQL ON' : 'BUCKET OFF · SQL ON';
+        p1.className = `mt-1 inline-block px-2 py-0.5 rounded-full text-white text-[10px] font-bold ${dbKillSwitches.supabase ? 'bg-emerald-500' : 'bg-amber-600'}`;
       }
       if (p2) {
         p2.textContent = dbKillSwitches.mongodb ? 'ONLINE · ACTIVE' : 'KILLED · OFF';
@@ -2904,7 +2907,7 @@
         }
 
         const [supabaseResult, mongoDocs, b2Docs] = await Promise.all([
-          (dbClient && dbKillSwitches.supabase)
+          dbClient
             ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).select('*').order('created_at', { ascending: false })
             : Promise.resolve({ data: [], error: null }),
           dbKillSwitches.mongodb ? mongoDbClient.find() : Promise.resolve([]),
@@ -2957,7 +2960,7 @@
         };
 
         if (dbKillSwitches.backblaze) (b2Docs || []).forEach(doc => upsertToMerged(doc, 'Backblaze B2'));
-        if (dbKillSwitches.supabase) supabaseRows.forEach(row => upsertToMerged(row, 'Supabase'));
+        supabaseRows.forEach(row => upsertToMerged(row, dbKillSwitches.supabase ? 'Supabase' : 'Supabase SQL'));
         if (dbKillSwitches.mongodb) (mongoDocs || []).forEach(doc => upsertToMerged(doc, 'MongoDB'));
 
         state.files = Array.from(mergedMap.values());
@@ -3361,7 +3364,7 @@
       }
 
       await Promise.all([
-        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
         mongoDbClient.updateOne(file.id, { file_name: newName, fileName: newName }),
         backblazeClient.updateMeta(file.id, { file_name: newName, fileName: newName })
       ]);
@@ -3433,7 +3436,7 @@
       updateDashboardStats();
 
       await Promise.all([
-        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
           category: targetCategory,
           subcategory: targetSubcategory
         }).eq('id', file.id) : Promise.resolve(),
@@ -3483,7 +3486,7 @@
             await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
           }
           await Promise.all([
-            (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
+            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
             mongoDbClient.deleteOne(fileId),
             backblazeClient.deleteFile(fileId, file?.storagePath)
           ]);
@@ -3511,7 +3514,7 @@
       }
 
       await Promise.all([
-        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
+        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
         mongoDbClient.updateOne(file.id, { importance: nextLevel }),
         backblazeClient.updateMeta(file.id, { importance: nextLevel })
       ]);
@@ -3726,7 +3729,7 @@
         const hasB2 = sources.includes('Backblaze B2');
         const dbBadgeHtml = `
           <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${hasB2 ? 'bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/60' : 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60'}" title="Stored in: ${sources.join(' + ')}">
-            ${sources.map(s => s === 'Backblaze B2' ? 'B2⚡' : (s === 'Supabase' ? 'SQL' : 'Mongo')).join('+')}
+            ${sources.map(s => s === 'Backblaze B2' ? 'B2⚡' : (s === 'Supabase' ? 'SQL+Bucket' : (s === 'Supabase SQL' ? 'SQL' : 'Mongo'))).join('+')}
           </span>
         `;
 
@@ -4856,7 +4859,7 @@
             if (dbClient && dbKillSwitches.supabase && file?.storagePath) {
               await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
             }
-            if (dbClient && dbKillSwitches.supabase) {
+            if (dbClient) {
               await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', id);
             }
             await mongoDbClient.deleteOne(id);
@@ -5013,7 +5016,7 @@
           };
 
           const [supaInsertRes] = await Promise.all([
-            (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
+            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
             mongoDbClient.insertOne(dbPayload),
             backblazeClient.uploadAndIndex(null, dbPayload)
           ]);
@@ -5125,7 +5128,7 @@
         };
 
         const [supaNoteRes] = await Promise.all([
-          (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
+          dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
           mongoDbClient.insertOne(dbPayload),
           backblazeClient.uploadAndIndex(null, dbPayload)
         ]);
@@ -5275,7 +5278,7 @@
         triggerToast('Metadata Saved', 'Updated tags, year & description across active DBs.');
 
         await Promise.all([
-          (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ tags: newTags, year: newYear, description: newDesc }).eq('id', file.id) : Promise.resolve(),
+          dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ tags: newTags, year: newYear, description: newDesc }).eq('id', file.id) : Promise.resolve(),
           mongoDbClient.updateOne(file.id, { tags: newTags, year: newYear, description: newDesc }),
           backblazeClient.updateMeta(file.id, { tags: newTags, year: newYear, description: newDesc })
         ]);
@@ -5345,11 +5348,12 @@
         const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
         const description = document.getElementById('modalInputDescription').value.trim();
 
-        const useSupabase = dbKillSwitches.supabase && (targetMode === 'all_active' || targetMode === 'supabase');
+        const useSupabaseBucket = dbKillSwitches.supabase && (targetMode === 'all_active' || targetMode === 'supabase');
+        const useSupabaseSql = (targetMode === 'all_active' || targetMode === 'supabase');
         const useMongodb = dbKillSwitches.mongodb && (targetMode === 'all_active' || targetMode === 'mongodb');
         const useBackblaze = dbKillSwitches.backblaze && (targetMode === 'all_active' || targetMode === 'backblaze');
 
-        if (!useSupabase && !useMongodb && !useBackblaze) {
+        if (!useSupabaseSql && !useMongodb && !useBackblaze) {
           triggerToast('Target Database OFF', 'The selected target database is currently switched OFF in SQL Kill Switches.', 'error');
           return;
         }
@@ -5395,7 +5399,7 @@
               );
             }
 
-            if (useSupabase && dbClient && !fileObj.isMetadataOnly) {
+            if (useSupabaseBucket && dbClient && !fileObj.isMetadataOnly) {
               tasks.push((async () => {
                 const { error: uploadError } = await dbClient.storage
                   .from(RUNTIME_CONFIG.STORAGE_BUCKET)
@@ -5431,7 +5435,7 @@
             };
 
             const [supaFileRes] = await Promise.all([
-              (dbClient && useSupabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
+              (dbClient && useSupabaseSql) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([dbPayload], { onConflict: 'id' }) : Promise.resolve({ error: null }),
               useMongodb ? mongoDbClient.insertOne(dbPayload) : Promise.resolve(),
               useBackblaze ? backblazeClient.uploadAndIndex(null, dbPayload) : Promise.resolve()
             ]);
