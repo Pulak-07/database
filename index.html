@@ -124,7 +124,7 @@
       </div>
       <h2 class="text-2xl font-extrabold tracking-tight">Drop Files Anywhere to Upload</h2>
       <p class="text-sm text-blue-100 max-w-md">
-        Release your files to immediately open the Pulak Chakma Cloud Uploader with your documents queued.
+        Release your files to immediately open the 3-Database High-Speed Cloud Uploader.
       </p>
     </div>
   </div>
@@ -138,7 +138,7 @@
     <div class="absolute top-3 right-3 flex items-center gap-2.5">
       <div class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[11px] font-medium">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Vercel Env Secured Vault v3.0</span>
+        <span>3-DB Cluster Vault v4.0</span>
       </div>
       <button
         id="loginThemeToggle"
@@ -154,7 +154,7 @@
     <!-- Login Card -->
     <div class="w-full max-w-md bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl rounded-[26px] sm:rounded-[32px] p-6 sm:p-8 md:p-10 shadow-2xl border border-white/50 dark:border-zinc-800 space-y-5 sm:space-y-6 relative overflow-hidden">
       
-      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-400"></div>
+      <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-blue-600 via-rose-500 to-emerald-400"></div>
 
       <div class="text-center space-y-3 pt-1">
         <div id="loginLogoSlot" class="mx-auto w-20 h-20 rounded-2xl border-2 border-blue-100 dark:border-zinc-700 flex items-center justify-center overflow-hidden bg-blue-50 dark:bg-zinc-800 shadow-lg ring-4 ring-blue-500/10">
@@ -171,13 +171,13 @@
 
         <div>
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-[10px] font-bold uppercase tracking-wider mb-1">
-            <i data-lucide="lock" class="w-3 h-3"></i> Private Cloud Workspace
+            <i data-lucide="lock" class="w-3 h-3"></i> Private 3-DB Cloud Workspace
           </div>
           <h1 class="text-2xl font-extrabold text-slate-900 dark:text-zinc-100 tracking-tight" id="loginAppTitle">
             Pulak Chakma
           </h1>
           <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5" id="loginSubtitle">
-            Personal Information Hub · Vercel Environment Secured
+            Supabase + MongoDB + Backblaze B2 Speed Engine
           </p>
         </div>
       </div>
@@ -235,8 +235,8 @@
       </form>
 
       <div class="text-center text-[11px] text-slate-400 dark:text-zinc-500 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between">
-        <span class="flex items-center gap-1"><i data-lucide="cloud" class="w-3 h-3 text-blue-500"></i> Vercel Env Runtime</span>
-        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> Server-Verified Shield</span>
+        <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3 text-rose-500"></i> Backblaze B2 Turbo</span>
+        <span class="flex items-center gap-1"><i data-lucide="key-round" class="w-3 h-3 text-emerald-500"></i> 3-DB Kill Switch</span>
       </div>
     </div>
   </div>
@@ -276,7 +276,7 @@
                   <i data-lucide="badge-check" class="w-4 h-4 text-sky-300 shrink-0"></i>
                 </div>
                 <div class="text-[10px] text-blue-100/80 font-medium">
-                  Personal Information Hub
+                  3-DB High-Speed Hub
                 </div>
               </div>
             </div>
@@ -376,38 +376,47 @@
         </div>
 
         <!-- STORAGE DETAILS & SYSTEM TOOLS FOOTER -->
-        <div class="p-5 pt-3.5 space-y-3.5 border-t border-white/15 bg-black/15 text-xs text-white/90">
+        <div class="p-5 pt-3.5 space-y-3 border-t border-white/15 bg-black/15 text-xs text-white/90">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold tracking-wider uppercase text-blue-200/80">
-              STORAGE TELEMETRY
+              3-DB KILL SWITCHES
             </span>
-            <span id="sidebarDbStatus" class="text-[10px] bg-emerald-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> Vercel Env
+            <span id="sidebarActiveDbCountBadge" class="text-[10px] bg-emerald-400 text-emerald-950 font-extrabold px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> 3/3 ON
             </span>
           </div>
 
-          <div class="space-y-1.5">
+          <!-- Quick Live Kill Switch Mini-Bar in Sidebar -->
+          <div class="grid grid-cols-3 gap-1 bg-black/25 p-1.5 rounded-xl border border-white/10 text-[10px] font-mono">
+            <button type="button" data-kill-db="supabase" class="quick-kill-pill py-1 px-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-bold flex items-center justify-center gap-1 cursor-pointer transition-all" title="Toggle DB1: Supabase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> DB1
+            </button>
+            <button type="button" data-kill-db="mongodb" class="quick-kill-pill py-1 px-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-bold flex items-center justify-center gap-1 cursor-pointer transition-all" title="Toggle DB2: MongoDB">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> DB2
+            </button>
+            <button type="button" data-kill-db="backblaze" class="quick-kill-pill py-1 px-1.5 rounded-lg bg-rose-500/30 text-rose-200 border border-rose-400/40 font-bold flex items-center justify-center gap-1 cursor-pointer transition-all" title="Toggle DB3: Backblaze B2 (Speed Engine)">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> B2⚡
+            </button>
+          </div>
+
+          <div class="space-y-1">
             <div class="flex items-center justify-between text-[11px]">
               <span class="flex items-center gap-1.5 font-medium"><i data-lucide="hard-drive" class="w-3.5 h-3.5 text-sky-300"></i> Cloud Volume</span>
               <span id="sidebarStorageBytes" class="font-mono text-[10px] text-sky-200">0 B</span>
             </div>
             <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden">
-              <div id="storageProgressBar" class="bg-gradient-to-r from-sky-300 to-emerald-300 h-full rounded-full transition-all duration-500" style="width: 35%"></div>
-            </div>
-            <div class="text-[10px] text-white/65 flex justify-between" id="storageSummaryLabel">
-              <span>Zero Hardcoded Secrets</span>
-              <span>Passcode Shield</span>
+              <div id="storageProgressBar" class="bg-gradient-to-r from-sky-300 via-rose-300 to-emerald-300 h-full rounded-full transition-all duration-500" style="width: 45%"></div>
             </div>
           </div>
 
           <div class="pt-1 grid grid-cols-2 gap-1.5">
-            <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync Both Databases Now">
+            <button id="qaSyncDriveBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Sync All Active Databases Now">
               <i data-lucide="refresh-cw" id="syncSpinnerIcon" class="w-3 h-3"></i>
-              <span>Dual Sync</span>
+              <span>3-DB Sync</span>
             </button>
-            <button id="openDualDbModalBtn" class="py-1.5 px-2 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-[10px] font-bold text-emerald-200 flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Dual Database Status">
-              <i data-lucide="layers" class="w-3 h-3 text-emerald-300"></i>
-              <span>2-DB Engine</span>
+            <button id="openDualDbModalBtn" class="py-1.5 px-2 rounded-lg bg-rose-500/30 hover:bg-rose-500/45 border border-rose-300/40 text-[10px] font-bold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Open 3-DB Kill Switch & Migration Hub">
+              <i data-lucide="power" class="w-3 h-3 text-rose-200"></i>
+              <span>Kill & Migrate</span>
             </button>
             <button id="exportMetadataBtn" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-white flex items-center justify-center gap-1 cursor-pointer transition-colors" title="Export Backup Catalog (JSON)">
               <i data-lucide="download-cloud" class="w-3 h-3"></i>
@@ -468,12 +477,12 @@
 
             <button
               id="headerDualDbBadgeBtn"
-              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold cursor-pointer hover:bg-emerald-100 transition-all"
-              title="Dual Database Engine Active (Supabase + MongoDB via Vercel Env)"
+              class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-[11px] font-bold cursor-pointer hover:bg-rose-100 transition-all"
+              title="3-Database Cluster Control · Kill Switches & Data Migration (Supabase + MongoDB + Backblaze B2)"
             >
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span id="headerDualDbText" class="hidden xl:inline">DB1: Supabase + DB2: MongoDB</span>
-              <span class="xl:hidden font-mono text-[10px]">2-DB</span>
+              <span id="headerClusterPulseDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span id="headerDualDbText" class="hidden xl:inline">3-DB: Supabase + Mongo + B2⚡</span>
+              <span id="headerDualDbShortText" class="xl:hidden font-mono text-[10px]">3-DB</span>
             </button>
 
             <button
@@ -546,7 +555,7 @@
                 <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate" id="mainSectionHeading">
                   Welcome back, Pulak 👋
                 </h1>
-                <button id="driveFolderIconBtn" class="w-8 h-8 rounded-xl bg-[#1a64f0] text-white flex items-center justify-center shadow-sm hover:bg-blue-700 transition-all cursor-pointer shrink-0" title="Refresh Cloud Storage">
+                <button id="driveFolderIconBtn" class="w-8 h-8 rounded-xl bg-[#1a64f0] text-white flex items-center justify-center shadow-sm hover:bg-blue-700 transition-all cursor-pointer shrink-0" title="Refresh 3-DB Cloud Storage">
                   <i data-lucide="folder-symlink" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -587,7 +596,7 @@
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Total Indexed</div>
                 <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5" id="statTotalFiles">0</div>
                 <div class="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5 flex items-center gap-1 truncate">
-                  <i data-lucide="check-circle-2" class="w-3 h-3 shrink-0"></i> Cloud Synced
+                  <i data-lucide="check-circle-2" class="w-3 h-3 shrink-0"></i> 3-DB Synced
                 </div>
               </div>
               <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -610,27 +619,27 @@
 
             <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Volume</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Volume & Speed</div>
                 <div class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 truncate" id="statTotalSize">0 KB</div>
-                <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate" id="statMediaCount">
-                  0 PDFs · 0 Images
+                <div class="text-[10px] sm:text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-0.5 truncate" id="statMediaCount">
+                  Backblaze B2 Turbo Ready
                 </div>
               </div>
-              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <i data-lucide="database" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
               </div>
             </div>
 
-            <div class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2">
+            <div id="ribbonClusterControlCard" class="bg-white dark:bg-zinc-800/90 p-3 sm:p-4 rounded-2xl border border-slate-200/70 dark:border-zinc-800 shadow-2xs flex items-center justify-between gap-2 cursor-pointer hover:border-rose-400 transition-colors" title="Click to open 3-DB Kill Switch & Migration Hub">
               <div class="min-w-0">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">Vault Security</div>
-                <div class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate" id="statVaultStatus">Protected</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">3-DB Kill Switches</div>
+                <div class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate" id="statVaultStatus">3 / 3 Online</div>
                 <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-0.5 truncate">
-                  Server Passcode Gate
+                  Click to Toggle / Migrate
                 </div>
               </div>
               <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <i data-lucide="power" class="w-4 h-4 sm:w-5 sm:h-5"></i>
               </div>
             </div>
           </section>
@@ -829,7 +838,7 @@
                       <th class="py-3 pl-3 sm:pl-4 pr-1 sm:pr-2 w-8 sm:w-9">
                         <input type="checkbox" id="selectAllCheckbox" class="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" title="Select all visible files" />
                       </th>
-                      <th class="py-3 px-2.5 sm:px-3 font-semibold">NAME & TAGS</th>
+                      <th class="py-3 px-2.5 sm:px-3 font-semibold">NAME & DB REPLICATION</th>
                       <th class="hidden sm:table-cell py-3.5 px-4 font-semibold">CATEGORY / PATH</th>
                       <th class="hidden md:table-cell py-3.5 px-4 font-semibold">PRIORITY</th>
                       <th class="hidden lg:table-cell py-3.5 px-4 font-semibold">MODIFIED</th>
@@ -852,7 +861,7 @@
               </div>
               <h3 class="font-bold text-sm text-slate-800 dark:text-zinc-200">No matching documents found</h3>
               <p class="text-xs text-slate-400 max-w-sm mx-auto">
-                No documents match your active filter criteria. Drag & drop files anywhere on the screen or click below to upload.
+                No documents match your active filter criteria or enabled databases. Drag & drop files anywhere on the screen or click below to upload.
               </p>
               <div class="pt-1 flex items-center justify-center gap-2">
                 <button id="emptyStateUploadBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-sm">
@@ -898,7 +907,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 3. UPLOAD FILE MODAL -->
+  <!-- 3. UPLOAD FILE MODAL (3-DB HIGH SPEED PARALLEL ENGINE) -->
   <!-- ========================================================================= -->
   <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/60 backdrop-blur-xs">
     <div class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
@@ -906,7 +915,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <h3 id="modalHeaderTitle" class="font-extrabold text-base text-slate-800 dark:text-white flex items-center gap-2">
           <i data-lucide="cloud-upload" class="w-5 h-5 text-blue-600"></i>
-          <span>Upload to Pulak Chakma Hub</span>
+          <span>Upload to 3-DB Speed Hub</span>
         </h3>
         <button id="closeUploadModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -920,7 +929,7 @@
           <span id="modalFileNamePrompt" class="font-bold block text-slate-700 dark:text-zinc-200 text-xs">
             Choose files or drag & drop here
           </span>
-          <span class="text-[11px] text-slate-400 mt-0.5 block">Stores in Supabase + Replicates to MongoDB</span>
+          <span class="text-[11px] text-slate-400 mt-0.5 block">Parallel Turbo Upload: Backblaze B2 + Supabase + MongoDB</span>
         </div>
 
         <div id="modalSelectedFilesContainer" class="hidden space-y-1.5">
@@ -976,9 +985,10 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold mb-1 text-emerald-600 dark:text-emerald-400">Write Target</label>
-            <select id="modalDbTargetSelect" class="w-full px-2.5 py-2 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 font-bold text-xs">
-              <option value="both" selected>⚡ Both (SQL+Mongo)</option>
+            <label class="block font-semibold mb-1 text-rose-600 dark:text-rose-400">Write Target</label>
+            <select id="modalDbTargetSelect" class="w-full px-2.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/60 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 font-bold text-xs">
+              <option value="all_active" selected>⚡ All Enabled DBs</option>
+              <option value="backblaze">🚀 DB3: Backblaze B2</option>
               <option value="supabase">DB1: Supabase</option>
               <option value="mongodb">DB2: MongoDB</option>
             </select>
@@ -1007,11 +1017,11 @@
 
         <div id="modalUploadProgressContainer" class="hidden space-y-1.5 pt-1">
           <div class="flex justify-between text-[11px] text-slate-600 dark:text-zinc-300 font-semibold">
-            <span id="modalProgressStatus">Uploading to Dual Databases...</span>
+            <span id="modalProgressStatus">Uploading to Active Databases...</span>
             <span id="modalProgressPercent">0%</span>
           </div>
           <div class="w-full h-2 bg-slate-100 dark:bg-zinc-700 rounded-full overflow-hidden">
-            <div id="modalProgressBar" class="h-full bg-blue-600 transition-all duration-200" style="width: 0%"></div>
+            <div id="modalProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-rose-500 transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
 
@@ -1461,18 +1471,18 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 10. DUAL-DATABASE CLUSTER STATUS MODAL (ENV-POWERED, NO CLIENT SECRETS) -->
+  <!-- 10. 3-DATABASE KILL SWITCHES & CROSS-DB MIGRATION CONTROL CENTER -->
   <!-- ========================================================================= -->
   <div id="dualDbModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/65 backdrop-blur-xs">
-    <div class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+    <div class="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-t-[28px] sm:rounded-[28px] border border-slate-200 dark:border-zinc-800 p-5 sm:p-7 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <i data-lucide="layers" class="w-5 h-5"></i>
+          <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <i data-lucide="power" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">Dual-Database Cluster Status</h3>
-            <p class="text-[11px] text-slate-400">Managed securely via Vercel Environment Variables</p>
+            <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">3-Database Kill Switches & Migration Hub</h3>
+            <p class="text-[11px] text-slate-400">Toggle Supabase, MongoDB, or Backblaze B2 ON/OFF anytime · Migrate data across clusters</p>
           </div>
         </div>
         <button id="closeDualDbModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
@@ -1480,35 +1490,120 @@
         </button>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/60 space-y-1.5">
+      <!-- 3 LIVE KILL SWITCH CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <!-- DB 1: SUPABASE -->
+        <div id="killCardSupabase" class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/70 flex flex-col justify-between space-y-2.5 transition-all">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
-              <i data-lucide="database" class="w-3.5 h-3.5"></i> DB 1 · Supabase SQL
+              <i data-lucide="database" class="w-3.5 h-3.5"></i> DB 1 · Supabase
             </span>
-            <span id="db1StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Env Loaded</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="killSwitchSupabase" checked class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">process.env.SUPABASE_URL</p>
+          <div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">PostgreSQL + Bucket</div>
+            <div id="db1StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">ONLINE · ACTIVE</div>
+          </div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60 space-y-1.5">
+        <!-- DB 2: MONGODB -->
+        <div id="killCardMongodb" class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/70 flex flex-col justify-between space-y-2.5 transition-all">
           <div class="flex items-center justify-between">
             <span class="font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB 2 · MongoDB Atlas
+              <i data-lucide="server" class="w-3.5 h-3.5"></i> DB 2 · MongoDB
             </span>
-            <span id="db2StatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">Server Proxy</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="killSwitchMongodb" checked class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono truncate">process.env.MONGODB_URI</p>
+          <div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">NoSQL Document Cluster</div>
+            <div id="db2StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold">ONLINE · ACTIVE</div>
+          </div>
+        </div>
+
+        <!-- DB 3: BACKBLAZE B2 (HIGH SPEED ENGINE) -->
+        <div id="killCardBackblaze" class="p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/70 flex flex-col justify-between space-y-2.5 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-rose-500"></i> DB 3 · Backblaze B2
+            </span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="killSwitchBackblaze" checked class="sr-only peer">
+              <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-zinc-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-rose-500"></div>
+            </label>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono text-slate-500 dark:text-zinc-400">High-Speed B2 Storage</div>
+            <div id="db3StatusPill" class="mt-1 inline-block px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">TURBO · ACTIVE</div>
+          </div>
         </div>
       </div>
 
+      <!-- DATA MIGRATION ENGINE (ONE DATABASE TO ANOTHER DATABASE) -->
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-200 dark:border-zinc-700 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-extrabold text-slate-800 dark:text-white flex items-center gap-1.5">
+            <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-600"></i>
+            <span>Cross-Database Data Migration Tool</span>
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-mono font-bold">Zero-Downtime</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-11 gap-2 items-end">
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-zinc-300">Source Database</label>
+            <select id="migrateSourceDbSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-bold text-xs">
+              <option value="supabase">DB 1 · Supabase SQL</option>
+              <option value="mongodb">DB 2 · MongoDB Atlas</option>
+              <option value="backblaze">DB 3 · Backblaze B2</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-1 flex justify-center pb-2 text-slate-400">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-semibold mb-1 text-slate-600 dark:text-zinc-300">Target Database</label>
+            <select id="migrateTargetDbSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-bold text-xs">
+              <option value="backblaze" selected>DB 3 · Backblaze B2 ⚡</option>
+              <option value="mongodb">DB 2 · MongoDB Atlas</option>
+              <option value="supabase">DB 1 · Supabase SQL</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button type="button" id="runDbMigrationBtn" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-rose-600 hover:opacity-95 text-white font-extrabold text-xs cursor-pointer shadow-sm">
+              Migrate
+            </button>
+          </div>
+        </div>
+
+        <div id="migrationProgressWrap" class="hidden space-y-1 pt-1">
+          <div class="flex justify-between text-[11px] font-mono">
+            <span id="migrationStatusText" class="text-blue-600 dark:text-blue-400">Preparing migration...</span>
+            <span id="migrationPercentText">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+            <div id="migrationProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLUSTER CONFIGURATION & HEALTH CHECKS -->
       <form id="dualDbConfigForm" class="space-y-3 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Replication Mode</label>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Speed & Read Routing</label>
             <select id="dualDbModeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold">
-              <option value="mirror" selected>⚡ Active-Active Mirror</option>
-              <option value="failover">🛡️ Failover Backup</option>
+              <option value="turbo_b2" selected>🚀 Backblaze B2 First (Fastest)</option>
+              <option value="mirror">⚡ 3-DB Active Mirror</option>
+              <option value="failover">🛡️ Auto-Failover Chain</option>
             </select>
           </div>
           <div>
@@ -1521,11 +1616,11 @@
             />
           </div>
           <div>
-            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Collection Name</label>
+            <label class="block font-semibold mb-1 text-slate-700 dark:text-zinc-300">Backblaze B2 Bucket</label>
             <input
               type="text"
-              id="mongoCollectionInput"
-              value="documents"
+              id="b2BucketNameInput"
+              value="pulak-chakma-vault"
               class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 font-mono text-xs"
             />
           </div>
@@ -1534,13 +1629,12 @@
         <div id="mongoPingResultBanner" class="hidden p-2.5 rounded-xl text-[11px] font-mono bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300"></div>
 
         <div class="pt-3 border-t border-slate-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button type="button" id="testMongoPingBtn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-700 dark:text-zinc-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-500"></i> Test Server Bridge
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="testBackblazePingBtn" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-rose-500"></i> Ping Backblaze B2
             </button>
-            <button type="button" id="forceCloneToMongoBtn" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
-              <span>Mirror DB1 &leftrightarrow; DB2</span>
+            <button type="button" id="testMongoPingBtn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 text-slate-700 dark:text-zinc-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-500"></i> Ping MongoDB
             </button>
           </div>
 
@@ -1549,7 +1643,7 @@
               Close
             </button>
             <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shadow-md">
-              Save Preferences
+              Save Cluster Settings
             </button>
           </div>
         </div>
@@ -1573,7 +1667,7 @@
               <span>Google Smart Document Scanner &rarr; PDF</span>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-mono">Multi-Page</span>
             </h3>
-            <p class="text-[11px] text-slate-400">Capture via camera or import images, apply Magic Scan enhancement, and compile into a cloud PDF</p>
+            <p class="text-[11px] text-slate-400">Capture via camera or import images, apply Magic Scan enhancement, and compile into a 3-DB cloud PDF</p>
           </div>
         </div>
         <button id="closeDocScannerModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-full cursor-pointer">
@@ -1786,7 +1880,7 @@
   </div>
 
   <!-- ========================================================================= -->
-  <!-- 13. VERCEL-SECURED FULL-STACK APPLICATION LOGIC (ZERO HARDCODED SECRETS) -->
+  <!-- 13. 3-DATABASE HIGH-SPEED APPLICATION ENGINE + KILL SWITCHES + MIGRATION -->
   <!-- ========================================================================= -->
   <script>
     // Runtime Configuration fetched dynamically from Vercel Serverless (/api/config)
@@ -1798,12 +1892,123 @@
       MONGODB_API_URL: '/api/mongodb',
       MONGODB_DATABASE: 'pulak_hub_nosql',
       MONGODB_COLLECTION: 'documents',
+      BACKBLAZE_API_URL: '/api/backblaze',
+      BACKBLAZE_BUCKET: 'pulak-chakma-vault',
       RESEND_ALERT_ENDPOINT: '/api/login-alert',
       VERIFY_PASSCODE_ENDPOINT: '/api/verify-passcode',
       SESSION_DURATION_MS: 15 * 60 * 1000
     };
 
     let dbClient = null;
+
+    // =========================================================================
+    // 3-DATABASE KILL SWITCHES (ON/OFF ANYTIME WITH PERSISTENCE)
+    // =========================================================================
+    const dbKillSwitches = JSON.parse(localStorage.getItem('pims_3db_kill_switches') || JSON.stringify({
+      supabase: true,
+      mongodb: true,
+      backblaze: true
+    }));
+
+    function saveKillSwitchesState() {
+      localStorage.setItem('pims_3db_kill_switches', JSON.stringify(dbKillSwitches));
+      updateKillSwitchUI();
+    }
+
+    function toggleDatabaseKillSwitch(dbKey, forcedState = null) {
+      const nextVal = forcedState !== null ? Boolean(forcedState) : !dbKillSwitches[dbKey];
+      const activeCountAfter = Object.entries(dbKillSwitches)
+        .filter(([k]) => k !== dbKey)
+        .filter(([, v]) => v).length + (nextVal ? 1 : 0);
+
+      if (activeCountAfter === 0) {
+        triggerToast('Safety Lock', 'At least 1 database must remain ON so your hub stays accessible.', 'error');
+        updateKillSwitchUI();
+        return;
+      }
+
+      dbKillSwitches[dbKey] = nextVal;
+      saveKillSwitchesState();
+
+      const names = { supabase: 'DB 1 (Supabase)', mongodb: 'DB 2 (MongoDB)', backblaze: 'DB 3 (Backblaze B2)' };
+      logAuditEvent('KILL_SWITCH', `${names[dbKey]} switched ${nextVal ? 'ON (ONLINE)' : 'OFF (KILLED)'}`);
+      triggerToast(
+        `${names[dbKey]} ${nextVal ? 'Enabled' : 'Killed (OFF)'}`,
+        nextVal ? 'Traffic and storage sync resumed.' : 'All reads & writes to this database are halted.',
+        nextVal ? 'success' : 'info'
+      );
+
+      if (state.isAuthenticated) {
+        loadFilesFromDatabase();
+      }
+    }
+
+    function updateKillSwitchUI() {
+      const activeCount = [dbKillSwitches.supabase, dbKillSwitches.mongodb, dbKillSwitches.backblaze].filter(Boolean).length;
+
+      // Sidebar badge & ribbon status
+      const sideBadge = document.getElementById('sidebarActiveDbCountBadge');
+      if (sideBadge) {
+        sideBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-950 animate-ping"></span> ${activeCount}/3 ON`;
+      }
+      const statStatus = document.getElementById('statVaultStatus');
+      if (statStatus) {
+        statStatus.textContent = `${activeCount} / 3 Online`;
+        statStatus.className = activeCount >= 2
+          ? 'text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate'
+          : 'text-lg sm:text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 truncate';
+      }
+
+      // Header pill
+      const headerNames = [];
+      if (dbKillSwitches.supabase) headerNames.push('Supabase');
+      if (dbKillSwitches.mongodb) headerNames.push('Mongo');
+      if (dbKillSwitches.backblaze) headerNames.push('B2⚡');
+      const headerTxt = document.getElementById('headerDualDbText');
+      const headerShort = document.getElementById('headerDualDbShortText');
+      if (headerTxt) headerTxt.textContent = `${activeCount}-DB: ${headerNames.join(' + ')}`;
+      if (headerShort) headerShort.textContent = `${activeCount}-DB`;
+
+      // Sidebar mini pills
+      document.querySelectorAll('.quick-kill-pill').forEach(btn => {
+        const key = btn.getAttribute('data-kill-db');
+        const isOn = dbKillSwitches[key];
+        const labelMap = { supabase: 'DB1', mongodb: 'DB2', backblaze: 'B2⚡' };
+        if (isOn) {
+          btn.className = key === 'backblaze'
+            ? 'quick-kill-pill py-1 px-1.5 rounded-lg bg-rose-500/35 text-rose-100 border border-rose-300/50 font-bold flex items-center justify-center gap-1 cursor-pointer transition-all'
+            : 'quick-kill-pill py-1 px-1.5 rounded-lg bg-emerald-500/30 text-emerald-100 border border-emerald-300/50 font-bold flex items-center justify-center gap-1 cursor-pointer transition-all';
+          btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${key === 'backblaze' ? 'bg-rose-300' : 'bg-emerald-300'}"></span> ${labelMap[key]}`;
+        } else {
+          btn.className = 'quick-kill-pill py-1 px-1.5 rounded-lg bg-black/40 text-white/40 border border-white/10 line-through flex items-center justify-center gap-1 cursor-pointer transition-all';
+          btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> ${labelMap[key]}`;
+        }
+      });
+
+      // Modal Toggle Switches & Status Pills
+      const sw1 = document.getElementById('killSwitchSupabase');
+      const sw2 = document.getElementById('killSwitchMongodb');
+      const sw3 = document.getElementById('killSwitchBackblaze');
+      if (sw1) sw1.checked = dbKillSwitches.supabase;
+      if (sw2) sw2.checked = dbKillSwitches.mongodb;
+      if (sw3) sw3.checked = dbKillSwitches.backblaze;
+
+      const p1 = document.getElementById('db1StatusPill');
+      const p2 = document.getElementById('db2StatusPill');
+      const p3 = document.getElementById('db3StatusPill');
+      if (p1) {
+        p1.textContent = dbKillSwitches.supabase ? 'ONLINE · ACTIVE' : 'KILLED · OFF';
+        p1.className = `mt-1 inline-block px-2 py-0.5 rounded-full text-white text-[10px] font-bold ${dbKillSwitches.supabase ? 'bg-emerald-500' : 'bg-slate-500'}`;
+      }
+      if (p2) {
+        p2.textContent = dbKillSwitches.mongodb ? 'ONLINE · ACTIVE' : 'KILLED · OFF';
+        p2.className = `mt-1 inline-block px-2 py-0.5 rounded-full text-white text-[10px] font-bold ${dbKillSwitches.mongodb ? 'bg-emerald-500' : 'bg-slate-500'}`;
+      }
+      if (p3) {
+        p3.textContent = dbKillSwitches.backblaze ? 'TURBO · ACTIVE' : 'KILLED · OFF';
+        p3.className = `mt-1 inline-block px-2 py-0.5 rounded-full text-white text-[10px] font-bold ${dbKillSwitches.backblaze ? 'bg-rose-600' : 'bg-slate-500'}`;
+      }
+    }
 
     // Fetch public runtime keys from Vercel Environment Variables via /api/config
     async function loadVercelRuntimeConfig() {
@@ -1818,16 +2023,14 @@
         RUNTIME_CONFIG.TABLE_NAME = envData.TABLE_NAME || 'documents';
         RUNTIME_CONFIG.MONGODB_DATABASE = envData.MONGODB_DATABASE || 'pulak_hub_nosql';
         RUNTIME_CONFIG.MONGODB_COLLECTION = envData.MONGODB_COLLECTION || 'documents';
+        RUNTIME_CONFIG.BACKBLAZE_BUCKET = envData.BACKBLAZE_BUCKET || 'pulak-chakma-vault';
 
         if (window.supabase && RUNTIME_CONFIG.DATABASE_URL && RUNTIME_CONFIG.DATABASE_ANON_KEY) {
           dbClient = window.supabase.createClient(RUNTIME_CONFIG.DATABASE_URL, RUNTIME_CONFIG.DATABASE_ANON_KEY);
-          const db1Pill = document.getElementById('db1StatusPill');
-          if (db1Pill) db1Pill.textContent = 'Connected';
         }
         return true;
       } catch (err) {
         console.error('Vercel /api/config fetch error:', err);
-        triggerToast('Configuration Notice', 'Ensure Vercel Environment Variables & /api/config.js are deployed.', 'error');
         return false;
       }
     }
@@ -1923,7 +2126,6 @@
       setTxt('auditDeviceIpText', deviceTelemetry.ip || 'Server-Resolved');
     }
 
-    // Send Login Alert strictly through Vercel Serverless Function (/api/login-alert)
     async function dispatchResendLoginAlert(userEmail) {
       try {
         await Promise.race([
@@ -1994,24 +2196,26 @@
     // =========================================================================
     // DATABASE 2: MONGODB CLIENT (PROXYING THROUGH VERCEL SERVERLESS /api/mongodb)
     // =========================================================================
-    const mongoConfig = JSON.parse(localStorage.getItem('pims_dual_mongo_cfg') || JSON.stringify({
-      mode: 'mirror',
+    const clusterConfig = JSON.parse(localStorage.getItem('pims_3db_cluster_cfg') || JSON.stringify({
+      mode: 'turbo_b2',
       database: RUNTIME_CONFIG.MONGODB_DATABASE,
-      collection: RUNTIME_CONFIG.MONGODB_COLLECTION
+      collection: RUNTIME_CONFIG.MONGODB_COLLECTION,
+      b2Bucket: RUNTIME_CONFIG.BACKBLAZE_BUCKET
     }));
 
     const mongoDbClient = {
       getLocalCollection() {
         try {
-          return JSON.parse(localStorage.getItem(`mongodb_bson_${mongoConfig.database}_${mongoConfig.collection}`) || '[]');
+          return JSON.parse(localStorage.getItem(`mongodb_bson_${clusterConfig.database}_${clusterConfig.collection}`) || '[]');
         } catch {
           return [];
         }
       },
       saveLocalCollection(docs) {
-        localStorage.setItem(`mongodb_bson_${mongoConfig.database}_${mongoConfig.collection}`, JSON.stringify(docs));
+        localStorage.setItem(`mongodb_bson_${clusterConfig.database}_${clusterConfig.collection}`, JSON.stringify(docs));
       },
       async find() {
+        if (!dbKillSwitches.mongodb) return [];
         try {
           const res = await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=find`, {
             method: 'POST',
@@ -2020,8 +2224,8 @@
               ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
             },
             body: JSON.stringify({
-              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
-              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              database: clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: clusterConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
               filter: {}
             })
           });
@@ -2035,6 +2239,7 @@
         return this.getLocalCollection();
       },
       async insertOne(document) {
+        if (!dbKillSwitches.mongodb) return { skipped: true };
         const bsonDoc = {
           _id: document._id || `ObjectId("${Date.now().toString(16)}${Math.floor(Math.random()*16777215).toString(16)}")`,
           ...document,
@@ -2053,8 +2258,8 @@
               ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
             },
             body: JSON.stringify({
-              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
-              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              database: clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: clusterConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
               document: bsonDoc
             })
           });
@@ -2062,6 +2267,7 @@
         return { acknowledged: true, insertedId: bsonDoc._id };
       },
       async updateOne(filterId, updateFields) {
+        if (!dbKillSwitches.mongodb) return;
         const docs = this.getLocalCollection();
         const idx = docs.findIndex(d => d.id === filterId);
         if (idx !== -1) {
@@ -2076,8 +2282,8 @@
               ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
             },
             body: JSON.stringify({
-              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
-              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              database: clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: clusterConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
               filter: { id: filterId },
               update: { $set: updateFields }
             })
@@ -2085,6 +2291,7 @@
         } catch (err) {}
       },
       async deleteOne(filterId) {
+        if (!dbKillSwitches.mongodb) return;
         const docs = this.getLocalCollection().filter(d => d.id !== filterId);
         this.saveLocalCollection(docs);
         try {
@@ -2095,12 +2302,156 @@
               ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
             },
             body: JSON.stringify({
-              database: mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
-              collection: mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
+              database: clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE,
+              collection: clusterConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION,
               filter: { id: filterId }
             })
           });
         } catch (err) {}
+      }
+    };
+
+    // =========================================================================
+    // DATABASE 3: BACKBLAZE B2 HIGH-SPEED STORAGE & INDEX CLIENT (/api/backblaze)
+    // =========================================================================
+    const backblazeClient = {
+      getLocalIndex() {
+        try {
+          return JSON.parse(localStorage.getItem(`backblaze_b2_index_${clusterConfig.b2Bucket}`) || '[]');
+        } catch {
+          return [];
+        }
+      },
+      saveLocalIndex(docs) {
+        localStorage.setItem(`backblaze_b2_index_${clusterConfig.b2Bucket}`, JSON.stringify(docs));
+      },
+      async listFiles() {
+        if (!dbKillSwitches.backblaze) return [];
+        try {
+          const res = await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=list`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({ bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const docs = json.documents || [];
+            if (docs.length > 0) {
+              this.saveLocalIndex(docs);
+              return docs;
+            }
+          }
+        } catch (err) {}
+        return this.getLocalIndex();
+      },
+      async uploadAndIndex(fileObj, metadata) {
+        if (!dbKillSwitches.backblaze) return { skipped: true };
+        let b2Url = metadata.storage_url || '';
+
+        // 1. Direct Binary Upload to Backblaze B2 via Vercel Serverless Bridge (if File blob present)
+        if (fileObj) {
+          try {
+            const base64Data = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result.split(',')[1]);
+              reader.onerror = reject;
+              reader.readAsDataURL(fileObj);
+            });
+
+            const uploadRes = await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=upload`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+              },
+              body: JSON.stringify({
+                bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET,
+                fileName: metadata.storage_path || metadata.file_name,
+                contentType: fileObj.type || 'application/octet-stream',
+                base64Data
+              })
+            });
+
+            if (uploadRes.ok) {
+              const upJson = await uploadRes.json();
+              if (upJson.url) b2Url = upJson.url;
+            }
+          } catch (e) {
+            console.warn('Backblaze binary upload fallback to index:', e);
+          }
+        }
+
+        const record = {
+          ...metadata,
+          backblaze_url: b2Url,
+          storage_url: b2Url || metadata.storage_url,
+          b2_bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET,
+          updated_at: new Date().toISOString()
+        };
+
+        const existing = this.getLocalIndex().filter(d => d.id !== record.id);
+        existing.unshift(record);
+        this.saveLocalIndex(existing);
+
+        try {
+          await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=upsertMeta`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET,
+              document: record
+            })
+          });
+        } catch (e) {}
+
+        return { acknowledged: true, url: b2Url };
+      },
+      async updateMeta(filterId, updateFields) {
+        if (!dbKillSwitches.backblaze) return;
+        const docs = this.getLocalIndex();
+        const idx = docs.findIndex(d => d.id === filterId);
+        if (idx !== -1) {
+          docs[idx] = { ...docs[idx], ...updateFields, updated_at: new Date().toISOString() };
+          this.saveLocalIndex(docs);
+          try {
+            await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=upsertMeta`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+              },
+              body: JSON.stringify({
+                bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET,
+                document: docs[idx]
+              })
+            });
+          } catch (e) {}
+        }
+      },
+      async deleteFile(filterId, storagePath) {
+        if (!dbKillSwitches.backblaze) return;
+        const docs = this.getLocalIndex().filter(d => d.id !== filterId);
+        this.saveLocalIndex(docs);
+        try {
+          await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=delete`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
+            },
+            body: JSON.stringify({
+              bucket: clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET,
+              id: filterId,
+              fileName: storagePath
+            })
+          });
+        } catch (e) {}
       }
     };
 
@@ -2228,19 +2579,17 @@
     function updateSessionUnlockUI() {
       const badgeBtn = document.getElementById('sessionUnlockBadgeBtn');
       const textEl = document.getElementById('sessionLockText');
-      const statStatus = document.getElementById('statVaultStatus');
       const isUnlocked = Date.now() < state.securityUnlockedUntil;
 
       if (isUnlocked) {
         const minsLeft = Math.max(1, Math.ceil((state.securityUnlockedUntil - Date.now()) / 60000));
         badgeBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold cursor-pointer transition-all';
         textEl.textContent = `Unlocked (${minsLeft}m) · Click to Lock`;
-        if (statStatus) statStatus.textContent = 'Unlocked (15m)';
       } else {
         badgeBtn.className = 'flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-[11px] font-semibold cursor-pointer transition-all';
         textEl.textContent = 'Passcode Gate: Armed';
-        if (statStatus) statStatus.textContent = 'Protected';
       }
+      updateKillSwitchUI();
     }
 
     async function handleLogin(email, password) {
@@ -2308,7 +2657,7 @@
         };
 
         logAuditEvent('AUTH_LOGIN', `Authenticated as ${email.trim()} (15m timer started)`);
-        triggerToast('Access Granted', `Signed in. MAC ${deviceTelemetry.macAddress} scanned.`);
+        triggerToast('Access Granted', `Signed in. 3-Database Engine initialized.`);
         startStrict15MinSessionWatchdog();
         dispatchResendLoginAlert(authUser?.email || email.trim());
         renderAppStructure();
@@ -2352,87 +2701,81 @@
       );
     }
 
+    // =========================================================================
+    // HIGH-SPEED 3-DATABASE PARALLEL LOADER (RESPECTING KILL SWITCHES)
+    // =========================================================================
     async function loadFilesFromDatabase() {
       state.isConnecting = true;
       const spinner = document.getElementById('syncSpinnerIcon');
       if (spinner) spinner.classList.add('animate-spin');
+      const tStart = performance.now();
 
       try {
-        const [supabaseResult, mongoDocs] = await Promise.all([
-          dbClient
+        const [supabaseResult, mongoDocs, b2Docs] = await Promise.all([
+          (dbClient && dbKillSwitches.supabase)
             ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).select('*').order('created_at', { ascending: false })
             : Promise.resolve({ data: [], error: null }),
-          mongoDbClient.find()
+          dbKillSwitches.mongodb ? mongoDbClient.find() : Promise.resolve([]),
+          dbKillSwitches.backblaze ? backblazeClient.listFiles() : Promise.resolve([])
         ]);
 
         const supabaseRows = (supabaseResult && supabaseResult.data) ? supabaseResult.data : [];
         const mergedMap = new Map();
 
-        supabaseRows.forEach(item => {
-          mergedMap.set(item.id, {
-            id: item.id,
-            fileName: item.file_name,
-            name: item.file_name,
-            category: item.category,
-            subcategory: item.subcategory || 'General',
-            fileType: item.file_type || detectFileType(item.file_name),
-            year: item.year || '2026',
-            importance: item.importance || 'Normal',
-            tags: Array.isArray(item.tags) ? item.tags : [],
-            description: item.description || '',
-            storagePath: item.storage_path,
-            storageUrl: item.storage_url,
-            fileSize: item.file_size || 0,
-            createdAt: item.created_at || new Date().toISOString(),
-            modifiedDate: item.updated_at ? item.updated_at.slice(0, 10) : (item.created_at ? item.created_at.slice(0, 10) : 'Recent'),
-            dbSources: ['Supabase']
-          });
-        });
-
-        (mongoDocs || []).forEach(doc => {
-          const docId = doc.id || doc._id;
-          if (!docId) return;
-          if (mergedMap.has(docId)) {
-            const existing = mergedMap.get(docId);
-            if (!existing.dbSources.includes('MongoDB')) existing.dbSources.push('MongoDB');
+        const upsertToMerged = (raw, sourceLabel) => {
+          const id = raw.id || raw._id;
+          if (!id) return;
+          if (mergedMap.has(id)) {
+            const existing = mergedMap.get(id);
+            if (!existing.dbSources.includes(sourceLabel)) existing.dbSources.push(sourceLabel);
+            // Prefer Backblaze B2 URL for turbo download/preview speed if enabled
+            if (sourceLabel === 'Backblaze B2' && (raw.backblaze_url || raw.storage_url)) {
+              existing.backblazeUrl = raw.backblaze_url || raw.storage_url;
+              if (clusterConfig.mode === 'turbo_b2') {
+                existing.storageUrl = existing.backblazeUrl;
+              }
+            }
           } else {
-            mergedMap.set(docId, {
-              id: docId,
-              fileName: doc.file_name || doc.fileName || doc.name,
-              name: doc.file_name || doc.fileName || doc.name,
-              category: doc.category || 'Personal',
-              subcategory: doc.subcategory || 'General',
-              fileType: doc.file_type || doc.fileType || detectFileType(doc.file_name || doc.fileName),
-              year: doc.year || '2026',
-              importance: doc.importance || 'Normal',
-              tags: Array.isArray(doc.tags) ? doc.tags : [],
-              description: doc.description || '',
-              inlineContent: doc.inlineContent || '',
-              storagePath: doc.storage_path || doc.storagePath || '',
-              storageUrl: doc.storage_url || doc.storageUrl || '',
-              fileSize: doc.file_size || doc.fileSize || 0,
-              createdAt: doc.created_at || doc.createdAt || new Date().toISOString(),
-              modifiedDate: doc.updated_at ? doc.updated_at.slice(0, 10) : 'Recent',
-              dbSources: ['MongoDB']
+            mergedMap.set(id, {
+              id,
+              fileName: raw.file_name || raw.fileName || raw.name,
+              name: raw.file_name || raw.fileName || raw.name,
+              category: raw.category || 'Personal',
+              subcategory: raw.subcategory || 'General',
+              fileType: raw.file_type || raw.fileType || detectFileType(raw.file_name || raw.fileName),
+              year: raw.year || '2026',
+              importance: raw.importance || 'Normal',
+              tags: Array.isArray(raw.tags) ? raw.tags : [],
+              description: raw.description || '',
+              inlineContent: raw.inlineContent || '',
+              storagePath: raw.storage_path || raw.storagePath || '',
+              storageUrl: raw.backblaze_url || raw.storage_url || raw.storageUrl || '',
+              backblazeUrl: raw.backblaze_url || '',
+              fileSize: raw.file_size || raw.fileSize || 0,
+              createdAt: raw.created_at || raw.createdAt || new Date().toISOString(),
+              modifiedDate: raw.updated_at ? raw.updated_at.slice(0, 10) : (raw.created_at ? raw.created_at.slice(0, 10) : 'Recent'),
+              dbSources: [sourceLabel]
             });
           }
-        });
+        };
 
-        if (mongoConfig.mode === 'mirror' && supabaseRows.length > 0) {
-          supabaseRows.forEach(row => {
-            const entry = mergedMap.get(row.id);
-            if (entry && !entry.dbSources.includes('MongoDB')) {
-              mongoDbClient.insertOne(row);
-              entry.dbSources.push('MongoDB');
-            }
-          });
-        }
+        // Load in speed-priority order
+        if (dbKillSwitches.backblaze) (b2Docs || []).forEach(doc => upsertToMerged(doc, 'Backblaze B2'));
+        if (dbKillSwitches.supabase) supabaseRows.forEach(row => upsertToMerged(row, 'Supabase'));
+        if (dbKillSwitches.mongodb) (mongoDocs || []).forEach(doc => upsertToMerged(doc, 'MongoDB'));
 
         state.files = Array.from(mergedMap.values());
         state.isConnected = true;
-        logAuditEvent('DUAL_DB_SYNC', `Merged ${supabaseRows.length} Supabase + ${(mongoDocs || []).length} MongoDB records`);
+        const latencyMs = Math.round(performance.now() - tStart);
+        const mediaSub = document.getElementById('statMediaCount');
+        if (mediaSub) {
+          mediaSub.textContent = dbKillSwitches.backblaze
+            ? `B2 Turbo Speed · ${latencyMs}ms`
+            : `Standard Speed · ${latencyMs}ms`;
+        }
+        logAuditEvent('3DB_SYNC', `Synced ${state.files.length} files in ${latencyMs}ms (S:${supabaseRows.length}, M:${mongoDocs.length}, B2:${b2Docs.length})`);
       } catch (err) {
-        console.error('Dual-Database query error:', err);
+        console.error('3-Database query error:', err);
       } finally {
         state.isConnecting = false;
         if (spinner) spinner.classList.remove('animate-spin');
@@ -2440,6 +2783,124 @@
         populateYearAndSubcategoryFilters();
         renderFilteredFiles();
         updateDashboardStats();
+      }
+    }
+
+    // =========================================================================
+    // CROSS-DATABASE MIGRATION ENGINE (ONE DATABASE -> ANOTHER DATABASE)
+    // =========================================================================
+    async function migrateDataBetweenDatabases(sourceDb, targetDb) {
+      if (sourceDb === targetDb) {
+        triggerToast('Invalid Selection', 'Source and Target databases must be different.', 'error');
+        return;
+      }
+
+      const progressWrap = document.getElementById('migrationProgressWrap');
+      const statusTxt = document.getElementById('migrationStatusText');
+      const pctTxt = document.getElementById('migrationPercentText');
+      const bar = document.getElementById('migrationProgressBar');
+      const btn = document.getElementById('runDbMigrationBtn');
+
+      progressWrap.classList.remove('hidden');
+      btn.disabled = true;
+      bar.style.width = '10%';
+      pctTxt.textContent = '10%';
+      statusTxt.textContent = `Fetching records from ${sourceDb.toUpperCase()}...`;
+
+      try {
+        let sourceRecords = [];
+
+        if (sourceDb === 'supabase') {
+          if (!dbClient) throw new Error('Supabase client is not initialized.');
+          const { data, error } = await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).select('*');
+          if (error) throw error;
+          sourceRecords = data || [];
+        } else if (sourceDb === 'mongodb') {
+          const prevState = dbKillSwitches.mongodb;
+          dbKillSwitches.mongodb = true;
+          sourceRecords = await mongoDbClient.find();
+          dbKillSwitches.mongodb = prevState;
+        } else if (sourceDb === 'backblaze') {
+          const prevState = dbKillSwitches.backblaze;
+          dbKillSwitches.backblaze = true;
+          sourceRecords = await backblazeClient.listFiles();
+          dbKillSwitches.backblaze = prevState;
+        }
+
+        // Fallback to currently loaded records matching source if remote returned empty
+        if (sourceRecords.length === 0) {
+          const labelMap = { supabase: 'Supabase', mongodb: 'MongoDB', backblaze: 'Backblaze B2' };
+          sourceRecords = state.files
+            .filter(f => (f.dbSources || []).includes(labelMap[sourceDb]))
+            .map(f => ({
+              id: f.id,
+              file_name: f.fileName || f.name,
+              category: f.category,
+              subcategory: f.subcategory,
+              file_type: f.fileType,
+              year: f.year,
+              importance: f.importance,
+              tags: f.tags,
+              description: f.description,
+              storage_path: f.storagePath,
+              storage_url: f.storageUrl,
+              file_size: f.fileSize,
+              created_at: f.createdAt
+            }));
+        }
+
+        if (sourceRecords.length === 0) {
+          throw new Error(`No records found in ${sourceDb.toUpperCase()} to migrate.`);
+        }
+
+        const total = sourceRecords.length;
+        for (let i = 0; i < total; i++) {
+          const rec = sourceRecords[i];
+          const pct = Math.round(15 + ((i + 1) / total) * 85);
+          bar.style.width = `${pct}%`;
+          pctTxt.textContent = `${pct}%`;
+          statusTxt.textContent = `Migrating ${i + 1}/${total}: ${rec.file_name || rec.fileName || rec.id}`;
+
+          const normalizedPayload = {
+            id: rec.id || `MIG-${Date.now()}-${i}`,
+            file_name: rec.file_name || rec.fileName || rec.name || 'Untitled_Document',
+            category: rec.category || 'Personal',
+            subcategory: rec.subcategory || 'General',
+            file_type: rec.file_type || rec.fileType || 'Document',
+            year: rec.year || '2026',
+            importance: rec.importance || 'Normal',
+            tags: Array.isArray(rec.tags) ? rec.tags : [],
+            description: rec.description || '',
+            storage_path: rec.storage_path || rec.storagePath || '',
+            storage_url: rec.backblaze_url || rec.storage_url || rec.storageUrl || '',
+            file_size: Number(rec.file_size || rec.fileSize || 0)
+          };
+
+          if (targetDb === 'supabase') {
+            if (!dbClient) throw new Error('Supabase client not initialized.');
+            await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).upsert([normalizedPayload], { onConflict: 'id' });
+          } else if (targetDb === 'mongodb') {
+            const prevMongo = dbKillSwitches.mongodb;
+            dbKillSwitches.mongodb = true;
+            await mongoDbClient.insertOne(normalizedPayload);
+            dbKillSwitches.mongodb = prevMongo;
+          } else if (targetDb === 'backblaze') {
+            const prevB2 = dbKillSwitches.backblaze;
+            dbKillSwitches.backblaze = true;
+            await backblazeClient.uploadAndIndex(null, normalizedPayload);
+            dbKillSwitches.backblaze = prevB2;
+          }
+        }
+
+        statusTxt.textContent = `✓ Migrated ${total} records (${sourceDb.toUpperCase()} → ${targetDb.toUpperCase()})`;
+        logAuditEvent('DB_MIGRATION', `Migrated ${total} records from ${sourceDb} to ${targetDb}`);
+        triggerToast('Migration Complete', `Successfully migrated ${total} records to ${targetDb.toUpperCase()}!`);
+        await loadFilesFromDatabase();
+      } catch (err) {
+        statusTxt.textContent = `✗ Migration Error: ${err.message}`;
+        triggerToast('Migration Failed', err.message, 'error');
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -2493,7 +2954,6 @@
       state.pendingSecurityAction = null;
     }
 
-    // Verify passcode on Vercel Serverless Backend (/api/verify-passcode) so secret codes never touch client HTML
     async function handleSecurityPasscodeSubmit(e) {
       e.preventDefault();
       const codeInput = document.getElementById('inputSecurityCode').value.trim();
@@ -2559,14 +3019,15 @@
     }
 
     function executeDirectDownload(file) {
-      if (!file || !file.storageUrl) {
+      const targetUrl = (dbKillSwitches.backblaze && file.backblazeUrl) ? file.backblazeUrl : file.storageUrl;
+      if (!file || !targetUrl) {
         triggerToast('Notice', `Downloaded ${file?.fileName || file?.name || 'file'}`);
         return;
       }
 
       const fName = file.fileName || file.name || 'document';
       const anchor = document.createElement('a');
-      anchor.href = file.storageUrl;
+      anchor.href = targetUrl;
       anchor.download = fName;
       anchor.target = '_blank';
       anchor.rel = 'noopener noreferrer';
@@ -2617,7 +3078,7 @@
       audio.src = '';
       textWrap.textContent = '';
 
-      const fileUrl = file.storageUrl || '';
+      const fileUrl = (dbKillSwitches.backblaze && file.backblazeUrl) ? file.backblazeUrl : (file.storageUrl || '');
       const lowerName = fName.toLowerCase();
       const isImg = file.fileType === 'Image' || /\.(png|jpe?g|webp|gif|svg|bmp)$/i.test(lowerName);
       const isPdf = file.fileType === 'PDF' || lowerName.endsWith('.pdf');
@@ -2694,8 +3155,8 @@
       file.name = newName;
 
       closeRenameModal();
-      logAuditEvent('FILE_RENAME', `Renamed "${oldName}" to "${newName}" across Dual-DB`);
-      triggerToast('Renamed', `Updated in Supabase & MongoDB: ${newName}`);
+      logAuditEvent('FILE_RENAME', `Renamed "${oldName}" to "${newName}" across Active DBs`);
+      triggerToast('Renamed', `Updated across active databases: ${newName}`);
       renderFilteredFiles();
 
       if (state.selectedPreviewFile && state.selectedPreviewFile.id === file.id) {
@@ -2703,8 +3164,9 @@
       }
 
       await Promise.all([
-        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
-        mongoDbClient.updateOne(file.id, { file_name: newName, fileName: newName })
+        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ file_name: newName }).eq('id', file.id) : Promise.resolve(),
+        mongoDbClient.updateOne(file.id, { file_name: newName, fileName: newName }),
+        backblazeClient.updateMeta(file.id, { file_name: newName, fileName: newName })
       ]);
     }
 
@@ -2767,21 +3229,19 @@
       file.subcategory = targetSubcategory;
 
       closeMoveModal();
-      logAuditEvent('FILE_MOVE', `Moved "${file.fileName}" to ${targetCategory}/${targetSubcategory} (Dual-DB)`);
+      logAuditEvent('FILE_MOVE', `Moved "${file.fileName}" to ${targetCategory}/${targetSubcategory}`);
       triggerToast('Moved', `Moved to ${targetCategory} / ${targetSubcategory}`);
       renderCategoryNav();
       renderFilteredFiles();
       updateDashboardStats();
 
       await Promise.all([
-        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
+        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
           category: targetCategory,
           subcategory: targetSubcategory
         }).eq('id', file.id) : Promise.resolve(),
-        mongoDbClient.updateOne(file.id, {
-          category: targetCategory,
-          subcategory: targetSubcategory
-        })
+        mongoDbClient.updateOne(file.id, { category: targetCategory, subcategory: targetSubcategory }),
+        backblazeClient.updateMeta(file.id, { category: targetCategory, subcategory: targetSubcategory })
       ]);
     }
 
@@ -2809,11 +3269,11 @@
 
     async function handleDeleteFile(fileId) {
       const file = state.files.find(f => f.id === fileId);
-      showConfirmModal('Delete File', `Are you sure you want to permanently delete "${file?.fileName || 'this file'}" from both databases?`, async () => {
+      showConfirmModal('Delete File', `Are you sure you want to permanently delete "${file?.fileName || 'this file'}" from active databases?`, async () => {
         state.files = state.files.filter(f => f.id !== fileId);
         state.selectedFileIds.delete(fileId);
-        logAuditEvent('FILE_DELETE', `Deleted "${file?.fileName || fileId}" from Supabase & MongoDB`);
-        triggerToast('Removed', 'Deleted from both databases.', 'info');
+        logAuditEvent('FILE_DELETE', `Deleted "${file?.fileName || fileId}" from active databases`);
+        triggerToast('Removed', 'Deleted from active databases.', 'info');
         renderCategoryNav();
         renderFilteredFiles();
         updateDashboardStats();
@@ -2822,15 +3282,16 @@
         }
 
         try {
-          if (dbClient && file?.storagePath) {
+          if (dbClient && dbKillSwitches.supabase && file?.storagePath) {
             await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).remove([file.storagePath]);
           }
           await Promise.all([
-            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
-            mongoDbClient.deleteOne(fileId)
+            (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', fileId) : Promise.resolve(),
+            mongoDbClient.deleteOne(fileId),
+            backblazeClient.deleteFile(fileId, file?.storagePath)
           ]);
         } catch (e) {
-          console.error('Dual-DB Delete error:', e);
+          console.error('3-DB Delete error:', e);
         }
       });
     }
@@ -2843,7 +3304,7 @@
       const nextLevel = levels[(levels.indexOf(file.importance) + 1) % levels.length];
       file.importance = nextLevel;
 
-      triggerToast('Priority Updated', `Marked as ${nextLevel} in both DBs`);
+      triggerToast('Priority Updated', `Marked as ${nextLevel} across active DBs`);
       renderCategoryNav();
       renderFilteredFiles();
       updateDashboardStats();
@@ -2853,8 +3314,9 @@
       }
 
       await Promise.all([
-        dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
-        mongoDbClient.updateOne(file.id, { importance: nextLevel })
+        (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ importance: nextLevel }).eq('id', fileId) : Promise.resolve(),
+        mongoDbClient.updateOne(file.id, { importance: nextLevel }),
+        backblazeClient.updateMeta(file.id, { importance: nextLevel })
       ]);
     }
 
@@ -2880,13 +3342,10 @@
       const total = state.files.length;
       const highPrio = state.files.filter(f => ['Critical', 'Important'].includes(f.importance)).length;
       const totalBytes = state.files.reduce((acc, f) => acc + (Number(f.fileSize) || 0), 0);
-      const pdfCount = state.files.filter(f => f.fileType === 'PDF').length;
-      const imgCount = state.files.filter(f => f.fileType === 'Image').length;
 
       document.getElementById('statTotalFiles').textContent = total;
       document.getElementById('statHighPriority').textContent = highPrio;
       document.getElementById('statTotalSize').textContent = formatBytes(totalBytes, true);
-      document.getElementById('statMediaCount').textContent = `${pdfCount} PDFs · ${imgCount} Images`;
       document.getElementById('sidebarStorageBytes').textContent = formatBytes(totalBytes, true);
 
       const countCat = (catName) => state.files.filter(f => f.category?.toLowerCase() === catName.toLowerCase()).length;
@@ -3063,10 +3522,13 @@
         const iconBadge = getFileIconBadge(file);
         const isChecked = state.selectedFileIds.has(file.id);
         const tagsHtml = (file.tags || []).slice(0, 3).map(t => `<span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400">#${t}</span>`).join(' ');
-        const sources = file.dbSources || ['Supabase', 'MongoDB'];
-        const dbBadgeHtml = sources.length > 1
-          ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60" title="Replicated in both Supabase SQL & MongoDB">SQL+Mongo</span>`
-          : `<span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400">${sources[0]}</span>`;
+        const sources = file.dbSources || ['Supabase', 'MongoDB', 'Backblaze B2'];
+        const hasB2 = sources.includes('Backblaze B2');
+        const dbBadgeHtml = `
+          <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded ${hasB2 ? 'bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/60' : 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60'}" title="Stored in: ${sources.join(' + ')}">
+            ${sources.map(s => s === 'Backblaze B2' ? 'B2⚡' : (s === 'Supabase' ? 'SQL' : 'Mongo')).join('+')}
+          </span>
+        `;
 
         const tr = document.createElement('tr');
         tr.className = `group hover:bg-blue-50/40 dark:hover:bg-zinc-800/50 transition-colors cursor-pointer relative ${isChecked ? 'bg-blue-50/70 dark:bg-blue-950/30' : ''}`;
@@ -3182,7 +3644,7 @@
 
         tr.querySelector('.tbl-copylink-btn').addEventListener('click', (e) => {
           e.stopPropagation();
-          const url = file.storageUrl || window.location.href;
+          const url = (dbKillSwitches.backblaze && file.backblazeUrl) ? file.backblazeUrl : (file.storageUrl || window.location.href);
           navigator.clipboard.writeText(url);
           triggerToast('Link Copied', 'Cloud URL copied to clipboard.');
         });
@@ -3254,7 +3716,7 @@
             <p class="text-xs text-slate-400 mt-1 line-clamp-1">
               ${file.category} · ${file.subcategory}
             </p>
-            <div class="flex flex-wrap gap-1 mt-2">${tagsHtml}</div>
+            <div class="flex flex-wrap gap-1 mt-2">${dbBadgeHtml} ${tagsHtml}</div>
           </div>
           <div class="pt-3 mt-4 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between text-xs text-slate-400">
             <span class="font-mono">${formatBytes(file.fileSize)}</span>
@@ -3506,7 +3968,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Pulak_Chakma_Hub_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Pulak_Chakma_3DB_Backup_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       logAuditEvent('BACKUP_EXPORT', `Exported ${list.length} metadata records to JSON`);
@@ -3541,10 +4003,11 @@
       const q = query.toLowerCase().trim();
 
       const quickActions = [
+        { label: '3-Database Kill Switches & Migration Tool', icon: 'power', run: () => document.getElementById('openDualDbModalBtn').click() },
         { label: 'Google Smart Document Scanner -> Make PDF', icon: 'scan-line', run: () => openDocScannerModal() },
-        { label: 'Upload New File to Cloud', icon: 'upload-cloud', run: () => openUploadModal() },
+        { label: 'Upload New File to 3-DB Cloud', icon: 'upload-cloud', run: () => openUploadModal() },
         { label: 'Create Cloud Note / Snippet', icon: 'file-plus-2', run: () => document.getElementById('openQuickNoteModalBtn').click() },
-        { label: 'Sync Database Now', icon: 'refresh-cw', run: () => loadFilesFromDatabase() },
+        { label: 'Sync All Active Databases Now', icon: 'refresh-cw', run: () => loadFilesFromDatabase() },
         { label: 'Export Full JSON Catalog Backup', icon: 'download-cloud', run: () => exportCatalogBackup(false) },
         { label: 'Toggle Dark / Light Mode', icon: 'moon', run: () => toggleTheme() },
         { label: 'View Security Audit Log', icon: 'shield-alert', run: () => document.getElementById('openAuditLogBtn').click() }
@@ -3589,6 +4052,7 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
       applyTheme(state.theme);
+      updateKillSwitchUI();
       scanDeviceMacAndNetwork();
       renderAppStructure();
       await loadVercelRuntimeConfig();
@@ -3599,6 +4063,26 @@
       }
 
       setupFilterPills();
+
+      // Sidebar Quick Kill Switch Buttons
+      document.querySelectorAll('.quick-kill-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dbKey = btn.getAttribute('data-kill-db');
+          if (dbKey) toggleDatabaseKillSwitch(dbKey);
+        });
+      });
+
+      // Modal Kill Switch Toggles
+      document.getElementById('killSwitchSupabase').addEventListener('change', (e) => toggleDatabaseKillSwitch('supabase', e.target.checked));
+      document.getElementById('killSwitchMongodb').addEventListener('change', (e) => toggleDatabaseKillSwitch('mongodb', e.target.checked));
+      document.getElementById('killSwitchBackblaze').addEventListener('change', (e) => toggleDatabaseKillSwitch('backblaze', e.target.checked));
+
+      // Data Migration Button
+      document.getElementById('runDbMigrationBtn').addEventListener('click', () => {
+        const src = document.getElementById('migrateSourceDbSelect').value;
+        const tgt = document.getElementById('migrateTargetDbSelect').value;
+        migrateDataBetweenDatabases(src, tgt);
+      });
 
       document.getElementById('testLoginAlertQuickBtn').addEventListener('click', async () => {
         triggerToast('Sending Test Alert...', 'Dispatching alert via Vercel /api/login-alert...', 'info');
@@ -3860,12 +4344,13 @@
             } else {
               pdf.addPage([page.width, page.height], orientation);
             }
-            pdf.addImage(page.processedDataUrl, 'JPEG', 0, 0, page.width, page.height);
+            pdf.addImage(page.processedDataUrl, 'JPEG', 0, 0, page.width, page.height, undefined, 'FAST');
           } else {
+            const format = paperMode === 'letter' ? 'letter' : 'a4';
             if (i === 0) {
-              pdf = new jsPDF({ orientation, unit: 'mm', format: paperMode });
+              pdf = new jsPDF({ orientation, unit: 'mm', format });
             } else {
-              pdf.addPage(paperMode, orientation);
+              pdf.addPage(format, orientation);
             }
             const pageW = pdf.internal.pageSize.getWidth();
             const pageH = pdf.internal.pageSize.getHeight();
@@ -3877,10 +4362,9 @@
             const drawH = page.height * ratio;
             const offsetX = (pageW - drawW) / 2;
             const offsetY = (pageH - drawH) / 2;
-            pdf.addImage(page.processedDataUrl, 'JPEG', offsetX, offsetY, drawW, drawH);
+            pdf.addImage(page.processedDataUrl, 'JPEG', offsetX, offsetY, drawW, drawH, undefined, 'FAST');
           }
         }
-
         return pdf.output('blob');
       }
 
@@ -3903,52 +4387,51 @@
           const video = document.getElementById('scanCameraVideo');
           video.srcObject = stream;
           video.classList.remove('hidden');
-          document.getElementById('scanGuideFrame').classList.remove('hidden');
-          document.getElementById('scanCaptureSnapBtn').classList.remove('hidden');
           document.getElementById('scanPreviewCanvas').classList.add('hidden');
           document.getElementById('scanEmptyPrompt').classList.add('hidden');
-          document.getElementById('scanCameraBtnText').textContent = 'Close Camera';
+          document.getElementById('scanGuideFrame').classList.remove('hidden');
+          document.getElementById('scanCaptureSnapBtn').classList.remove('hidden');
+          document.getElementById('scanCameraBtnText').textContent = 'Stop Camera';
         } catch (err) {
-          triggerToast('Camera Unavailable', 'Use "Import Photos" to select or take pictures from your device.', 'info');
+          triggerToast('Camera Unavailable', 'Could not access camera. Use "Import Photos" to select images.', 'error');
         }
       });
 
       document.getElementById('scanCaptureSnapBtn').addEventListener('click', async () => {
         const video = document.getElementById('scanCameraVideo');
-        if (!video || !scannerState.stream) return;
-        const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = video.videoWidth || 1280;
-        tempCanvas.height = video.videoHeight || 720;
-        tempCanvas.getContext('2d').drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
-        const rawDataUrl = tempCanvas.toDataURL('image/jpeg', 0.92);
-        stopScannerCamera();
-        await addRawImageToScanner(rawDataUrl);
-        triggerToast('Page Captured', `Page ${scannerState.pages.length} enhanced with ${scannerState.currentFilter} filter.`);
+        if (!video || !video.videoWidth) return;
+        const snapCanvas = document.createElement('canvas');
+        snapCanvas.width = video.videoWidth;
+        snapCanvas.height = video.videoHeight;
+        snapCanvas.getContext('2d').drawImage(video, 0, 0);
+        const dataUrl = snapCanvas.toDataURL('image/jpeg', 0.92);
+        await addRawImageToScanner(dataUrl);
+        triggerToast('Page Captured', `Added Page ${scannerState.pages.length} to PDF queue.`);
       });
 
       document.getElementById('scanImportImagesInput').addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
-        if (!files.length) return;
+        if (files.length === 0) return;
         stopScannerCamera();
         for (const f of files) {
-          const dataUrl = await new Promise((res) => {
+          const dataUrl = await new Promise((resolve) => {
             const reader = new FileReader();
-            reader.onload = () => res(reader.result);
+            reader.onload = () => resolve(reader.result);
             reader.readAsDataURL(f);
           });
           await addRawImageToScanner(dataUrl);
         }
         e.target.value = '';
-        triggerToast('Pages Imported', `Added ${files.length} page(s) to PDF Scanner.`);
+        triggerToast('Images Imported', `Added ${files.length} page(s) to scanner.`);
       });
 
       document.querySelectorAll('.scan-filter-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          const chosen = btn.getAttribute('data-scan-filter');
-          scannerState.currentFilter = chosen;
+          const filter = btn.getAttribute('data-scan-filter');
+          scannerState.currentFilter = filter;
           const activePage = scannerState.pages[scannerState.activeIndex];
           if (activePage) {
-            activePage.filter = chosen;
+            activePage.filter = filter;
             await processScannedPageImage(activePage);
           }
           renderScannerStage();
@@ -3964,9 +4447,9 @@
       });
 
       document.getElementById('scanRemovePageBtn').addEventListener('click', () => {
-        if (scannerState.activeIndex < 0 || !scannerState.pages.length) return;
+        if (scannerState.activeIndex < 0 || scannerState.pages.length === 0) return;
         scannerState.pages.splice(scannerState.activeIndex, 1);
-        scannerState.activeIndex = Math.max(0, scannerState.pages.length - 1);
+        scannerState.activeIndex = Math.min(scannerState.activeIndex, scannerState.pages.length - 1);
         renderScannerStage();
       });
 
@@ -3981,109 +4464,116 @@
           triggerToast('No Pages', 'Please scan or import at least 1 page first.', 'error');
           return;
         }
-        let pdfName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
-        if (!pdfName.toLowerCase().endsWith('.pdf')) pdfName += '.pdf';
-        const pdfBlob = await compileScannedPagesToPdfBlob();
-        const url = URL.createObjectURL(pdfBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = pdfName;
-        a.click();
-        URL.revokeObjectURL(url);
-        triggerToast('PDF Downloaded', `Saved "${pdfName}" (${scannerState.pages.length} pages).`);
+        try {
+          const pdfBlob = await compileScannedPagesToPdfBlob();
+          let fileName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
+          if (!fileName.toLowerCase().endsWith('.pdf')) fileName += '.pdf';
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.click();
+          URL.revokeObjectURL(url);
+          triggerToast('PDF Downloaded', `Saved ${fileName} (${scannerState.pages.length} pages).`);
+        } catch (err) {
+          triggerToast('PDF Error', err.message, 'error');
+        }
       });
 
       document.getElementById('compileScannedPdfForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (scannerState.pages.length === 0) {
-          triggerToast('No Pages Scanned', 'Capture or import at least 1 page to build a PDF.', 'error');
+          triggerToast('No Pages', 'Please scan or import at least 1 page first.', 'error');
           return;
         }
 
         const saveBtn = document.getElementById('scanSaveCloudPdfBtn');
-        const saveBtnText = document.getElementById('scanSaveCloudBtnText');
+        const btnText = document.getElementById('scanSaveCloudBtnText');
         saveBtn.disabled = true;
-        saveBtnText.textContent = 'Building PDF...';
+        btnText.textContent = 'Building PDF...';
 
         try {
-          let pdfName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
-          if (!pdfName.toLowerCase().endsWith('.pdf')) pdfName += '.pdf';
+          const pdfBlob = await compileScannedPagesToPdfBlob();
+          let fileName = document.getElementById('scanPdfFileNameInput').value.trim() || 'Scanned_Document.pdf';
+          if (!fileName.toLowerCase().endsWith('.pdf')) fileName += '.pdf';
 
           const category = document.getElementById('scanCategorySelect').value;
           const subcategory = document.getElementById('scanSubcategorySelect').value;
           const importance = document.getElementById('scanPrioritySelect').value;
           const tags = document.getElementById('scanTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
-          const description = document.getElementById('scanDescInput').value.trim() || `Scanned ${scannerState.pages.length}-page PDF document.`;
-
-          const pdfBlob = await compileScannedPagesToPdfBlob();
-          const pdfFile = new File([pdfBlob], pdfName, { type: 'application/pdf' });
-          const recordId = `SCANPDF-${Date.now()}`;
-          const storagePath = `${category}/${subcategory}/${Date.now()}_${pdfName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+          const description = document.getElementById('scanDescInput').value.trim() || `Multi-page scanned PDF (${scannerState.pages.length} pages)`;
+          const year = String(new Date().getFullYear());
+          const storagePath = `${category}/${subcategory}/${Date.now()}_${fileName.replace(/\s+/g, '_')}`;
+          const pdfFileObj = new File([pdfBlob], fileName, { type: 'application/pdf' });
           let publicUrl = '';
 
-          if (dbClient) {
-            await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, pdfFile, { upsert: true });
-            const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
-            publicUrl = urlData?.publicUrl || '';
-          }
+          btnText.textContent = 'Uploading to 3-DB...';
 
-          if (!publicUrl) {
-            publicUrl = URL.createObjectURL(pdfBlob);
-          }
+          const [supaRes, b2Res] = await Promise.all([
+            (dbClient && dbKillSwitches.supabase)
+              ? dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, pdfBlob, {
+                  contentType: 'application/pdf',
+                  cacheControl: '3600',
+                  upsert: false
+                })
+              : Promise.resolve({ error: null }),
+            dbKillSwitches.backblaze
+              ? backblazeClient.uploadAndIndex(pdfFileObj, {
+                  id: `SCAN-PDF-${Date.now()}`,
+                  file_name: fileName,
+                  category,
+                  subcategory,
+                  file_type: 'PDF',
+                  year,
+                  importance,
+                  tags,
+                  description,
+                  storage_path: storagePath,
+                  file_size: pdfBlob.size
+                })
+              : Promise.resolve({ url: '' })
+          ]);
 
-          const payload = {
+          if (dbClient && dbKillSwitches.supabase && !supaRes?.error) {
+            const { data: pubData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+            publicUrl = pubData?.publicUrl || '';
+          }
+          if (b2Res?.url) publicUrl = b2Res.url;
+
+          const recordId = `SCAN-PDF-${Date.now()}`;
+          const dbPayload = {
             id: recordId,
-            file_name: pdfName,
+            file_name: fileName,
             category,
             subcategory,
             file_type: 'PDF',
-            year: '2026',
+            year,
             importance,
             tags,
             description,
             storage_path: storagePath,
             storage_url: publicUrl,
+            backblaze_url: b2Res?.url || '',
             file_size: pdfBlob.size
           };
 
           await Promise.all([
-            dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([payload]) : Promise.resolve(),
-            mongoDbClient.insertOne(payload)
+            (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([dbPayload]) : Promise.resolve(),
+            mongoDbClient.insertOne(dbPayload),
+            backblazeClient.uploadAndIndex(null, dbPayload)
           ]);
 
-          state.files.unshift({
-            id: recordId,
-            fileName: pdfName,
-            name: pdfName,
-            category,
-            subcategory,
-            fileType: 'PDF',
-            year: '2026',
-            importance,
-            tags,
-            description,
-            storagePath,
-            storageUrl: publicUrl,
-            fileSize: pdfBlob.size,
-            createdAt: new Date().toISOString(),
-            modifiedDate: new Date().toISOString().slice(0, 10),
-            dbSources: ['Supabase', 'MongoDB']
-          });
-
-          logAuditEvent('DOC_SCAN_PDF', `Compiled ${scannerState.pages.length}-page PDF "${pdfName}" & synced to Dual-DB`);
+          logAuditEvent('SCAN_PDF_UPLOAD', `Compiled & saved "${fileName}" (${scannerState.pages.length} pages) across active DBs`);
+          triggerToast('Scanned PDF Saved', `"${fileName}" compiled and synced!`);
           scannerState.pages = [];
           scannerState.activeIndex = -1;
           closeDocScannerModal();
-          renderCategoryNav();
-          renderFilteredFiles();
-          updateDashboardStats();
-          triggerToast('Scanned PDF Saved', `"${pdfName}" uploaded to Supabase & MongoDB!`);
+          await loadFilesFromDatabase();
         } catch (err) {
-          console.error('PDF Scan error:', err);
-          triggerToast('Scan Error', err.message || 'Could not compile PDF.', 'error');
+          triggerToast('Scan Upload Error', err.message, 'error');
         } finally {
           saveBtn.disabled = false;
-          saveBtnText.textContent = 'Make PDF & Save';
+          btnText.textContent = 'Make PDF & Save';
         }
       });
 
@@ -4092,22 +4582,339 @@
           state.securityUnlockedUntil = 0;
           sessionStorage.removeItem('pims_sec_unlocked_until');
           updateSessionUnlockUI();
-          triggerToast('Vault Locked', 'Passcode checkpoint re-armed immediately.', 'info');
+          logAuditEvent('SEC_LOCKED', 'Security passcode gate manually re-armed');
+          triggerToast('Vault Locked', 'Passcode gate re-armed for all previews & downloads.', 'info');
         } else {
-          triggerToast('Passcode Shield Active', 'Unlock any file and check "Keep unlocked for 15m" to enable session pass.', 'info');
+          triggerToast('Passcode Gate Armed', 'Click any file to unlock with your passcode.', 'info');
         }
       });
 
-      document.querySelectorAll('.quick-folder-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const cat = card.getAttribute('data-category');
-          if (cat) switchTab(cat);
+      document.getElementById('openCommandPaletteBtn').addEventListener('click', openCommandPalette);
+      document.getElementById('mobileCmdBtn').addEventListener('click', openCommandPalette);
+      document.getElementById('cmdPaletteInput').addEventListener('input', (e) => {
+        renderCommandPaletteResults(e.target.value);
+      });
+      document.getElementById('commandPaletteModal').addEventListener('click', (e) => {
+        if (e.target.id === 'commandPaletteModal') closeCommandPalette();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCommandPalette();
+        } else if (e.key === 'Escape') {
+          closeCommandPalette();
+          closePreviewModal();
+          closeUploadModal();
+          closeSecurityModal();
+          closeRenameModal();
+          closeMoveModal();
+          closeDocScannerModal();
+          document.getElementById('quickNoteModal').classList.add('hidden');
+          document.getElementById('auditLogModal').classList.add('hidden');
+          document.getElementById('dualDbModal').classList.add('hidden');
+        }
+      });
+
+      const openClusterControlModal = () => {
+        updateKillSwitchUI();
+        document.getElementById('dualDbModeSelect').value = clusterConfig.mode || 'turbo_b2';
+        document.getElementById('mongoDbNameInput').value = clusterConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE;
+        document.getElementById('b2BucketNameInput').value = clusterConfig.b2Bucket || RUNTIME_CONFIG.BACKBLAZE_BUCKET;
+        document.getElementById('mongoPingResultBanner').classList.add('hidden');
+        document.getElementById('dualDbModal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+
+      document.getElementById('openDualDbModalBtn').addEventListener('click', openClusterControlModal);
+      document.getElementById('headerDualDbBadgeBtn').addEventListener('click', openClusterControlModal);
+      document.getElementById('ribbonClusterControlCard').addEventListener('click', openClusterControlModal);
+      document.getElementById('closeDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
+      document.getElementById('cancelDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
+
+      document.getElementById('dualDbConfigForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clusterConfig.mode = document.getElementById('dualDbModeSelect').value;
+        clusterConfig.database = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
+        clusterConfig.b2Bucket = document.getElementById('b2BucketNameInput').value.trim() || 'pulak-chakma-vault';
+        localStorage.setItem('pims_3db_cluster_cfg', JSON.stringify(clusterConfig));
+        document.getElementById('dualDbModal').classList.add('hidden');
+        triggerToast('3-DB Cluster Saved', 'Routing & bucket preferences saved.');
+        loadFilesFromDatabase();
+      });
+
+      document.getElementById('testBackblazePingBtn').addEventListener('click', async () => {
+        const banner = document.getElementById('mongoPingResultBanner');
+        banner.classList.remove('hidden');
+        banner.textContent = 'Pinging Vercel Serverless Backblaze B2 (/api/backblaze)...';
+        const t0 = performance.now();
+        try {
+          const res = await fetch(`${RUNTIME_CONFIG.BACKBLAZE_API_URL}?action=ping`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ bucket: document.getElementById('b2BucketNameInput').value })
+          });
+          const data = await res.json().catch(() => ({}));
+          const ms = Math.round(performance.now() - t0);
+          banner.textContent = res.ok && data.ok
+            ? `✓ Backblaze B2 Connected in ${ms}ms (Bucket: ${data.bucket || 'Ready'})`
+            : `⚠ Backblaze B2 Bridge Notice: ${data.error || 'Ensure B2 env vars are set in Vercel'}`;
+        } catch (err) {
+          banner.textContent = `⚠ Backblaze Ping Error: ${err.message}`;
+        }
+      });
+
+      document.getElementById('testMongoPingBtn').addEventListener('click', async () => {
+        const banner = document.getElementById('mongoPingResultBanner');
+        banner.classList.remove('hidden');
+        banner.textContent = 'Pinging Vercel Serverless MongoDB bridge (/api/mongodb)...';
+        const t0 = performance.now();
+        try {
+          const res = await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=ping`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ database: document.getElementById('mongoDbNameInput').value })
+          });
+          const ms = Math.round(performance.now() - t0);
+          banner.textContent = res.ok
+            ? `✓ MongoDB Server Bridge Online (${ms}ms)`
+            : `⚠ MongoDB Bridge returned HTTP ${res.status}.`;
+        } catch (err) {
+          banner.textContent = `⚠ Ping Error: ${err.message}`;
+        }
+      });
+
+      document.getElementById('openAuditLogBtn').addEventListener('click', () => {
+        updateTelemetryUI();
+        const list = document.getElementById('auditLogList');
+        list.innerHTML = '';
+        if (state.auditLogs.length === 0) {
+          list.innerHTML = '<div class="text-center text-slate-400 py-8 font-sans">No activity recorded yet in this session.</div>';
+        } else {
+          state.auditLogs.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800/70 border border-slate-100 dark:border-zinc-800 flex items-start justify-between gap-2';
+            row.innerHTML = `
+              <div>
+                <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold text-[10px]">${item.action}</span>
+                <span class="text-slate-700 dark:text-zinc-300 ml-1.5 text-[11px]">${item.detail}</span>
+              </div>
+              <span class="text-[10px] text-slate-400 shrink-0">${item.time}</span>
+            `;
+            list.appendChild(row);
+          });
+        }
+        document.getElementById('auditLogModal').classList.remove('hidden');
+        lucide.createIcons();
+      });
+
+      document.getElementById('closeAuditLogModalBtn').addEventListener('click', () => {
+        document.getElementById('auditLogModal').classList.add('hidden');
+      });
+
+      document.getElementById('clearAuditLogBtn').addEventListener('click', () => {
+        state.auditLogs = [];
+        sessionStorage.removeItem('pims_audit_logs');
+        document.getElementById('auditLogList').innerHTML = '<div class="text-center text-slate-400 py-8 font-sans">Audit log cleared.</div>';
+      });
+
+      document.getElementById('exportMetadataBtn').addEventListener('click', () => exportCatalogBackup(false));
+
+      document.getElementById('openQuickNoteModalBtn').addEventListener('click', () => {
+        const catSel = document.getElementById('noteCategorySelect');
+        catSel.innerHTML = '';
+        Object.keys(CATEGORIES_CONFIG).forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          catSel.appendChild(opt);
+        });
+        document.getElementById('quickNoteModal').classList.remove('hidden');
+      });
+      document.getElementById('emptyStateNoteBtn').addEventListener('click', () => document.getElementById('openQuickNoteModalBtn').click());
+      document.getElementById('closeQuickNoteModalBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
+      document.getElementById('cancelQuickNoteBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
+
+      document.getElementById('quickNoteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let fileName = document.getElementById('noteTitleInput').value.trim();
+        if (!fileName.includes('.')) fileName += '.md';
+        const category = document.getElementById('noteCategorySelect').value;
+        const content = document.getElementById('noteContentInput').value;
+        const importance = document.getElementById('notePrioritySelect').value;
+        const tags = document.getElementById('noteTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+        const year = String(new Date().getFullYear());
+        const fileId = `NOTE-${Date.now()}`;
+        const storagePath = `${category}/Notes/${Date.now()}_${fileName.replace(/\s+/g, '_')}`;
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const noteFileObj = new File([blob], fileName, { type: 'text/plain' });
+
+        let publicUrl = '';
+        let b2Url = '';
+
+        const [supaRes, b2Res] = await Promise.all([
+          (dbClient && dbKillSwitches.supabase)
+            ? dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, blob, { upsert: true })
+            : Promise.resolve({ error: null }),
+          dbKillSwitches.backblaze
+            ? backblazeClient.uploadAndIndex(noteFileObj, {
+                id: fileId,
+                file_name: fileName,
+                category,
+                subcategory: 'Notes',
+                file_type: 'Document',
+                year,
+                importance,
+                tags,
+                description: 'Cloud Markdown Note',
+                storage_path: storagePath,
+                file_size: blob.size
+              })
+            : Promise.resolve({ url: '' })
+        ]);
+
+        if (dbClient && dbKillSwitches.supabase && !supaRes?.error) {
+          const { data: pubData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+          publicUrl = pubData?.publicUrl || '';
+        }
+        if (b2Res?.url) {
+          b2Url = b2Res.url;
+          publicUrl = b2Url;
+        }
+
+        const newRecord = {
+          id: fileId,
+          fileName,
+          name: fileName,
+          category,
+          subcategory: 'Notes',
+          fileType: 'Document',
+          year,
+          importance,
+          tags,
+          description: 'Cloud Markdown Note',
+          inlineContent: content,
+          storagePath,
+          storageUrl: publicUrl,
+          backblazeUrl: b2Url,
+          fileSize: blob.size,
+          createdAt: new Date().toISOString(),
+          modifiedDate: new Date().toISOString().slice(0, 10)
+        };
+
+        const dbPayload = {
+          id: newRecord.id,
+          file_name: fileName,
+          category,
+          subcategory: 'Notes',
+          file_type: 'Document',
+          year,
+          importance,
+          tags,
+          description: 'Cloud Markdown Note',
+          storage_path: storagePath,
+          storage_url: publicUrl,
+          backblaze_url: b2Url,
+          file_size: blob.size
+        };
+
+        await Promise.all([
+          (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([dbPayload]) : Promise.resolve(),
+          mongoDbClient.insertOne(dbPayload),
+          backblazeClient.uploadAndIndex(null, dbPayload)
+        ]);
+
+        document.getElementById('quickNoteForm').reset();
+        document.getElementById('quickNoteModal').classList.add('hidden');
+        logAuditEvent('NOTE_CREATE', `Created cloud note "${fileName}" across active databases`);
+        triggerToast('Cloud Note Saved', `Saved "${fileName}" to active databases!`);
+        loadFilesFromDatabase();
+      });
+
+      document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
+        const visible = getFilteredFiles();
+        if (e.target.checked) {
+          visible.forEach(f => state.selectedFileIds.add(f.id));
+        } else {
+          visible.forEach(f => state.selectedFileIds.delete(f.id));
+        }
+        renderFilteredFiles();
+      });
+
+      document.getElementById('bulkClearSelectionBtn').addEventListener('click', () => {
+        state.selectedFileIds.clear();
+        document.getElementById('selectAllCheckbox').checked = false;
+        renderFilteredFiles();
+      });
+
+      document.getElementById('bulkExportBtn').addEventListener('click', () => exportCatalogBackup(true));
+
+      document.getElementById('bulkPriorityBtn').addEventListener('click', async () => {
+        const ids = Array.from(state.selectedFileIds);
+        for (const id of ids) {
+          await handleToggleImportance(id);
+        }
+        triggerToast('Batch Priority Updated', `Updated ${ids.length} files.`);
+      });
+
+      document.getElementById('bulkDeleteBtn').addEventListener('click', () => {
+        const ids = Array.from(state.selectedFileIds);
+        showConfirmModal('Batch Delete Files', `Permanently delete ${ids.length} selected files from active databases?`, async () => {
+          for (const id of ids) {
+            const file = state.files.find(f => f.id === id);
+            if (dbClient && dbKillSwitches.supabase && file?.storagePath) {
+              await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).remove([file.storagePath]).catch(() => {});
+            }
+            await Promise.all([
+              (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().eq('id', id) : Promise.resolve(),
+              mongoDbClient.deleteOne(id),
+              backblazeClient.deleteFile(id, file?.storagePath)
+            ]);
+          }
+          state.files = state.files.filter(f => !state.selectedFileIds.has(f.id));
+          state.selectedFileIds.clear();
+          document.getElementById('selectAllCheckbox').checked = false;
+          logAuditEvent('BULK_DELETE', `Deleted ${ids.length} selected documents`);
+          triggerToast('Batch Deleted', `Removed ${ids.length} documents.`, 'info');
+          renderCategoryNav();
+          renderFilteredFiles();
+          updateDashboardStats();
         });
       });
 
-      document.getElementById('quickAccessArrowBtn').addEventListener('click', () => switchTab('files'));
-      document.getElementById('breadcrumbRootBtn').addEventListener('click', () => switchTab('dashboard'));
-      document.getElementById('brandHeaderBtn').addEventListener('click', () => switchTab('dashboard'));
+      let dragDepth = 0;
+      const dropOverlay = document.getElementById('globalDropzoneOverlay');
+
+      window.addEventListener('dragenter', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+        dragDepth++;
+        dropOverlay.classList.remove('hidden');
+      });
+
+      window.addEventListener('dragover', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+      });
+
+      window.addEventListener('dragleave', (e) => {
+        if (!state.isAuthenticated) return;
+        dragDepth--;
+        if (dragDepth <= 0) {
+          dragDepth = 0;
+          dropOverlay.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('drop', (e) => {
+        if (!state.isAuthenticated) return;
+        e.preventDefault();
+        dragDepth = 0;
+        dropOverlay.classList.add('hidden');
+        if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+          openUploadModal(Array.from(e.dataTransfer.files));
+        }
+      });
 
       document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4116,32 +4923,30 @@
         });
       });
 
+      document.querySelectorAll('.quick-folder-card').forEach(card => {
+        card.addEventListener('click', () => {
+          switchTab(card.getAttribute('data-category'));
+        });
+      });
+
+      document.getElementById('brandHeaderBtn').addEventListener('click', () => switchTab('dashboard'));
+      document.getElementById('breadcrumbRootBtn').addEventListener('click', () => switchTab('dashboard'));
+      document.getElementById('quickAccessArrowBtn').addEventListener('click', () => switchTab('files'));
+
+      document.getElementById('qaSyncDriveBtn').addEventListener('click', () => {
+        triggerToast('Syncing...', 'Syncing all enabled databases...');
+        loadFilesFromDatabase();
+      });
+      document.getElementById('driveFolderIconBtn').addEventListener('click', () => {
+        loadFilesFromDatabase();
+      });
+
       document.getElementById('quickInfoBtn').addEventListener('click', () => {
         document.getElementById('analyticsRibbonSection').classList.toggle('hidden');
       });
 
-      document.getElementById('sortOrderSelect').addEventListener('change', (e) => {
-        state.sortOrder = e.target.value;
-        renderFilteredFiles();
-      });
-
-      document.getElementById('viewGridBtn').addEventListener('click', () => {
-        document.getElementById('fileCardsGrid').classList.remove('hidden');
-        document.getElementById('fileTableWrapper').classList.add('hidden');
-        document.getElementById('viewGridBtn').className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
-        document.getElementById('viewTableBtn').className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
-      });
-
-      document.getElementById('viewTableBtn').addEventListener('click', () => {
-        document.getElementById('fileCardsGrid').classList.add('hidden');
-        document.getElementById('fileTableWrapper').classList.remove('hidden');
-        document.getElementById('viewTableBtn').className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
-        document.getElementById('viewGridBtn').className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
-      });
-
       const searchInput = document.getElementById('globalSearchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
-
       searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         if (state.searchQuery) clearSearchBtn.classList.remove('hidden');
@@ -4150,9 +4955,14 @@
       });
 
       clearSearchBtn.addEventListener('click', () => {
-        searchInput.value = '';
         state.searchQuery = '';
+        searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
+        renderFilteredFiles();
+      });
+
+      document.getElementById('sortOrderSelect').addEventListener('change', (e) => {
+        state.sortOrder = e.target.value;
         renderFilteredFiles();
       });
 
@@ -4174,417 +4984,201 @@
         state.selectedPriorityFilter = 'All';
         state.selectedYearFilter = 'All';
         state.selectedSubcategoryFilter = 'All';
+        document.getElementById('yearFilterDropdown').value = 'All';
+        document.getElementById('subcategoryFilterDropdown').value = 'All';
         setupFilterPills();
-        populateYearAndSubcategoryFilters();
         renderFilteredFiles();
       });
 
-      document.getElementById('selectAllCheckbox').addEventListener('change', (e) => {
-        const visible = getFilteredFiles();
-        if (e.target.checked) {
-          visible.forEach(f => state.selectedFileIds.add(f.id));
-        } else {
-          state.selectedFileIds.clear();
-        }
-        renderFilteredFiles();
+      const tableWrap = document.getElementById('fileTableWrapper');
+      const cardsGrid = document.getElementById('fileCardsGrid');
+      const viewTblBtn = document.getElementById('viewTableBtn');
+      const viewGrdBtn = document.getElementById('viewGridBtn');
+
+      viewTblBtn.addEventListener('click', () => {
+        state.viewMode = 'table';
+        tableWrap.classList.remove('hidden');
+        cardsGrid.classList.add('hidden');
+        viewTblBtn.className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
+        viewGrdBtn.className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
       });
 
-      document.getElementById('bulkClearSelectionBtn').addEventListener('click', () => {
-        state.selectedFileIds.clear();
-        document.getElementById('selectAllCheckbox').checked = false;
-        renderFilteredFiles();
-      });
-
-      document.getElementById('bulkExportBtn').addEventListener('click', () => exportCatalogBackup(true));
-
-      document.getElementById('bulkPriorityBtn').addEventListener('click', async () => {
-        for (const id of state.selectedFileIds) {
-          await handleToggleImportance(id);
-        }
-      });
-
-      document.getElementById('bulkDeleteBtn').addEventListener('click', () => {
-        const count = state.selectedFileIds.size;
-        if (!count) return;
-        showConfirmModal('Batch Delete Files', `Are you sure you want to delete ${count} selected document(s)?`, async () => {
-          const ids = Array.from(state.selectedFileIds);
-          state.files = state.files.filter(f => !state.selectedFileIds.has(f.id));
-          state.selectedFileIds.clear();
-          document.getElementById('selectAllCheckbox').checked = false;
-          renderCategoryNav();
-          renderFilteredFiles();
-          updateDashboardStats();
-          triggerToast('Batch Deleted', `Removed ${count} files.`, 'info');
-
-          if (dbClient) {
-            await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).delete().in('id', ids);
-          }
-        });
+      viewGrdBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        tableWrap.classList.add('hidden');
+        cardsGrid.classList.remove('hidden');
+        viewGrdBtn.className = 'p-1.5 rounded-lg bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-2xs transition-all cursor-pointer';
+        viewTblBtn.className = 'p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-800 transition-all cursor-pointer';
       });
 
       document.getElementById('openUploadModalBtn').addEventListener('click', () => openUploadModal());
       document.getElementById('emptyStateUploadBtn').addEventListener('click', () => openUploadModal());
       document.getElementById('closeUploadModalBtn').addEventListener('click', closeUploadModal);
       document.getElementById('modalCancelBtn').addEventListener('click', closeUploadModal);
-      document.getElementById('modalClearFilesBtn').addEventListener('click', () => {
-        selectedFilesQueue = [];
-        updateSelectedFilesListUI();
-      });
 
       document.getElementById('modalCategorySelect').addEventListener('change', updateModalSubcategories);
       document.getElementById('modalSubcategorySelect').addEventListener('change', updateModalPathPreview);
 
+      document.getElementById('modalClearFilesBtn').addEventListener('click', () => {
+        selectedFilesQueue = [];
+        document.getElementById('modalFileInput').value = '';
+        updateSelectedFilesListUI();
+      });
+
       document.getElementById('modalFileInput').addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
-        if (files.length > 0) {
-          selectedFilesQueue = [...selectedFilesQueue, ...files];
-          updateSelectedFilesListUI();
-        }
+        if (files.length === 0) return;
+
+        selectedFilesQueue = [...selectedFilesQueue, ...files];
+        document.getElementById('modalFileNamePrompt').textContent = `${selectedFilesQueue.length} file(s) selected`;
+        updateSelectedFilesListUI();
       });
 
-      let dragDepth = 0;
-      window.addEventListener('dragenter', (e) => {
-        if (!state.isAuthenticated) return;
-        e.preventDefault();
-        dragDepth++;
-        document.getElementById('globalDropzoneOverlay').classList.remove('hidden');
-      });
-      window.addEventListener('dragleave', (e) => {
-        if (!state.isAuthenticated) return;
-        e.preventDefault();
-        dragDepth--;
-        if (dragDepth <= 0) {
-          dragDepth = 0;
-          document.getElementById('globalDropzoneOverlay').classList.add('hidden');
-        }
-      });
-      window.addEventListener('dragover', (e) => {
-        if (!state.isAuthenticated) return;
-        e.preventDefault();
-      });
-      window.addEventListener('drop', (e) => {
-        if (!state.isAuthenticated) return;
-        e.preventDefault();
-        dragDepth = 0;
-        document.getElementById('globalDropzoneOverlay').classList.add('hidden');
-        const droppedFiles = Array.from(e.dataTransfer?.files || []);
-        if (droppedFiles.length > 0) {
-          openUploadModal(droppedFiles);
-        }
-      });
-
-      document.getElementById('qaSyncDriveBtn').addEventListener('click', loadFilesFromDatabase);
-      document.getElementById('driveFolderIconBtn').addEventListener('click', loadFilesFromDatabase);
-      document.getElementById('exportMetadataBtn').addEventListener('click', () => exportCatalogBackup(false));
-
+      // HIGH-SPEED PARALLEL UPLOAD TO BACKBLAZE B2 + SUPABASE + MONGODB
       document.getElementById('uploadDocumentForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        
+
         const category = document.getElementById('modalCategorySelect').value;
         const subcategory = document.getElementById('modalSubcategorySelect').value;
-        const year = document.getElementById('modalInputYear').value.trim() || '2026';
+        const year = document.getElementById('modalInputYear').value || '2026';
         const importance = document.getElementById('modalPrioritySelect').value;
-        const tagsInput = document.getElementById('modalInputTags').value;
-        const description = document.getElementById('modalInputDescription').value.trim();
-        const customSingleName = document.getElementById('modalInputFileName').value.trim();
-        const dbTarget = document.getElementById('modalDbTargetSelect')?.value || 'both';
+        const writeTarget = document.getElementById('modalDbTargetSelect').value;
+        const tagsStr = document.getElementById('modalInputTags').value;
+        const tags = tagsStr.split(',').map(t => t.trim()).filter(Boolean);
+        const description = document.getElementById('modalInputDescription').value;
 
-        const submitBtn = document.getElementById('modalSubmitBtn');
-        const progressWrap = document.getElementById('modalUploadProgressContainer');
-        const progressBar = document.getElementById('modalProgressBar');
-        const progressStatus = document.getElementById('modalProgressStatus');
-        const progressPercent = document.getElementById('modalProgressPercent');
+        const useSupabase = dbKillSwitches.supabase && (writeTarget === 'all_active' || writeTarget === 'supabase');
+        const useMongodb = dbKillSwitches.mongodb && (writeTarget === 'all_active' || writeTarget === 'mongodb');
+        const useBackblaze = dbKillSwitches.backblaze && (writeTarget === 'all_active' || writeTarget === 'backblaze');
 
-        const filesToUpload = selectedFilesQueue.length > 0 ? selectedFilesQueue : [];
-
-        if (filesToUpload.length === 0) {
-          triggerToast('Upload Notice', 'Please select a file to upload.', 'error');
+        if (!useSupabase && !useMongodb && !useBackblaze) {
+          triggerToast('Target Database Disabled', 'The selected target database is currently switched OFF in Kill Switches.', 'error');
           return;
         }
 
+        const progressContainer = document.getElementById('modalUploadProgressContainer');
+        const progressStatus = document.getElementById('modalProgressStatus');
+        const progressPercent = document.getElementById('modalProgressPercent');
+        const progressBar = document.getElementById('modalProgressBar');
+        const submitBtn = document.getElementById('modalSubmitBtn');
+        const submitText = document.getElementById('modalSubmitText');
+
+        const filesToUpload = selectedFilesQueue.length > 0 ? selectedFilesQueue : [null];
+        const totalCount = filesToUpload.length;
+
         submitBtn.disabled = true;
-        progressWrap.classList.remove('hidden');
+        submitText.textContent = 'Turbo Uploading...';
+        progressContainer.classList.remove('hidden');
 
-        const tags = tagsInput.split(',').map(t => t.trim()).filter(Boolean);
-        const total = filesToUpload.length;
+        try {
+          for (let i = 0; i < totalCount; i++) {
+            const fileObj = filesToUpload[i];
+            const fName = fileObj
+              ? (totalCount === 1 ? (document.getElementById('modalInputFileName').value.trim() || fileObj.name) : fileObj.name)
+              : (document.getElementById('modalInputFileName').value.trim() || 'Untitled_Record');
 
-        for (let i = 0; i < total; i++) {
-          const currentFile = filesToUpload[i];
-          const fileName = (total === 1 && customSingleName) ? customSingleName : currentFile.name;
-          const pct = Math.round(((i + 1) / total) * 100);
-          progressBar.style.width = `${pct}%`;
-          progressPercent.textContent = `${pct}%`;
-          progressStatus.textContent = `Syncing (${dbTarget.toUpperCase()}) ${i + 1}/${total}: ${fileName}`;
+            const pct = Math.round(((i + 0.3) / totalCount) * 100);
+            progressStatus.textContent = `Turbo Sync ${i + 1}/${totalCount}: ${fName}`;
+            progressPercent.textContent = `${pct}%`;
+            progressBar.style.width = `${pct}%`;
 
-          const fileType = detectFileType(fileName);
-          let publicUrl = '';
-          const recordId = `DOC-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
-          const storagePath = `${category}/${subcategory}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const activeSources = [];
+            let publicUrl = '';
+            let b2Url = '';
+            let storagePath = '';
+            let fileSize = fileObj ? fileObj.size : 0;
+            const recordId = `PIMS-${Date.now()}-${i}`;
 
-          const sharedPayload = {
-            id: recordId,
-            file_name: fileName,
-            category,
-            subcategory,
-            file_type: fileType,
-            year,
-            importance,
-            tags,
-            description,
-            storage_path: storagePath,
-            storage_url: publicUrl,
-            file_size: currentFile.size || 0
-          };
-
-          if ((dbTarget === 'both' || dbTarget === 'supabase') && dbClient) {
-            try {
-              await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, currentFile, { upsert: true });
-              const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
-              publicUrl = urlData?.publicUrl || '';
-              sharedPayload.storage_url = publicUrl;
-
-              await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([sharedPayload]);
-              activeSources.push('Supabase');
-            } catch (err) {
-              console.error('Supabase write error:', err);
+            if (fileObj) {
+              storagePath = `${category}/${subcategory}/${Date.now()}_${i}_${fName.replace(/\s+/g, '_')}`;
             }
-          }
 
-          if (dbTarget === 'both' || dbTarget === 'mongodb') {
-            try {
-              await mongoDbClient.insertOne(sharedPayload);
-              activeSources.push('MongoDB');
-            } catch (err) {
-              console.error('MongoDB write error:', err);
+            // Parallel Upload to Backblaze B2 & Supabase Storage simultaneously for maximum speed!
+            const [supaUploadRes, b2UploadRes] = await Promise.all([
+              (fileObj && dbClient && useSupabase)
+                ? dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { cacheControl: '3600', upsert: false })
+                : Promise.resolve({ error: null }),
+              useBackblaze
+                ? backblazeClient.uploadAndIndex(fileObj, {
+                    id: recordId,
+                    file_name: fName,
+                    category,
+                    subcategory,
+                    file_type: detectFileType(fName),
+                    year,
+                    importance,
+                    tags,
+                    description,
+                    storage_path: storagePath,
+                    file_size: fileSize
+                  })
+                : Promise.resolve({ url: '' })
+            ]);
+
+            if (fileObj && dbClient && useSupabase && !supaUploadRes?.error) {
+              const { data: pubData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
+              publicUrl = pubData?.publicUrl || '';
             }
-          }
+            if (b2UploadRes?.url) {
+              b2Url = b2UploadRes.url;
+              if (!publicUrl || clusterConfig.mode === 'turbo_b2') publicUrl = b2Url;
+            }
 
-          state.files.unshift({
-            id: recordId,
-            fileName,
-            name: fileName,
-            category,
-            subcategory,
-            fileType,
-            year,
-            tags,
-            description,
-            importance,
-            storageUrl: publicUrl,
-            fileSize: currentFile.size || 0,
-            createdAt: new Date().toISOString(),
-            modifiedDate: new Date().toISOString().slice(0, 10),
-            dbSources: activeSources.length ? activeSources : ['Supabase', 'MongoDB']
-          });
-          logAuditEvent('DUAL_UPLOAD', `Saved "${fileName}" to [${activeSources.join(' + ')}]`);
-        }
-
-        submitBtn.disabled = false;
-        closeUploadModal();
-        triggerToast('Dual-DB Upload Complete', `Synced ${total} file(s) across ${dbTarget === 'both' ? 'Supabase & MongoDB' : dbTarget}.`);
-        renderCategoryNav();
-        populateYearAndSubcategoryFilters();
-        renderFilteredFiles();
-        updateDashboardStats();
-      });
-
-      const openQuickNote = () => {
-        const sel = document.getElementById('noteCategorySelect');
-        sel.innerHTML = '';
-        Object.keys(CATEGORIES_CONFIG).forEach(cat => {
-          const opt = document.createElement('option');
-          opt.value = cat;
-          opt.textContent = cat;
-          sel.appendChild(opt);
-        });
-        document.getElementById('quickNoteModal').classList.remove('hidden');
-      };
-      document.getElementById('openQuickNoteModalBtn').addEventListener('click', openQuickNote);
-      document.getElementById('emptyStateNoteBtn').addEventListener('click', openQuickNote);
-      document.getElementById('closeQuickNoteModalBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
-      document.getElementById('cancelQuickNoteBtn').addEventListener('click', () => document.getElementById('quickNoteModal').classList.add('hidden'));
-
-      document.getElementById('quickNoteForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        let title = document.getElementById('noteTitleInput').value.trim();
-        if (!/\.(md|txt|json|js|html)$/i.test(title)) title += '.md';
-        const category = document.getElementById('noteCategorySelect').value;
-        const subcategory = CATEGORIES_CONFIG[category]?.subcategories?.[0] || 'Notes';
-        const content = document.getElementById('noteContentInput').value;
-        const importance = document.getElementById('notePrioritySelect').value;
-        const tags = document.getElementById('noteTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
-
-        const blob = new Blob([content], { type: 'text/markdown' });
-        const fileObj = new File([blob], title, { type: 'text/markdown' });
-        const recordId = `NOTE-${Date.now()}`;
-        let publicUrl = '';
-
-        if (dbClient) {
-          try {
-            const storagePath = `${category}/${subcategory}/${Date.now()}_${title}`;
-            await dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).upload(storagePath, fileObj, { upsert: true });
-            const { data: urlData } = dbClient.storage.from(RUNTIME_CONFIG.STORAGE_BUCKET).getPublicUrl(storagePath);
-            publicUrl = urlData?.publicUrl || '';
-            await dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([{
+            const dbPayload = {
               id: recordId,
-              file_name: title,
+              file_name: fName,
               category,
               subcategory,
-              file_type: 'Document',
-              year: '2026',
+              file_type: detectFileType(fName),
+              year,
               importance,
               tags,
-              description: content.slice(0, 140),
+              description,
               storage_path: storagePath,
               storage_url: publicUrl,
-              file_size: blob.size
-            }]);
-          } catch (err) {
-            console.error(err);
+              backblaze_url: b2Url,
+              file_size: fileSize
+            };
+
+            await Promise.all([
+              (dbClient && useSupabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).insert([dbPayload]) : Promise.resolve(),
+              useMongodb ? mongoDbClient.insertOne(dbPayload) : Promise.resolve(),
+              useBackblaze ? backblazeClient.uploadAndIndex(null, dbPayload) : Promise.resolve()
+            ]);
+
+            const donePct = Math.round(((i + 1) / totalCount) * 100);
+            progressPercent.textContent = `${donePct}%`;
+            progressBar.style.width = `${donePct}%`;
           }
-        }
 
-        state.files.unshift({
-          id: recordId,
-          fileName: title,
-          name: title,
-          category,
-          subcategory,
-          fileType: 'Document',
-          year: '2026',
-          importance,
-          tags,
-          description: content.slice(0, 140),
-          inlineContent: content,
-          storageUrl: publicUrl,
-          fileSize: blob.size,
-          createdAt: new Date().toISOString(),
-          modifiedDate: new Date().toISOString().slice(0, 10),
-          dbSources: ['Supabase', 'MongoDB']
-        });
-
-        await mongoDbClient.insertOne({
-          id: recordId,
-          file_name: title,
-          category,
-          subcategory,
-          file_type: 'Document',
-          year: '2026',
-          importance,
-          tags,
-          description: content.slice(0, 140),
-          inlineContent: content,
-          storage_url: publicUrl,
-          file_size: blob.size
-        });
-
-        logAuditEvent('NOTE_CREATED', `Created cloud note "${title}" in Supabase + MongoDB`);
-        document.getElementById('quickNoteModal').classList.add('hidden');
-        document.getElementById('quickNoteForm').reset();
-        renderCategoryNav();
-        renderFilteredFiles();
-        updateDashboardStats();
-        triggerToast('Cloud Note Saved', `"${title}" replicated to Supabase & MongoDB.`);
-      });
-
-      const openDualDbModal = () => {
-        document.getElementById('dualDbModeSelect').value = mongoConfig.mode || 'mirror';
-        document.getElementById('mongoCollectionInput').value = mongoConfig.collection || RUNTIME_CONFIG.MONGODB_COLLECTION;
-        document.getElementById('mongoDbNameInput').value = mongoConfig.database || RUNTIME_CONFIG.MONGODB_DATABASE;
-        document.getElementById('dualDbModal').classList.remove('hidden');
-        lucide.createIcons();
-      };
-
-      document.getElementById('openDualDbModalBtn').addEventListener('click', openDualDbModal);
-      document.getElementById('headerDualDbBadgeBtn').addEventListener('click', openDualDbModal);
-      document.getElementById('closeDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
-      document.getElementById('cancelDualDbModalBtn').addEventListener('click', () => document.getElementById('dualDbModal').classList.add('hidden'));
-
-      document.getElementById('testMongoPingBtn').addEventListener('click', async () => {
-        const banner = document.getElementById('mongoPingResultBanner');
-        const dbName = document.getElementById('mongoDbNameInput').value.trim() || RUNTIME_CONFIG.MONGODB_DATABASE;
-        const colName = document.getElementById('mongoCollectionInput').value.trim() || RUNTIME_CONFIG.MONGODB_COLLECTION;
-
-        banner.classList.remove('hidden');
-        banner.textContent = 'Pinging Vercel Serverless /api/mongodb...';
-
-        const start = performance.now();
-        try {
-          const res = await fetch(`${RUNTIME_CONFIG.MONGODB_API_URL}?action=find`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              ...(state.authToken ? { 'Authorization': `Bearer ${state.authToken}` } : {})
-            },
-            body: JSON.stringify({ database: dbName, collection: colName, filter: {} })
-          });
-          const ms = Math.round(performance.now() - start);
-          if (res.ok) {
-            const json = await res.json();
-            const count = (json.documents || []).length;
-            banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
-            banner.textContent = `✓ CONNECTED TO MONGODB ATLAS (${dbName}.${colName}) · ${count} docs · ${ms}ms`;
-            return;
-          } else {
-            const errJson = await res.json().catch(() => ({}));
-            throw new Error(errJson.error || `HTTP ${res.status}`);
-          }
+          logAuditEvent('TURBO_UPLOAD', `Uploaded ${totalCount} file(s) to ${category}/${subcategory}`);
+          triggerToast('Upload Complete', `Saved ${totalCount} file(s) across active databases!`);
+          closeUploadModal();
+          await loadFilesFromDatabase();
         } catch (err) {
-          banner.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800';
-          banner.textContent = `⚠️ Server Proxy Notice: ${err.message}. Check MONGODB_URI in Vercel Env.`;
+          console.error('Upload error:', err);
+          triggerToast('Upload Error', err.message || 'Failed to upload file.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitText.textContent = 'Upload & Save';
         }
-      });
-
-      document.getElementById('dualDbConfigForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        mongoConfig.mode = document.getElementById('dualDbModeSelect').value;
-        mongoConfig.collection = document.getElementById('mongoCollectionInput').value.trim() || 'documents';
-        mongoConfig.database = document.getElementById('mongoDbNameInput').value.trim() || 'pulak_hub_nosql';
-
-        localStorage.setItem('pims_dual_mongo_cfg', JSON.stringify(mongoConfig));
-        document.getElementById('dualDbModal').classList.add('hidden');
-        triggerToast('Preferences Saved', 'Dual-DB settings updated.');
-        loadFilesFromDatabase();
-      });
-
-      document.getElementById('forceCloneToMongoBtn').addEventListener('click', async () => {
-        let count = 0;
-        for (const f of state.files) {
-          await mongoDbClient.insertOne({
-            id: f.id,
-            file_name: f.fileName || f.name,
-            category: f.category,
-            subcategory: f.subcategory,
-            file_type: f.fileType,
-            year: f.year,
-            importance: f.importance,
-            tags: f.tags,
-            description: f.description,
-            storage_path: f.storagePath,
-            storage_url: f.storageUrl,
-            file_size: f.fileSize
-          });
-          if (!f.dbSources) f.dbSources = ['Supabase', 'MongoDB'];
-          else if (!f.dbSources.includes('MongoDB')) f.dbSources.push('MongoDB');
-          count++;
-        }
-        renderFilteredFiles();
-        logAuditEvent('DB_MIRROR_CLONE', `Cloned ${count} records from Supabase to MongoDB`);
-        triggerToast('Mirror Sync Complete', `Replicated ${count} records across Supabase & MongoDB!`);
       });
 
       document.getElementById('closePreviewModalBtn').addEventListener('click', closePreviewModal);
+      document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
+        if (state.selectedPreviewFile) executeDirectDownload(state.selectedPreviewFile);
+      });
       document.getElementById('prevModalCopyLinkBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) {
-          navigator.clipboard.writeText(state.selectedPreviewFile.storageUrl || window.location.href);
-          triggerToast('Copied', 'Storage URL copied to clipboard.');
+          const f = state.selectedPreviewFile;
+          const url = (dbKillSwitches.backblaze && f.backblazeUrl) ? f.backblazeUrl : (f.storageUrl || window.location.href);
+          navigator.clipboard.writeText(url);
+          triggerToast('Link Copied', 'Public cloud link copied to clipboard.');
         }
       });
       document.getElementById('prevModalOpenNewTabBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile?.storageUrl) {
-          window.open(state.selectedPreviewFile.storageUrl, '_blank', 'noopener,noreferrer');
-        }
+        const f = state.selectedPreviewFile;
+        const url = (dbKillSwitches.backblaze && f?.backblazeUrl) ? f.backblazeUrl : f?.storageUrl;
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
       });
 
       document.getElementById('prevModalEditMetaToggleBtn').addEventListener('click', () => {
@@ -4603,26 +5197,24 @@
       document.getElementById('saveMetaEditBtn').addEventListener('click', async () => {
         const f = state.selectedPreviewFile;
         if (!f) return;
-        f.tags = document.getElementById('prevEditTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
-        f.year = document.getElementById('prevEditYearInput').value.trim() || '2026';
-        f.description = document.getElementById('prevEditDescInput').value.trim();
+        const newTags = document.getElementById('prevEditTagsInput').value.split(',').map(t => t.trim()).filter(Boolean);
+        const newYear = document.getElementById('prevEditYearInput').value.trim() || f.year;
+        const newDesc = document.getElementById('prevEditDescInput').value.trim();
+
+        f.tags = newTags;
+        f.year = newYear;
+        f.description = newDesc;
 
         document.getElementById('prevModalMetaEditor').classList.add('hidden');
         openPreviewModal(f);
         renderFilteredFiles();
-        triggerToast('Metadata Saved', 'Updated tags and description.');
+        logAuditEvent('META_EDIT', `Updated metadata for "${f.fileName}"`);
+        triggerToast('Metadata Saved', 'Updated tags, year & description.');
 
         await Promise.all([
-          dbClient ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({
-            tags: f.tags,
-            year: f.year,
-            description: f.description
-          }).eq('id', f.id) : Promise.resolve(),
-          mongoDbClient.updateOne(f.id, {
-            tags: f.tags,
-            year: f.year,
-            description: f.description
-          })
+          (dbClient && dbKillSwitches.supabase) ? dbClient.from(RUNTIME_CONFIG.TABLE_NAME).update({ tags: newTags, year: newYear, description: newDesc }).eq('id', f.id) : Promise.resolve(),
+          mongoDbClient.updateOne(f.id, { tags: newTags, year: newYear, description: newDesc }),
+          backblazeClient.updateMeta(f.id, { tags: newTags, year: newYear, description: newDesc })
         ]);
       });
 
@@ -4638,75 +5230,22 @@
       document.getElementById('prevModalDeleteBtn').addEventListener('click', () => {
         if (state.selectedPreviewFile) handleDeleteFile(state.selectedPreviewFile.id);
       });
-      document.getElementById('prevModalDownloadBtn').addEventListener('click', () => {
-        if (state.selectedPreviewFile) executeDirectDownload(state.selectedPreviewFile);
-      });
 
-      document.getElementById('cancelSecurityModalBtn').addEventListener('click', closeSecurityModal);
       document.getElementById('securityPasscodeForm').addEventListener('submit', handleSecurityPasscodeSubmit);
+      document.getElementById('cancelSecurityModalBtn').addEventListener('click', closeSecurityModal);
 
+      document.getElementById('renameFileForm').addEventListener('submit', submitRename);
       document.getElementById('closeRenameModalBtn').addEventListener('click', closeRenameModal);
       document.getElementById('cancelRenameModalBtn').addEventListener('click', closeRenameModal);
-      document.getElementById('renameFileForm').addEventListener('submit', submitRename);
 
+      document.getElementById('moveFileForm').addEventListener('submit', submitMove);
       document.getElementById('closeMoveModalBtn').addEventListener('click', closeMoveModal);
       document.getElementById('cancelMoveModalBtn').addEventListener('click', closeMoveModal);
       document.getElementById('moveModalCategorySelect').addEventListener('change', updateMoveSubcategories);
       document.getElementById('moveModalSubcategorySelect').addEventListener('change', updateMovePathPreview);
-      document.getElementById('moveFileForm').addEventListener('submit', submitMove);
 
-      document.getElementById('openCommandPaletteBtn').addEventListener('click', openCommandPalette);
-      document.getElementById('mobileCmdBtn').addEventListener('click', openCommandPalette);
-      document.getElementById('cmdPaletteInput').addEventListener('input', (e) => renderCommandPaletteResults(e.target.value));
-      document.getElementById('commandPaletteModal').addEventListener('click', (e) => {
-        if (e.target.id === 'commandPaletteModal') closeCommandPalette();
-      });
-
-      document.getElementById('openAuditLogBtn').addEventListener('click', () => {
-        updateTelemetryUI();
-        const list = document.getElementById('auditLogList');
-        list.innerHTML = '';
-        if (state.auditLogs.length === 0) {
-          list.innerHTML = '<div class="text-slate-400 p-4 text-center">No security events logged yet.</div>';
-        } else {
-          state.auditLogs.forEach(item => {
-            const div = document.createElement('div');
-            div.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-100 dark:border-zinc-700/60 flex items-start justify-between gap-2';
-            div.innerHTML = `
-              <div>
-                <span class="font-bold text-blue-600 dark:text-blue-400">[${item.action}]</span>
-                <span class="text-slate-700 dark:text-zinc-200 ml-1">${item.detail}</span>
-              </div>
-              <span class="text-[10px] text-slate-400 shrink-0">${item.time}</span>
-            `;
-            list.appendChild(div);
-          });
-        }
-        document.getElementById('auditLogModal').classList.remove('hidden');
-      });
-      document.getElementById('closeAuditLogModalBtn').addEventListener('click', () => document.getElementById('auditLogModal').classList.add('hidden'));
-      document.getElementById('clearAuditLogBtn').addEventListener('click', () => {
-        state.auditLogs = [];
-        sessionStorage.removeItem('pims_audit_logs');
-        document.getElementById('auditLogList').innerHTML = '<div class="text-slate-400 p-4 text-center">Audit history cleared.</div>';
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (state.isAuthenticated) openCommandPalette();
-        } else if (e.key === 'Escape') {
-          closeCommandPalette();
-          closeSecurityModal();
-          closePreviewModal();
-          closeUploadModal();
-          closeRenameModal();
-          closeMoveModal();
-          closeDocScannerModal();
-          document.getElementById('quickNoteModal').classList.add('hidden');
-          document.getElementById('auditLogModal').classList.add('hidden');
-          document.getElementById('dualDbModal').classList.add('hidden');
-        }
+      document.getElementById('toastCloseBtn').addEventListener('click', () => {
+        document.getElementById('toastContainer').classList.add('hidden');
       });
 
       document.addEventListener('click', (e) => {
@@ -4715,9 +5254,7 @@
         }
       });
 
-      document.getElementById('toastCloseBtn').addEventListener('click', () => {
-        document.getElementById('toastContainer').classList.add('hidden');
-      });
+      lucide.createIcons();
     });
   </script>
 </body>
